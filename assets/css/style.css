@@ -153,9 +153,14 @@ button { font-family: inherit; }
   .card-head { padding: 18px 16px 0; }
   .card-body { padding: 16px 16px 20px; }
   .page { padding: 0 14px 88px; }
-  .header-inner { padding: 10px 14px; gap: 8px; }
-  .brand-name { font-size: 15px; }
-  .nav a { padding: 7px 9px; font-size: 13.5px; }
+  .header-inner { padding: 10px 12px; gap: 6px; }
+  .brand-name { display: none; }
+  .nav a { padding: 7px 9px; font-size: 13px; }
+  .theme-toggle { width: 34px; height: 34px; }
+}
+@media (max-width: 400px) {
+  .nav a { padding: 6px 7px; font-size: 12.5px; }
+  .brand-mark { width: 32px; height: 32px; }
 }
 
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -250,7 +255,9 @@ details.adv[open] > summary::before { content: "－"; }
 details.adv .adv-body { margin-top: 14px; }
 
 /* ---------- Result panel ---------- */
-.result { position: sticky; top: 82px; }
+.result { position: sticky; top: 82px; scroll-margin-top: 84px; }
+@media (max-width: 999px) { .result { position: static; } }
+.card, .section-block { scroll-margin-top: 84px; }
 .result-card {
   border-radius: var(--radius); overflow: hidden; color: #fff;
   background: linear-gradient(140deg, #2c5cff 0%, #1b3fd0 62%, #1736b4 100%);
