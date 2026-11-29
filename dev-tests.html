@@ -105,8 +105,11 @@
   eq('부가세 간이 면제(4,800만 미만)', V2.simple.tax, 0);
   eq('부가세 면제 플래그', V2.simple.exempt ? 1 : 0, 1);
   var V3 = E.vatCompare({ revenue: 120000000, purchases: 90000000, industryRate: 0.30 });
-  eq('부가세 일반 환급(매입 큼)', V3.general.tax, -2727273);
+  eq('부가세 일반(매출 1.2억·매입 9천)', V3.general.tax, 2727273);
   eq('간이과세 대상 아님(1억 초과)', V3.simpleEligible ? 1 : 0, 0);
+  var V4 = E.vatCompare({ revenue: 60000000, purchases: 80000000, industryRate: 0.30 });
+  eq('일반과세 환급(매입 > 매출)', V4.general.tax, -1818182);
+  eq('일반과세 환급 플래그', V4.general.refund ? 1 : 0, 1);
 
   /* 마진 */
   var M = E.margin({ platform: 'coupang', price: 29900, cogs: 12000, shipping: 3000, packing: 500, ad: 0, returnRate: 5, categoryRate: 0.105, vatMode: 'general' });
