@@ -233,7 +233,10 @@ input[type="number"] { -moz-appearance: textfield; }
 .chip {
   border: 1px solid var(--line); background: var(--card); color: var(--text-2);
   border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  white-space: nowrap;
 }
+.input-wrap .chip { flex: 0 0 auto; padding: 5px 9px; font-size: 11px; letter-spacing: -.02em; }
+.input-wrap .chip:hover { background: var(--brand-soft); border-color: var(--brand); }
 .chip:hover { border-color: var(--brand); color: var(--brand); }
 
 details.adv { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; }
