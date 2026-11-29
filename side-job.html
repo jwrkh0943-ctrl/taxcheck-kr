@@ -110,6 +110,17 @@
               </div>
             </div>
             <div class="field">
+              <label for="sChildren">부양자녀 수 <span class="opt">8~20세</span></label>
+              <div class="input-wrap select-wrap">
+                <select id="sChildren">
+                  <option value="0">없음</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명 이상</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
               <label for="sPension">연금계좌 납입액 <span class="opt">연금저축 + IRP</span></label>
               <div class="input-wrap"><input id="sPension" data-money type="text" placeholder="0"><span class="unit">원</span></div>
             </div>
@@ -187,7 +198,9 @@
             <div class="brow"><dt>과세표준</dt><dd class="v" id="sbBase">0</dd></div>
             <div class="brow"><dt>산출세액</dt><dd class="v" id="sbTax">0</dd></div>
             <div class="brow"><dt>근로소득세액공제</dt><dd class="v minus" id="sbEmp">-</dd></div>
+            <div class="brow"><dt>자녀세액공제</dt><dd class="v minus" id="sbChild">-</dd></div>
             <div class="brow"><dt>연금계좌 세액공제</dt><dd class="v minus" id="sbPension">-</dd></div>
+            <div class="brow"><dt>표준세액공제</dt><dd class="v minus" id="sbStandard">-</dd></div>
             <div class="brow total"><dt>결정세액</dt><dd class="v" id="sbFinal">0</dd></div>
             <div class="brow"><dt>지방소득세</dt><dd class="v" id="sbLocal">0</dd></div>
             <div class="brow"><dt>기납부 합계 <span class="opt">회사 + 3.3%</span></dt><dd class="v muted" id="sbPaid">0</dd></div>

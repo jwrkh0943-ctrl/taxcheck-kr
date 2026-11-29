@@ -93,9 +93,14 @@
   eq('F 종합소득금액', F.totalIncome, 51850000);
   eq('F 과세표준', F.taxBase, 48850000);
   eq('F 산출세액', F.grossTax, 6067500);
-  eq('F 결정세액', F.finalTax, 5407500);
+  eq('F 결정세액', F.finalTax, 5277500);
   eq('F 기납부 합계', F.paid.total, 2970000);
-  eq('F 5월 추가납부', F.due, 2978250);
+  eq('F 5월 추가납부', F.due, 2835250);
+  var F2 = E.comprehensive({ gross: 70000000, paidTax: 4000000, sideRevenue: 40000000, sideExpense: 8000000, dependents: 2, children: 1 });
+  eq('F2 결정세액(자녀1)', F2.finalTax, 13420000);
+  eq('F2 5월 추가납부', F2.due, 9042000);
+  var F3 = E.comprehensive({ gross: 48000000, paidTax: 3102500, sideRevenue: 0, sideExpense: 0, dependents: 0 });
+  eq('F3 부업 없을 때 납부액 0', F3.due, 0);
 
   /* 부가세 */
   var V = E.vatCompare({ revenue: 80000000, purchases: 25000000, industryRate: 0.15 });
