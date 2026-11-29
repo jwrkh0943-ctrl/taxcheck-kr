@@ -3,6 +3,7 @@
   'use strict';
   var E = window.TaxKR;
   var $ = function (id) { return document.getElementById(id); };
+  function neg(v) { var n = Math.round(Number(v) || 0); return n > 0 ? '-' + UI.fmt(n) + '원' : '0원'; }
   var platform = 'coupang';
 
   function initCategories() {
@@ -53,15 +54,15 @@
       : '수수료 ' + UI.fmt(r.feeGross) + '원, 부가세 부담 ' + UI.fmt(r.vatCost) + '원을 반영했습니다.');
 
     UI.setText('mbPrice', UI.fmt(r.price) + '원');
-    UI.setText('mbFee', '-' + UI.fmt(r.feeGross) + '원');
+    UI.setText('mbFee', neg(r.feeGross));
     UI.setText('mbFeeLabel', '');
     UI.setText('mbNet', UI.fmt(r.revenueNet) + '원');
-    UI.setText('mbCogs', '-' + UI.fmt(r.cogsNet) + '원');
-    UI.setText('mbShip', '-' + UI.fmt(r.shipping) + '원');
-    UI.setText('mbPack', '-' + UI.fmt(r.packing) + '원');
-    UI.setText('mbAd', '-' + UI.fmt(r.ad) + '원');
-    UI.setText('mbReturn', '-' + UI.fmt(r.returnLoss) + '원');
-    UI.setText('mbVat', '-' + UI.fmt(r.vatCost) + '원');
+    UI.setText('mbCogs', neg(r.cogsNet));
+    UI.setText('mbShip', neg(r.shipping));
+    UI.setText('mbPack', neg(r.packing));
+    UI.setText('mbAd', neg(r.ad));
+    UI.setText('mbReturn', neg(r.returnLoss));
+    UI.setText('mbVat', neg(r.vatCost));
     UI.setText('mbProfit', UI.fmt(r.profit) + '원');
     UI.setText('mbSettle', UI.fmt(r.settlement) + '원');
     UI.setText('mbBreakeven', r.breakeven ? UI.fmt(r.breakeven) + '원' : '계산 불가');

@@ -3,6 +3,7 @@
   'use strict';
   var E = window.TaxKR;
   var $ = function (id) { return document.getElementById(id); };
+  function neg(v) { var n = Math.round(Number(v) || 0); return n > 0 ? '-' + UI.fmt(n) + '원' : '0원'; }
 
   function readSide() {
     return {
@@ -18,8 +19,7 @@
     };
   }
 
-  function estimatedPaid(i) {
-    var base = E.yearend({
+  function estimatedPaid(i) {    var base = E.yearend({
       gross: i.gross, paidTax: 0, dependents: i.dependents, children: 0,
       rent: 0, rentEligible: false, pension: 0, nationalPension: i.nationalPension
     });
@@ -49,13 +49,12 @@
     UI.setText('sbEarned', UI.fmt(r.earnedIncome) + '원');
     UI.setText('sbSide', UI.fmt(r.sideIncome) + '원');
     UI.setText('sbTotal', UI.fmt(r.totalIncome) + '원');
-    UI.setText('sbDed', '-' + UI.fmt(r.incomeDeduction) + '원');
-    UI.setText('sbBase', UI.fmt(r.taxBase) + '원');
+    UI.setText('sbDed', '-' + UI.fmt(r.incomeDeduction) + '원');    UI.setText('sbBase', UI.fmt(r.taxBase) + '원');
     UI.setText('sbTax', UI.fmt(r.grossTax) + '원');
-    UI.setText('sbEmp', '-' + UI.fmt(r.credits.employment) + '원');
-    UI.setText('sbChild', '-' + UI.fmt(r.credits.child) + '원');
-    UI.setText('sbPension', '-' + UI.fmt(r.credits.pension) + '원');
-    UI.setText('sbStandard', '-' + UI.fmt(r.credits.standard) + '원');
+    UI.setText('sbEmp', neg(r.credits.employment));
+    UI.setText('sbChild', neg(r.credits.child));
+    UI.setText('sbPension', neg(r.credits.pension));
+    UI.setText('sbStandard', neg(r.credits.standard));
     UI.setText('sbFinal', UI.fmt(r.finalTax) + '원');
     UI.setText('sbLocal', UI.fmt(r.localTax) + '원');
     UI.setText('sbPaid', UI.fmt(r.paid.total) + '원');

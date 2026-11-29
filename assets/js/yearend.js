@@ -34,6 +34,7 @@
   }
 
   function pct(n, digits) { return (Number(n) * 100).toFixed(digits === undefined ? 0 : digits) + '%'; }
+  function neg(v) { var n = Math.round(Number(v) || 0); return n > 0 ? '-' + UI.fmt(n) + '원' : '0원'; }
 
   function render() {
     var input = readAll();
@@ -71,19 +72,19 @@
 
     /* ---- 내역 ---- */
     UI.setText('bGross', UI.fmt(r.gross) + '원');
-    UI.setText('bWorkDed', '-' + UI.fmt(r.workDeduction) + '원');
+    UI.setText('bWorkDed', neg(r.workDeduction));
     UI.setText('bEarned', UI.fmt(r.earnedIncome) + '원');
-    UI.setText('bPersonal', '-' + UI.fmt(r.deductions.personal) + '원');
-    UI.setText('bCard', '-' + UI.fmt(r.deductions.card) + '원');
-    UI.setText('bNational', r.deductions.nationalPension ? '-' + UI.fmt(r.deductions.nationalPension) + '원' : '0원');
+    UI.setText('bPersonal', neg(r.deductions.personal));
+    UI.setText('bCard', neg(r.deductions.card));
+    UI.setText('bNational', neg(r.deductions.nationalPension));
     UI.setText('bTaxBase', UI.fmt(r.taxBase) + '원');
     UI.setText('bGrossTax', UI.fmt(r.grossTax) + '원');
-    UI.setText('bEmpCredit', '-' + UI.fmt(r.credits.employment) + '원');
-    UI.setText('bChildCredit', '-' + UI.fmt(r.credits.child) + '원');
-    UI.setText('bPensionCredit', '-' + UI.fmt(r.credits.pension) + '원');
-    UI.setText('bRentCredit', '-' + UI.fmt(r.credits.rent) + '원');
-    UI.setText('bStandardCredit', '-' + UI.fmt(r.credits.standard) + '원');
-    UI.setText('bCreditTotal', '-' + UI.fmt(r.credits.total) + '원');
+    UI.setText('bEmpCredit', neg(r.credits.employment));
+    UI.setText('bChildCredit', neg(r.credits.child));
+    UI.setText('bPensionCredit', neg(r.credits.pension));
+    UI.setText('bRentCredit', neg(r.credits.rent));
+    UI.setText('bStandardCredit', neg(r.credits.standard));
+    UI.setText('bCreditTotal', neg(r.credits.total));
     UI.setText('bFinalTax', UI.fmt(r.finalTax) + '원');
     UI.setText('bLocalTax', UI.fmt(r.localTax) + '원');
     UI.setText('bPaid', input.paidTax ? UI.fmt(input.paidTax) + '원' : '미입력');
