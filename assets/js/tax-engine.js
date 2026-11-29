@@ -231,6 +231,7 @@
     var sideRevenue = Math.max(0, num(i.sideRevenue));
     var sideExpense = Math.max(0, num(i.sideExpense));
     var dependents = Math.floor(clamp(num(i.dependents), 0, 20));
+    var children = Math.floor(clamp(num(i.children), 0, 10));
     var nationalPension = Math.max(0, num(i.nationalPension));
     var otherDeductions = Math.max(0, num(i.otherDeductions));
 
@@ -250,7 +251,8 @@
     var empCredit = employmentCredit(earnedTax, gross);
 
     var pension = pensionCredit(i.pension, totalIncome, true);
-    var creditSum = Math.min(grossTax, empCredit.amount + pension.credit);
+    var childCr = childCredit(children);
+    var creditSum = Math.min(grossTax, empCredit.amount + pension.credit + childCr + STANDARD_CREDIT);
     var finalTax = Math.max(0, grossTax - creditSum);
     var localTax = won(finalTax * LOCAL_RATE);
 
@@ -272,7 +274,7 @@
       incomeDeduction: won(incomeDeduction), taxBase: taxBase,
       grossTax: grossTax, marginalRate: bracket.rate,
       employmentShare: share, employmentTax: won(earnedTax),
-      credits: { employment: empCredit.amount, pension: pension.credit, total: won(creditSum) },
+      credits: { employment: empCredit.amount, pension: pension.credit, child: childCr, standard: STANDARD_CREDIT, total: won(creditSum) },
       pension: pension,
       finalTax: finalTax, localTax: localTax,
       paid: { employmentTax: paidEmploymentTax, employmentLocal: won(paidEmploymentTax * LOCAL_RATE), sideIncomeTax: sideIncomeTax, sideLocalTax: sideLocalTax, total: paidTotal },

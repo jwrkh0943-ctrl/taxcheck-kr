@@ -11,6 +11,7 @@
       sideRevenue: UI.readMoney('sRevenue'),
       sideExpense: UI.readMoney('sExpense'),
       dependents: Number($('sDependents').value) || 0,
+      children: Number($('sChildren').value) || 0,
       pension: UI.readMoney('sPension'),
       nationalPension: UI.readMoney('sNational'),
       otherDeductions: UI.readMoney('sOther')
@@ -52,7 +53,9 @@
     UI.setText('sbBase', UI.fmt(r.taxBase) + '원');
     UI.setText('sbTax', UI.fmt(r.grossTax) + '원');
     UI.setText('sbEmp', '-' + UI.fmt(r.credits.employment) + '원');
+    UI.setText('sbChild', '-' + UI.fmt(r.credits.child) + '원');
     UI.setText('sbPension', '-' + UI.fmt(r.credits.pension) + '원');
+    UI.setText('sbStandard', '-' + UI.fmt(r.credits.standard) + '원');
     UI.setText('sbFinal', UI.fmt(r.finalTax) + '원');
     UI.setText('sbLocal', UI.fmt(r.localTax) + '원');
     UI.setText('sbPaid', UI.fmt(r.paid.total) + '원');
@@ -142,6 +145,7 @@
       $(id).addEventListener('input', function () { schedule(renderSide); });
     });
     $('sDependents').addEventListener('change', renderSide);
+    $('sChildren').addEventListener('change', renderSide);
 
     ['vRevenue', 'vPurchases'].forEach(function (id) {
       $(id).addEventListener('input', function () { schedule(renderVat); });
@@ -163,12 +167,14 @@
           UI.setMoney('sExpense', 4000000);
           UI.setMoney('sPension', 3000000);
           $('sDependents').value = '1';
+          $('sChildren').value = '0';
         } else if (kind === 'side-high') {
           UI.setMoney('sGross', 70000000);
           UI.setMoney('sRevenue', 40000000);
           UI.setMoney('sExpense', 8000000);
           UI.setMoney('sPension', 6000000);
           $('sDependents').value = '2';
+          $('sChildren').value = '1';
         }
         $('sPaid').value = '';
         renderSide();

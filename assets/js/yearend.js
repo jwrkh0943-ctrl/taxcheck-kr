@@ -151,7 +151,8 @@
 
     if (r.credits.rent > 0) UI.setText('ck3', '이번 계산에 ' + UI.fmt(r.credits.rent) + '원 반영됨');
     else if (r.gross > 80000000) UI.setText('ck3', '총급여 8,000만원 초과 · 대상 아님');
-    else UI.setText('ck3', '월세를 넣으면 최대 ' + UI.fmt(Math.min(input.rent || 0, 10000000) * (r.gross <= 55000000 ? 0.17 : 0.15)) + '원 공제');
+    else if (input.rent > 0) UI.setText('ck3', '무주택 요건을 체크하면 ' + UI.fmt(Math.min(input.rent, 10000000) * (r.gross <= 55000000 ? 0.17 : 0.15)) + '원 공제');
+    else UI.setText('ck3', '월세를 넣으면 최대 ' + (r.gross <= 55000000 ? '170만원(17%)' : '150만원(15%)') + ' 공제');
 
     UI.announce((showDecisionOnly ? '예상 결정세액 ' : (r.refund ? '예상 환급액 ' : '예상 추가납부액 ')) + UI.fmt(Math.abs(showDecisionOnly ? r.finalTax + r.localTax : r.totalDiff)) + '원');
   }
