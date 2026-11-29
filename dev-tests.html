@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세금체크 KR 계산 엔진 테스트</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="test-page">
+  <h1 style="font-size:24px;margin-bottom:6px">계산 엔진 자체 테스트</h1>
+  <p style="color:var(--muted);font-size:13.5px;margin-bottom:18px">독립 구현(Python)으로 계산한 기대값과 브라우저 엔진 결과를 비교합니다. 이 페이지는 검사용이며 검색에 노출되지 않습니다.</p>
+  <div class="test-summary" id="summary">실행 중…</div>
+  <div class="table-wrap"><table class="test-table" id="table"><thead><tr><th>#</th><th>항목</th><th>기대값</th><th>결과</th><th>판정</th></tr></thead><tbody></tbody></table></div>
+</div>
+
+<script src="assets/js/tax-engine.js"></script>
+<script>
+(function () {
+  var E = window.TaxKR;
+  var cases = [];
+  var pass = 0, fail = 0;
+
+  function eq(name, actual, expected, tolerance) {
+    var tol = tolerance === undefined ? 0 : tolerance;
+    var ok = Math.abs(Number(actual) - Number(expected)) <= tol;
+    cases.push({ name: name, expected: expected, actual: actual, ok: ok });
+    if (ok) pass++; else fail++;
+  }
+
+  /* 근로소득공제 */
+  eq('근로소득공제 총급여 30,000,000', E.workDeduction(30000000), 9750000);
+  eq('근로소득공제 총급여 48,000,000', E.workDeduction(48000000), 12150000);
+  eq('근로소득공제 총급여 72,000,000', E.workDeduction(72000000), 13350000);
+  eq('근로소득공제 총급여 120,000,000', E.workDeduction(120000000), 15150000);
+  eq('근로소득공제 총급여 500,000,000 (한도 2,000만)', E.workDeduction(500000000), 20000000);
+
+  /* 세율 */
+  eq('산출세액 과세표준 30,000,000', E.taxBracket(30000000).tax, 3240000);
+  eq('산출세액 과세표준 50,850,000', E.taxBracket(50850000).tax, 6444000);
+  eq('산출세액 과세표준 98,370,000', E.taxBracket(98370000).tax, 18989500);
+  eq('산출세액 과세표준 1,400,000', E.taxBracket(1400000).tax, 84000);
+
+  /* 근로소득세액공제 */
+  eq('근로소득세액공제 한도 48,000,000', E.employmentCreditLimit(48000000), 660000);
+  eq('근로소득세액공제 30,000,000', E.employmentCredit(E.taxBracket(18750000).tax, 30000000).amount, 740000);
+  eq('근로소득세액공제 120,000,000', E.employmentCredit(E.taxBracket(98370000).tax, 120000000).amount, 500000);
+
+  /* 카드 공제 */
+  var cA = E.cardDeduction({ gross: 48000000, children: 0, credit: 12000000, debit: 6000000, market: 0, transit: 600000, culture: 300000 });
+  eq('카드공제 A 최저사용금액', cA.threshold, 12000000);
+  eq('카드공제 A 공제액', cA.deduction, 2130000);
+  var cB = E.cardDeduction({ gross: 72000000, children: 1, credit: 18000000, debit: 8000000, market: 1200000, transit: 900000, culture: 400000 });
+  eq('카드공제 B 한도(7천만 초과·자녀1)', cB.limit, 2750000);
+  eq('카드공제 B 공제액(추가한도)', cB.deduction, 3300000);
+  var cC = E.cardDeduction({ gross: 30000000, children: 0, credit: 0, debit: 0 });
+  eq('카드공제 C 문턱 미달', cC.deduction, 0);
+  var cD = E.cardDeduction({ gross: 120000000, children: 2, credit: 30000000, debit: 10000000, market: 0, transit: 1200000, culture: 0 });
+  eq('카드공제 D 한도(자녀2)', cD.limit, 3000000);
+  eq('카드공제 D 공제액', cD.deduction, 3480000);
+
+  /* 연말정산 A */
+  var A = E.yearend({ gross: 48000000, paidTax: 0, dependents: 1, children: 0, credit: 12000000, debit: 6000000, market: 0, transit: 600000, culture: 300000, rent: 0, rentEligible: true, pension: 3000000, nationalPension: 0 });
+  eq('A 근로소득금액', A.earnedIncome, 35850000);
+  eq('A 소득공제 합계', A.deductions.total, 5130000);
+  eq('A 과세표준', A.taxBase, 30720000);
+  eq('A 산출세액', A.grossTax, 3348000);
+  eq('A 근로소득세액공제', A.credits.employment, 660000);
+  eq('A 연금계좌 세액공제', A.credits.pension, 450000);
+  eq('A 결정세액', A.finalTax, 2108000);
+  eq('A 지방소득세', A.localTax, 210800);
+
+  var A2 = E.yearend({ gross: 48000000, paidTax: 2877500, dependents: 1, children: 0, credit: 12000000, debit: 6000000, market: 0, transit: 600000, culture: 300000, rent: 0, rentEligible: true, pension: 3000000, nationalPension: 0 });
+  eq('A 환급액(소득세+지방세)', A2.totalDiff, 846450);
+
+  var B = E.yearend({ gross: 72000000, paidTax: 0, dependents: 2, children: 1, credit: 18000000, debit: 8000000, market: 1200000, transit: 900000, culture: 400000, rent: 9600000, rentEligible: true, pension: 6000000 });
+  eq('B 과세표준', B.taxBase, 50850000);
+  eq('B 월세 세액공제', B.credits.rent, 1440000);
+  eq('B 연금 세액공제', B.credits.pension, 720000);
+  eq('B 결정세액', B.finalTax, 3534000);
+
+  var C = E.yearend({ gross: 30000000, paidTax: 0, dependents: 0, children: 0 });
+  eq('C 결정세액(공제 없음)', C.finalTax, 682500);
+
+  var D = E.yearend({ gross: 120000000, paidTax: 25000000, dependents: 1, children: 2, credit: 30000000, debit: 10000000, market: 0, transit: 1200000, culture: 0, rent: 0, rentEligible: true, pension: 3000000 });
+  eq('D 결정세액', D.finalTax, 17449500);
+  eq('D 환급액', D.totalDiff, 8305550);
+
+  /* 종합소득세 */
+  var F = E.comprehensive({ gross: 48000000, paidTax: 2100000, sideRevenue: 20000000, sideExpense: 4000000, dependents: 1, pension: 0, nationalPension: 0, otherDeductions: 0 });
+  eq('F 부업소득금액', F.sideIncome, 16000000);
+  eq('F 종합소득금액', F.totalIncome, 51850000);
+  eq('F 과세표준', F.taxBase, 48850000);
+  eq('F 산출세액', F.grossTax, 6067500);
+  eq('F 결정세액', F.finalTax, 5407500);
+  eq('F 기납부 합계', F.paid.total, 2970000);
+  eq('F 5월 추가납부', F.due, 2978250);
+
+  /* 부가세 */
+  var V = E.vatCompare({ revenue: 80000000, purchases: 25000000, industryRate: 0.15 });
+  eq('부가세 간이 (매출 8천·소매)', V.simple.tax, 1075000);
+  eq('부가세 일반 (매출 8천·매입 2.5천)', V.general.tax, 5000000);
+  var V2 = E.vatCompare({ revenue: 40000000, purchases: 25000000, industryRate: 0.15 });
+  eq('부가세 간이 면제(4,800만 미만)', V2.simple.tax, 0);
+  eq('부가세 면제 플래그', V2.simple.exempt ? 1 : 0, 1);
+  var V3 = E.vatCompare({ revenue: 120000000, purchases: 90000000, industryRate: 0.30 });
+  eq('부가세 일반 환급(매입 큼)', V3.general.tax, -2727273);
+  eq('간이과세 대상 아님(1억 초과)', V3.simpleEligible ? 1 : 0, 0);
+
+  /* 마진 */
+  var M = E.margin({ platform: 'coupang', price: 29900, cogs: 12000, shipping: 3000, packing: 500, ad: 0, returnRate: 5, categoryRate: 0.105, vatMode: 'general' });
+  eq('쿠팡 수수료(패션)', M.feeGross, 4407);
+  eq('쿠팡 건당 순이익', M.profit, 8789);
+  eq('쿠팡 마진율', M.marginRate, 0.3233, 0.001);
+  var M2 = E.margin({ platform: 'smartstore', price: 29900, cogs: 12000, shipping: 3000, packing: 500, ad: 0, returnRate: 5, vatMode: 'general' });
+  eq('스마트스토어 수수료', M2.feeGross, 1479);
+  eq('스마트스토어 순이익', M2.profit, 11451);
+  var M3 = E.margin({ platform: 'kmong', price: 100000, cogs: 0, shipping: 0, packing: 0, ad: 0, returnRate: 0, vatMode: 'general' });
+  eq('크몽 수수료(10만원)', M3.feeGross, 21670);
+  eq('크몽 순이익', M3.profit, 71209);
+  var M4 = E.margin({ platform: 'youtube', price: 1000000, cogs: 0, shipping: 0, packing: 0, ad: 0, returnRate: 0, vatMode: 'general' });
+  eq('유튜브 광고 수수료 45%', M4.feeGross, 450000);
+  eq('유튜브 창작자 몫', M4.profit, 500000);
+  var M5 = E.margin({ platform: 'coupang', price: 10000, cogs: 9000, shipping: 3000, packing: 500, ad: 0, returnRate: 0, categoryRate: 0.108, vatMode: 'general' });
+  eq('손실 케이스 순이익', M5.profit, -3643);
+  eq('손익분기 판매가 > 0', M5.breakeven > 0 ? 1 : 0, 1);
+
+  function min(a, b) { return a < b ? a : b; }
+
+  var tbody = document.querySelector('#table tbody');
+  cases.forEach(function (c, idx) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + (idx + 1) + '</td><td>' + c.name + '</td><td>' +
+      (typeof c.expected === 'number' ? c.expected.toLocaleString('en-US') : c.expected) + '</td><td>' +
+      (typeof c.actual === 'number' ? c.actual.toLocaleString('en-US', { maximumFractionDigits: 4 }) : c.actual) + '</td><td class="' +
+      (c.ok ? 'pass' : 'fail') + '">' + (c.ok ? 'PASS' : 'FAIL') + '</td>';
+    tbody.appendChild(tr);
+  });
+  var sum = document.getElementById('summary');
+  sum.textContent = pass + ' / ' + cases.length + ' 통과' + (fail ? ' · 실패 ' + fail + '건' : ' · 전부 통과');
+  sum.className = 'test-summary ' + (fail ? 'fail' : 'ok');
+  window.__TEST_RESULT = { pass: pass, fail: fail, total: cases.length, failures: cases.filter(function (c) { return !c.ok; }) };
+})();
+</script>
+</body>
+</html>

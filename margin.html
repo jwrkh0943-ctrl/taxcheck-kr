@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쿠팡·스마트스토어·크몽 실수령 마진 계산기 2026 | 세금체크 KR</title>
+<meta name="description" content="판매가·원가·수수료·배송비·부가세를 넣으면 쿠팡, 네이버 스마트스토어, 크몽, 유튜브 광고, 제휴 수익의 실제 순이익과 마진율, 손익분기 판매가를 계산합니다. 2026년 수수료율 반영.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/taxcheck-kr/margin.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2c5cff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="세금체크 KR">
+<meta property="og:title" content="플랫폼 셀러 실수령 마진 계산기 | 세금체크 KR">
+<meta property="og:description" content="쿠팡·스마트스토어·크몽·유튜브 수수료와 부가세를 떼고 실제 남는 돈을 계산하세요.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/taxcheck-kr/margin.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "쿠팡 판매 수수료는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "카테고리별 판매수수료가 4~10.9%이고, 2026년부터는 결제수수료 2.9%가 별도로 표시됩니다. 두 수수료에 각각 부가세 10%가 붙으며, 배송비를 뺀 월 매출이 100만원 이상이면 월 서비스 이용료 55,000원이 부과됩니다." } },
+    { "@type": "Question", "name": "마진율은 매출 대비인가요, 정산금 대비인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기의 마진율은 부가세를 제외한 공급가액 대비 순이익 비율입니다. 통장에 들어오는 정산금 기준으로 보면 수수료만 뺀 금액이므로 마진율이 더 높게 보입니다." } },
+    { "@type": "Question", "name": "크몽 수수료는 몇 퍼센트인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "서비스 이용료가 판매금액 구간별로 16.4%(70만원까지), 9.4%(70만~200만원), 4.4%(200만원 초과)이고, 결제망 이용료 3.3%가 붙은 뒤 그 합계에 부가세 10%가 더해집니다. 70만원 이하 상품은 실효 수수료가 약 21.7%입니다." } },
+    { "@type": "Question", "name": "부가세를 포함해 계산해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "소비자에게 받는 판매가는 부가세를 포함한 금액입니다. 일반과세자는 매출 부가세와 매입 부가세를 상계하므로 순이익에 미치는 영향이 작지만, 간이과세자와 면세사업자는 부가세가 그대로 비용이 됩니다. 계산기에서 과세유형을 선택하면 반영됩니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#margin">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="세금체크 KR 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-name">세금체크 <span>KR</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">연말정산</a>
+      <a href="side-job.html">N잡·사업자</a>
+      <a href="margin.html" aria-current="page">셀러 마진</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main class="page" id="margin">
+  <section class="hero">
+    <span class="hero-badge"><span class="dot"></span>2026년 수수료율 반영</span>
+    <h1>팔고 나서 <em>얼마 남는지</em><br>정확하게 보기</h1>
+    <p class="lead">쿠팡·스마트스토어·크몽·유튜브는 수수료 구조가 다릅니다. 판매가와 원가만 넣으면 수수료, 부가세, 배송비, 반품 손실까지 반영한 순이익과 손익분기 판매가를 계산합니다.</p>
+    <div class="hero-meta">
+      <span class="pill">쿠팡 카테고리 수수료</span>
+      <span class="pill">스마트스토어 주문관리 포함</span>
+      <span class="pill">크몽 구간 요율</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <form class="card" id="marginForm" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>어디서 파나요?</h2>
+          <p>플랫폼을 고르면 2026년 기준 수수료 구조가 적용됩니다.</p>
+          <div class="chips" id="platformChips" style="margin-top:12px" role="group" aria-label="판매 플랫폼 선택">
+            <button class="chip" type="button" data-platform="coupang" aria-pressed="true">쿠팡</button>
+            <button class="chip" type="button" data-platform="smartstore" aria-pressed="false">스마트스토어</button>
+            <button class="chip" type="button" data-platform="kmong" aria-pressed="false">크몽</button>
+            <button class="chip" type="button" data-platform="youtube" aria-pressed="false">유튜브 광고</button>
+            <button class="chip" type="button" data-platform="affiliate" aria-pressed="false">제휴 수익</button>
+            <button class="chip" type="button" data-platform="custom" aria-pressed="false">직접 입력</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="mPrice">판매가 <span class="opt">고객 결제액</span></label>
+              <div class="input-wrap"><input id="mPrice" data-money type="text" value="29,900"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="mCogs">상품 원가 <span class="opt">매입가</span></label>
+              <div class="input-wrap"><input id="mCogs" data-money type="text" value="12,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="mShipping">내가 내는 배송비</label>
+              <div class="input-wrap"><input id="mShipping" data-money type="text" value="3,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="mPacking">포장·부자재</label>
+              <div class="input-wrap"><input id="mPacking" data-money type="text" value="500"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="mAd">건당 광고비</label>
+              <div class="input-wrap"><input id="mAd" data-money type="text" placeholder="0"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="mReturn">반품·교환율</label>
+              <div class="input-wrap"><input id="mReturn" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="5" style="font-size:16px"><span class="unit">%</span></div>
+            </div>
+          </div>
+
+          <div class="group" style="margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)">
+            <div class="field">
+              <label for="mVat">과세유형 <span class="opt">부가세 처리</span></label>
+              <div class="input-wrap select-wrap">
+                <select id="mVat">
+                  <option value="general" selected>일반과세자 — 매출·매입 부가세 상계 (순이익 중립)</option>
+                  <option value="simple">간이과세자 — 부가세가 비용</option>
+                  <option value="exempt">면세사업자 — 부가세 없음</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" id="industryField" style="margin-top:10px;display:none">
+              <label for="mIndustry">간이과세 업종</label>
+              <div class="input-wrap select-wrap">
+                <select id="mIndustry">
+                  <option value="0.15">소매업 · 음식점업 (매출의 1.5%)</option>
+                  <option value="0.20">제조업 · 농림어업 (2%)</option>
+                  <option value="0.25">숙박업 (2.5%)</option>
+                  <option value="0.30">건설 · 정보통신 · 기타 서비스 (3%)</option>
+                  <option value="0.40">전문·과학·기술 서비스 (4%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fee-settings" data-for="coupang" style="margin-top:12px">
+              <div class="field">
+                <label for="mCategory">쿠팡 카테고리 <span class="opt">판매수수료율</span></label>
+                <div class="input-wrap select-wrap"><select id="mCategory"></select></div>
+              </div>
+              <p class="group-hint" style="margin-top:6px">결제수수료 2.9%가 판매수수료와 별도로 붙습니다(2026년 개편). 두 수수료에 부가세 10%가 각각 더해집니다.</p>
+            </div>
+
+            <div class="fee-settings" data-for="smartstore" style="margin-top:12px;display:none">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="mSalesFee">판매수수료</label>
+                  <div class="input-wrap select-wrap">
+                    <select id="mSalesFee">
+                      <option value="0.03" selected>3% — 검색·가격비교 유입</option>
+                      <option value="0.01">1% — 판매자 마케팅 링크 유입</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="mOrderFee">주문관리 수수료</label>
+                  <div class="input-wrap select-wrap">
+                    <select id="mOrderFee">
+                      <option value="0.01947" selected>1.947% — 연 매출 3억 이하</option>
+                      <option value="0.02563">2.563% — 3억~5억</option>
+                      <option value="0.02728">2.728% — 5억~10억</option>
+                      <option value="0.03003">3.003% — 10억~30억</option>
+                      <option value="0.0363">3.63% — 30억 초과</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <p class="group-hint" style="margin-top:6px">두 수수료 모두 부가세 포함 요율로 정산됩니다.</p>
+            </div>
+
+            <div class="fee-settings" data-for="kmong" style="margin-top:12px;display:none">
+              <p class="group-hint">서비스 이용료 16.4%(70만원까지) · 9.4%(70만~200만원) · 4.4%(200만원 초과) + 결제망 3.3%, 그 합계에 부가세 10%. 70만원 이하 상품은 실효 약 21.7%입니다.</p>
+            </div>
+
+            <div class="fee-settings" data-for="youtube" style="margin-top:12px;display:none">
+              <p class="group-hint">YouTube가 광고 수익의 45%를 가져가고 창작자가 55%를 받습니다. 멤버십·슈퍼챗은 30%가 플랫폼 몫입니다(별도 계산).</p>
+            </div>
+
+            <div class="fee-settings" data-for="affiliate" style="margin-top:12px;display:none">
+              <div class="field">
+                <label for="mAffRate">제휴 수수료율 <span class="opt">판매가 대비</span></label>
+                <div class="input-wrap"><input id="mAffRate" type="number" min="0" max="100" step="0.1" value="3" inputmode="decimal" style="font-size:16px"><span class="unit">%</span></div>
+              </div>
+              <p class="group-hint" style="margin-top:6px">판매가에 제휴 수수료율을 곱한 금액이 내 수입입니다. 원가는 0으로 두세요.</p>
+            </div>
+
+            <div class="fee-settings" data-for="custom" style="margin-top:12px;display:none">
+              <div class="field">
+                <label for="mCustomRate">플랫폼 수수료율</label>
+                <div class="input-wrap"><input id="mCustomRate" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal" style="font-size:16px"><span class="unit">%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group" style="margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)">
+            <legend class="group-title"><span class="step">＋</span>월 단위로 보기</legend>
+            <div class="field">
+              <label for="mUnits">월 판매 건수</label>
+              <div class="input-wrap"><input id="mUnits" type="number" min="0" step="1" inputmode="numeric" value="100" style="font-size:16px"><span class="unit">건</span></div>
+            </div>
+          </div>
+        </div>
+      </form>
+      <p class="group-hint" style="margin-top:12px">수수료율은 2026년 11월 공개 자료 기준입니다. 실제 정산 요율은 판매자센터(쿠팡 윙·스마트스토어센터·크몽 전문가센터)에서 확인해 직접 입력하세요.</p>
+    </div>
+
+    <aside class="result" aria-label="계산 결과">
+      <div class="result-card" id="marginCard">
+        <div class="result-top">
+          <div class="result-label" id="marginLabel">건당 순이익</div>
+          <div class="result-amount num" id="marginAmount">0<span class="won-sign">원</span></div>
+          <div class="result-sub" id="marginSub">마진율 0%</div>
+          <div class="result-note" id="marginNote">판매가와 원가를 넣으면 계산됩니다.</div>
+        </div>
+        <div class="result-body">
+          <dl class="breakdown">
+            <div class="brow"><dt>고객 결제액</dt><dd class="v" id="mbPrice">0</dd></div>
+            <div class="brow"><dt>플랫폼 수수료 <span class="opt" id="mbFeeLabel"></span></dt><dd class="v minus" id="mbFee">-</dd></div>
+            <div class="brow"><dt>공급가액 <span class="opt">부가세 제외</span></dt><dd class="v" id="mbNet">0</dd></div>
+            <div class="brow"><dt>상품 원가</dt><dd class="v minus" id="mbCogs">-</dd></div>
+            <div class="brow"><dt>배송비</dt><dd class="v minus" id="mbShip">-</dd></div>
+            <div class="brow"><dt>포장·부자재</dt><dd class="v minus" id="mbPack">-</dd></div>
+            <div class="brow"><dt>광고비</dt><dd class="v minus" id="mbAd">-</dd></div>
+            <div class="brow"><dt>반품 손실</dt><dd class="v minus" id="mbReturn">-</dd></div>
+            <div class="brow"><dt>부가세 부담</dt><dd class="v minus" id="mbVat">-</dd></div>
+            <div class="brow total"><dt>건당 순이익</dt><dd class="v" id="mbProfit">0</dd></div>
+            <div class="brow"><dt>통장에 들어오는 정산금</dt><dd class="v muted" id="mbSettle">0</dd></div>
+            <div class="brow"><dt>손익분기 판매가</dt><dd class="v" id="mbBreakeven">-</dd></div>
+            <div class="brow"><dt>월 순이익 <span class="opt" id="mbUnitsLabel"></span></dt><dd class="v" id="mbMonthly">0</dd></div>
+          </dl>
+          <div class="tip" id="marginTip">수수료 구조가 바뀌면 결과도 바로 바뀝니다.</div>
+        </div>
+      </div>
+      <a class="promo" href="side-job.html" style="margin-top:14px">
+        <span class="promo-tag">사업자라면</span>
+        <h3>부가세·종합소득세까지 함께</h3>
+        <p>매출이 늘면 부가세 신고와 5월 종합소득세가 따라옵니다. 간이·일반 유형과 5월 납부액을 미리 확인하세요.</p>
+        <span class="go">N잡·사업자 계산기 →</span>
+      </a>
+    </aside>
+  </div>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>마진이 사라지는 다섯 곳</h2>
+        <p>판매가에서 원가만 빼면 실제보다 많이 남는 것처럼 보입니다.</p>
+      </div>
+    </div>
+    <div class="checklist">
+      <article class="check-item">
+        <span class="idx">1</span>
+        <div>
+          <h3>수수료에 붙는 부가세</h3>
+          <p>쿠팡·크몽은 수수료에 부가세 10%가 별도로 붙습니다. 일반과세자는 매입세액으로 돌려받지만, 간이과세자는 그대로 비용입니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">2</span>
+        <div>
+          <h3>받는 사람이 내는 배송비</h3>
+          <p>무료배송은 판매가에 배송비가 숨어 있는 셈입니다. 반품이 나면 왕복 배송비와 포장비가 한 번 더 나갑니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">3</span>
+        <div>
+          <h3>월 서비스 이용료</h3>
+          <p>쿠팡은 배송비를 뺀 월 매출이 100만원을 넘으면 월 55,000원(부가세 포함)을 한 번 더 뗍니다. 건당으로 나누면 판매량이 적을수록 부담이 큽니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">4</span>
+        <div>
+          <h3>반품·교환 비용</h3>
+          <p>반품률 5%는 생각보다 큽니다. 반품 1건당 왕복 배송비와 재포장비가 발생하고, 상품이 훼손되면 원가까지 날아갑니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">5</span>
+        <div>
+          <h3>광고비와 쿠폰</h3>
+          <p>판매가를 올려 광고를 돌리면 수수료도 함께 올라갑니다. 수수료는 광고비를 뺀 결제액이 아니라 고객이 실제로 낸 금액에 붙기 때문입니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">6</span>
+        <div>
+          <h3>손익분기 판매가는 얼마인가</h3>
+          <p>이 계산기는 순이익이 0이 되는 판매가를 함께 보여줍니다. 할인 폭을 정하기 전에 이 선을 먼저 확인하세요.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head"><div><h2>자주 묻는 질문</h2><p>수수료와 마진 계산에서 헷갈리는 것들.</p></div></div>
+    <div class="faq">
+      <details open>
+        <summary>마진율은 무엇을 기준으로 하나요?</summary>
+        <div class="answer"><p>부가세를 제외한 공급가액 대비 순이익 비율입니다. 통장에 들어오는 정산금은 수수료만 뺀 금액이라 마진율이 더 높게 보이니, 원가·배송비·광고비를 모두 넣은 이 계산기의 숫자를 기준으로 판단하세요.</p></div>
+      </details>
+      <details>
+        <summary>쿠팡 수수료는 판매가에 붙나요, 배송비에도 붙나요?</summary>
+        <div class="answer"><p>고객이 실제로 결제한 최종 금액에 붙습니다. 판매가에 배송비를 더하고 쿠폰·할인을 뺀 금액이 기준이라, 구매자 부담 배송비에도 판매수수료와 결제수수료가 계산됩니다.</p></div>
+      </details>
+      <details>
+        <summary>크몽은 왜 20%가 아니라 21.7%로 계산되나요?</summary>
+        <div class="answer"><p>서비스 이용료 16.4%와 결제망 이용료 3.3%를 더한 19.7%에, 그 수수료 합계의 10%에 해당하는 부가세가 붙기 때문입니다. 70만원 이하 상품은 (16.4+3.3)×1.1 = 21.67%가 실제로 빠집니다.</p></div>
+      </details>
+      <details>
+        <summary>유튜브 광고 수익은 얼마나 남나요?</summary>
+        <div class="answer"><p>광고 수익의 55%가 창작자 몫입니다(YouTube 45%). 여기에 영상 제작 비용(썸네일·편집·음원)과 세금이 별도로 나갑니다. 이 계산기의 ‘판매가’에 광고 수익을 넣으면 창작자 몫이 순이익으로 계산됩니다.</p></div>
+      </details>
+      <details>
+        <summary>이 계산 결과로 판매가를 정해도 되나요?</summary>
+        <div class="answer"><p>출발점으로 쓰세요. 실제 정산 요율은 카테고리·유입 경로·판매자 등급에 따라 달라지고, 반품률과 광고비는 상품마다 다릅니다. 판매자센터의 실제 정산 내역과 이 계산기를 한두 달 대조하면 오차를 줄일 수 있습니다.</p></div>
+      </details>
+    </div>
+    <div class="ad-slot" data-ad-slot="margin-bottom" style="margin-top:14px">
+      광고 영역
+      <small>AdSense 승인 후 이 자리에 표시됩니다</small>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <div class="foot-links">
+      <a href="index.html">연말정산 계산기</a>
+      <a href="side-job.html">N잡·사업자 세금</a>
+      <a href="margin.html">셀러 마진</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="about.html">사이트 소개</a>
+    </div>
+    <div class="disclaimer">
+      <b>면책 안내</b> · 모의 계산용 참고 자료입니다. 수수료율은 2026년 11월 공개된 요율을 반영했으며, 실제 계약·카테고리·유입 경로에 따라 달라질 수 있습니다. 부가세·소득세 처리는 사업자 유형에 따라 다르므로 세무사 확인을 권합니다.
+    </div>
+    <p style="margin-top:14px">© 2026 세금체크 KR · 기준 세법 확인 2026년 11월 · 100% 브라우저 로컬 계산</p>
+  </footer>
+</main>
+
+<div class="mobile-summary" role="status">
+  <div>
+    <div class="ms-label" id="msLabel">건당 순이익</div>
+    <div class="ms-value" id="msValue">0원</div>
+  </div>
+  <button class="ms-btn" type="button" onclick="document.querySelector('.result').scrollIntoView({behavior:'smooth',block:'start'})">내역 보기</button>
+</div>
+<div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+<script src="assets/js/tax-engine.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/margin.js"></script>
+</body>
+</html>

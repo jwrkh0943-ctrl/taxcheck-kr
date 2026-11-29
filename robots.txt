@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /dev-tests.html
+
+Sitemap: https://jwrkh0943-ctrl.github.io/taxcheck-kr/sitemap.xml
