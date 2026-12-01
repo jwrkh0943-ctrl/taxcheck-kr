@@ -180,7 +180,7 @@
       : '• 2026년 건강보험료율 7.19%, 장기요양보험료율 0.9448%를 적용합니다.';
 
     UI.setMobileSummary('월 실수령', UI.fmt(r.netMonthly) + '원', r.netMonthly > 0 ? 'plus' : '');
-    UI.announce('월 실수령 ' + UI.fmt(r.netMonthly) + '원, 5월 ' + label + ' ' + UI.fmt(due) + '원');
+    UI.announce('월 실수령 ' + UI.fmt(r.netMonthly) + '원, ' + label + ' ' + UI.fmt(due) + '원');
   }
 
   var timer = null;
