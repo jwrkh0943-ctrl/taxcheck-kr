@@ -10,6 +10,7 @@
 | --- | --- |
 | `index.html` | 직장인 연말정산 환급액 미리보기 — 근로소득공제, 기본공제, 신용카드 등 소득공제(25% 초과 15/30/40%), 월세·연금계좌·자녀·근로소득 세액공제, 지방소득세 |
 | `side-job.html` | 급여 + 부업(3.3%) 종합소득세 5월 정산, 간이과세 vs 일반과세 부가세 비교 |
+| `creator.html` | 애드센스·쿠팡파트너스·해외 제휴 수익의 3.3% 원천징수, 달러 환산, 5월 종합소득세, 2026년 건강보험료(보수 외 소득 2,000만원·지역가입자 소득+재산)를 반영한 월 실수령액 |
 | `margin.html` | 쿠팡·스마트스토어·크몽·유튜브·제휴 수익의 수수료·부가세 반영 순이익, 마진율, 손익분기 판매가 |
 | `about.html` · `privacy.html` | 계산 기준(법 조문)과 개인정보처리방침 |
 | `dev-tests.html` | 계산 엔진 자체 테스트(검색 비노출) |
@@ -23,15 +24,18 @@
 - 신용카드 등 소득공제: 조세특례제한법 §126의2 (2026년부터 자녀 수별 한도 가산)
 - 월세 세액공제: 조세특례제한법 §95의2
 - 간이과세 기준 1억 400만원·부가율·납부면제 4,800만원: 부가가치세법 §61·§63·§69
+- 크리에이터 사업소득 합산·원천징수 3.3%: 소득세법 §19·§70·§129
+- 2026년 건강보험료율 7.19%·장기요양 0.9448%·재산점수당 211.5원: 국민건강보험법 §71·§73, 시행령 §41·§44·별표4
+- 보수 외 소득 2,000만원 초과 소득월액보험료, 지역가입자 소득+재산 부과: 국민건강보험법 시행령 §41·§44
 
 ## 구조
 
 ```
-index.html  side-job.html  margin.html  about.html  privacy.html
+index.html  side-job.html  creator.html  margin.html  about.html  privacy.html
 assets/css/style.css
 assets/js/tax-engine.js   ← 계산 엔진 (의존성 없음)
 assets/js/common.js       ← 테마·숫자 입력·공용 UI
-assets/js/yearend.js  sidejob.js  margin.js
+assets/js/yearend.js  sidejob.js  creator.js  margin.js
 sitemap.xml  robots.txt
 ```
 

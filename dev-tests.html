@@ -134,6 +134,47 @@
   eq('손실 케이스 순이익', M5.profit, -3643);
   eq('손익분기 판매가 > 0', M5.breakeven > 0 ? 1 : 0, 1);
 
+  /* 크리에이터(N잡) — 애드센스·쿠팡파트너스 + 2026년 건보료 */
+  var CR1 = E.creator({ domestic: 24000000, overseasUsd: 1500, fxRate: 1380, expense: 2607000, employed: true, gross: 48000000, dependents: 1 });
+  eq('CR1 해외 환산(1,500달러)', CR1.overseas, 2070000);
+  eq('CR1 사업소득금액', CR1.businessIncome, 23463000);
+  eq('CR1 종합소득금액', CR1.totalIncome, 59313000);
+  eq('CR1 과세표준', CR1.taxBase, 56313000);
+  eq('CR1 산출세액', CR1.grossTax, 7755120);
+  eq('CR1 결정세액', CR1.finalTax, 6965120);
+  eq('CR1 사업소득분 세금 부담', CR1.businessBurden, 4496382);
+  eq('CR1 기납부 합계', CR1.paid.total, 3957250);
+  eq('CR1 5월 추가납부', CR1.due, 3704382);
+  eq('CR1 보수외 건보료 월', CR1.health.monthlyHealth, 20749);
+  eq('CR1 건보료 연 부담(장기요양 포함)', CR1.health.yearlyTotal, 281712);
+  eq('CR1 연 실수령', CR1.netAnnual, 18684906);
+  eq('CR1 월 실수령', CR1.netMonthly, 1557076);
+
+  var CR2 = E.creator({ domestic: 12000000, overseasUsd: 0, fxRate: 1380, expense: 0, employed: false });
+  eq('CR2 지역가입자 월 보험료', CR2.health.monthlyHealth, 71900);
+  eq('CR2 장기요양 월', CR2.health.monthlyLtc, 9448);
+  eq('CR2 5월 추가납부', CR2.due, 154000);
+
+  var CR3 = E.creator({ domestic: 0, overseasUsd: 10000, fxRate: 1380, expense: 0, employed: false });
+  eq('CR3 해외만 있을 때 환산', CR3.revenue, 13800000);
+  eq('CR3 5월 추가납부(원천징수 0)', CR3.due, 668800);
+
+  var CR4 = E.creator({ domestic: 60000000, overseasUsd: 3000, fxRate: 1380, expense: 10000000, employed: true, gross: 72000000, dependents: 2 });
+  eq('CR4 결정세액', CR4.finalTax, 21831500);
+  eq('CR4 5월 추가납부', CR4.due, 14768050);
+  eq('CR4 보수외 건보료 월', CR4.health.monthlyHealth, 204556);
+
+  var CR5 = E.creator({ domestic: 5000000, overseasUsd: 200, fxRate: 1380, expense: 0, employed: true, gross: 30000000 });
+  eq('CR5 보수외 2,000만원 이하 건보료 0', CR5.health.yearlyTotal, 0);
+
+  var CR6 = E.creator({ domestic: 40000000, overseasUsd: 0, fxRate: 1380, expense: 4000000, employed: false, healthMode: 'regional', propertyTaxBase: 300000000 });
+  eq('CR6 재산 등급 점수', CR6.health.points, 586);
+  eq('CR6 재산 몫', CR6.health.propertyPart, 123939);
+  eq('CR6 소득 몫', CR6.health.incomePart, 215700);
+  eq('CR6 월 보험료 합계', CR6.health.monthlyHealth, 339639);
+  eq('CR6 건보료 연 부담', CR6.health.yearlyTotal, 4611228);
+  eq('CR6 재산 1억 이하 점수 0', E.propertyPoints(100000000).points, 0);
+
   function min(a, b) { return a < b ? a : b; }
 
   var tbody = document.querySelector('#table tbody');
