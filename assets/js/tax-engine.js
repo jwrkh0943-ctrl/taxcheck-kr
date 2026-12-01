@@ -282,6 +282,195 @@
     };
   }
 
+  /* ---------- 크리에이터 수입: 애드센스·제휴 + 건보료 (2026년 기준) ----------
+     근거: 소득세법 §19·§55·§70·§129, 국민건강보험법 §71·§73,
+           같은 법 시행령 §41·§44·별표4, 2026년 보험료율 7.19%·장기요양 0.9448%
+     - 국내 제휴(쿠팡파트너스 등 계속·반복 수수료)는 사업소득 3.3% 원천징수 후 지급
+     - 해외(애드센스·PartnerStack 등)는 원천징수 없이 전액 입금 → 5월에 직접 정산
+     - 직장가입자는 보수 외 소득 평가액 2,000만원 초과분에 소득월액보험료(전액 본인)
+     - 지역가입자는 (연 소득÷12×7.19%) + (재산점수×211.5원), 세대 단위
+  */
+  var HEALTH = {
+    rate: 0.0719,          // 2026년 건강보험료율 (직장·지역 동일)
+    ltc: 0.009448,         // 2026년 장기요양보험료율
+    point: 211.5,          // 지역가입자 재산보험료부과점수당 금액
+    threshold: 20000000,   // 보수 외 소득 부과 기준 (연)
+    monthlyMin: 20160,     // 지역가입자 월 보험료 하한 (2026)
+    monthlyMax: 4591740,   // 지역가입자 월 보험료 상한 (2026)
+    propertyBase: 100000000 // 지역가입자 재산 1억원 기본 공제
+  };
+  HEALTH.ltcFactor = HEALTH.ltc / HEALTH.rate;
+
+  /* 국민건강보험법 시행령 별표4 — 재산(1억원 공제 후) 등급별 점수 */
+  var PROPERTY_GRADES = [
+    [4500000, 22], [9000000, 44], [13500000, 66], [18000000, 97], [22500000, 122],
+    [27000000, 146], [31500000, 171], [36000000, 195], [40500000, 219], [45000000, 244],
+    [50200000, 268], [55900000, 294], [62200000, 320], [69300000, 344], [77100000, 365],
+    [85900000, 386], [95700000, 412], [107000000, 439], [119000000, 465], [133000000, 490],
+    [148000000, 516], [164000000, 535], [183000000, 559], [204000000, 586], [227000000, 611],
+    [253000000, 637], [281000000, 659], [313000000, 681], [349000000, 706], [388000000, 731],
+    [432000000, 757], [481000000, 785], [536000000, 812], [597000000, 841], [665000000, 881],
+    [740000000, 921], [824000000, 961], [918000000, 1001], [1030000000, 1041], [1140000000, 1091],
+    [1270000000, 1141], [1420000000, 1191], [1580000000, 1241], [1760000000, 1291], [1960000000, 1341],
+    [2180000000, 1391], [2420000000, 1451], [2700000000, 1511], [3000000000, 1571], [3300000000, 1641],
+    [3630000000, 1711], [3993000000, 1781], [4392300000, 1851], [4831530000, 1921], [5314680000, 1991],
+    [5846150000, 2061], [6430770000, 2131], [7073850000, 2201], [7781240000, 2271], [Infinity, 2341]
+  ];
+
+  function propertyPoints(propertyTaxBase) {
+    var base = Math.max(0, num(propertyTaxBase)) - HEALTH.propertyBase;
+    if (base <= 0) return { grade: 0, points: 0, base: 0 };
+    for (var i = 0; i < PROPERTY_GRADES.length; i++) {
+      if (base <= PROPERTY_GRADES[i][0]) {
+        return { grade: i + 1, points: PROPERTY_GRADES[i][1], base: won(base) };
+      }
+    }
+    return { grade: 60, points: 2341, base: won(base) };
+  }
+
+  function creatorHealth(o) {
+    o = o || {};
+    var mode = o.mode || 'employee';
+    var businessIncome = Math.max(0, num(o.businessIncome));
+    var earnedIncome = Math.max(0, num(o.earnedIncome));
+    var result = {
+      mode: mode, rate: HEALTH.rate, ltcRate: HEALTH.ltc, pointValue: HEALTH.point,
+      assess: 0, excess: 0, monthlyHealth: 0, monthlyLtc: 0,
+      monthlyTotal: 0, yearlyHealth: 0, yearlyLtc: 0, yearlyTotal: 0,
+      incomePart: 0, propertyPart: 0, grade: 0, points: 0, propertyBase: 0, capped: false
+    };
+    if (mode === 'none') return result;
+
+    if (mode === 'employee') {
+      // 본업 급여는 보수월액보험료로 이미 부과되므로 제외.
+      // 사업소득·기타소득은 소득금액 100%, 다른 근로·연금소득은 50% 평가
+      var assess = businessIncome;
+      var excess = Math.max(0, assess - HEALTH.threshold);
+      var monthlyBase = excess / 12;
+      result.assess = won(assess);
+      result.excess = won(excess);
+      result.monthlyBase = won(monthlyBase);
+      result.monthlyHealth = won(monthlyBase * HEALTH.rate);
+      result.monthlyLtc = won(result.monthlyHealth * HEALTH.ltcFactor);
+      result.monthlyTotal = result.monthlyHealth + result.monthlyLtc;
+      result.yearlyHealth = result.monthlyHealth * 12;
+      result.yearlyLtc = result.monthlyLtc * 12;
+      result.yearlyTotal = result.yearlyHealth + result.yearlyLtc;
+      result.incomePart = result.monthlyHealth;
+      return result;
+    }
+
+    // 지역가입자: 소득 몫 + 재산 몫
+    var incomeAssess = businessIncome + earnedIncome * 0.5;
+    var monthlyIncomeBase = incomeAssess / 12;
+    var incomePremium = monthlyIncomeBase * HEALTH.rate;
+    var floorBase = HEALTH.monthlyMin / HEALTH.rate; // 소득월액 28만원 기준
+    if (monthlyIncomeBase <= floorBase && (incomeAssess > 0 || num(o.propertyTaxBase) > 0)) {
+      incomePremium = HEALTH.monthlyMin;
+    }
+    var prop = propertyPoints(o.propertyTaxBase);
+    var propertyPremium = prop.points * HEALTH.point;
+    var total = incomePremium + propertyPremium;
+    result.capped = total > HEALTH.monthlyMax;
+    total = Math.min(total, HEALTH.monthlyMax);
+    result.assess = won(incomeAssess);
+    result.incomePart = won(incomePremium);
+    result.propertyPart = won(propertyPremium);
+    result.grade = prop.grade;
+    result.points = prop.points;
+    result.propertyBase = prop.base;
+    result.monthlyHealth = won(total);
+    result.monthlyLtc = won(result.monthlyHealth * HEALTH.ltcFactor);
+    result.monthlyTotal = result.monthlyHealth + result.monthlyLtc;
+    result.yearlyHealth = result.monthlyHealth * 12;
+    result.yearlyLtc = result.monthlyLtc * 12;
+    result.yearlyTotal = result.yearlyHealth + result.yearlyLtc;
+    return result;
+  }
+
+  function creator(input) {
+    var i = input || {};
+    var domestic = Math.max(0, num(i.domestic));                  // 국내 제휴 수수료 (3.3% 원천징수 전)
+    var overseasUsd = Math.max(0, num(i.overseasUsd));            // 해외 수익 (달러)
+    var fxRate = num(i.fxRate) > 0 ? num(i.fxRate) : 1380;
+    var overseas = Math.round(overseasUsd * fxRate);
+    var revenue = domestic + overseas;
+    var expense = clamp(num(i.expense), 0, revenue);
+    var businessIncome = Math.max(0, revenue - expense);
+
+    var employed = !!i.employed;
+    var gross = employed ? Math.max(0, num(i.gross)) : 0;
+    var dependents = Math.floor(clamp(num(i.dependents), 0, 20));
+    var nationalPension = Math.max(0, num(i.nationalPension));
+
+    var workDed = employed ? workDeduction(gross) : 0;
+    var earnedIncome = employed ? Math.max(0, gross - workDed) : 0;
+    var totalIncome = businessIncome + earnedIncome;
+
+    var personal = BASIC_DEDUCTION * (1 + dependents);
+    var incomeDeduction = personal + nationalPension;
+    var taxBase = Math.max(0, totalIncome - incomeDeduction);
+    var bracket = taxBracket(taxBase);
+    var grossTax = bracket.tax;
+
+    var share = totalIncome > 0 ? earnedIncome / totalIncome : 0;
+    var earnedTax = grossTax * share;
+    var empCredit = employed && earnedTax > 0 ? employmentCredit(earnedTax, gross).amount : 0;
+    var standard = STANDARD_CREDIT;
+    var creditTotal = Math.min(grossTax, empCredit + standard);
+    var finalTax = Math.max(0, grossTax - creditTotal);
+    var localTax = won(finalTax * LOCAL_RATE);
+    var totalTax = finalTax + localTax;
+
+    // 본업만 있을 때의 세금 (크리에이터 수입 때문에 늘어난 세금을 가르기 위해)
+    var baseTaxBase = Math.max(0, earnedIncome - incomeDeduction);
+    var baseGross = taxBracket(baseTaxBase).tax;
+    var baseEmp = employed ? employmentCredit(baseGross, gross).amount : 0;
+    var baseFinal = Math.max(0, baseGross - Math.min(baseGross, baseEmp + standard));
+    var baseLocal = won(baseFinal * LOCAL_RATE);
+    var baseTotal = baseFinal + baseLocal;
+    var businessBurden = Math.max(0, totalTax - baseTotal);
+
+    // 기납부: 국내 3.3% + 본업 근로 원천징수(자동 추정)
+    var domesticTax = won(domestic * 0.03);
+    var domesticLocal = won(domestic * 0.003);
+    var employmentWithholding = employed ? baseFinal : 0;
+    var employmentLocal = employed ? baseLocal : 0;
+    var paidTotal = domesticTax + domesticLocal + employmentWithholding + employmentLocal;
+    var due = totalTax - paidTotal;
+
+    var healthMode = i.healthMode || (employed ? 'employee' : 'regional');
+    var health = creatorHealth({
+      mode: healthMode, businessIncome: businessIncome, earnedIncome: earnedIncome,
+      propertyTaxBase: i.propertyTaxBase
+    });
+
+    var netAnnual = businessIncome - businessBurden - health.yearlyTotal;
+
+    return {
+      domestic: won(domestic), overseasUsd: overseasUsd, fxRate: fxRate, overseas: overseas,
+      revenue: revenue, expense: won(expense), businessIncome: businessIncome,
+      employed: employed, gross: won(gross), workDeduction: workDed, earnedIncome: earnedIncome,
+      totalIncome: totalIncome, personal: won(personal), nationalPension: won(nationalPension),
+      incomeDeduction: won(incomeDeduction), taxBase: taxBase, grossTax: grossTax,
+      marginalRate: bracket.rate, employmentShare: share, employmentTax: won(earnedTax),
+      credits: { employment: empCredit, standard: standard, total: won(creditTotal) },
+      finalTax: finalTax, localTax: localTax, totalTax: totalTax,
+      base: { taxBase: baseTaxBase, grossTax: baseGross, finalTax: baseFinal, localTax: baseLocal, total: baseTotal },
+      businessBurden: businessBurden,
+      paid: {
+        domesticTax: domesticTax, domesticLocal: domesticLocal,
+        employmentTax: employmentWithholding, employmentLocal: employmentLocal, total: paidTotal
+      },
+      due: due, additional: due >= 0,
+      health: health,
+      netAnnual: netAnnual, netMonthly: won(netAnnual / 12),
+      effectiveTaxRate: businessIncome > 0 ? businessBurden / businessIncome : 0,
+      burdenRate: revenue > 0 ? (businessBurden + health.yearlyTotal) / revenue : 0,
+      takeHomeRate: revenue > 0 ? netAnnual / revenue : 0
+    };
+  }
+
   /* ---------- 부가세: 간이 vs 일반 (부가가치세법 §61·§63·§69) ---------- */
   var VAT_INDUSTRIES = [
     { key: 'retail', label: '소매업 · 음식점업', rate: 0.15 },
@@ -446,6 +635,8 @@
     BASIC_DEDUCTION: BASIC_DEDUCTION, PENSION_LIMIT: PENSION_LIMIT, RENT_LIMIT: RENT_LIMIT,
     STANDARD_CREDIT: STANDARD_CREDIT, BRACKETS: BRACKETS,
     VAT_INDUSTRIES: VAT_INDUSTRIES, COUPANG_CATEGORIES: COUPANG_CATEGORIES,
+    HEALTH: HEALTH, PROPERTY_GRADES: PROPERTY_GRADES, propertyPoints: propertyPoints,
+    creatorHealth: creatorHealth, creator: creator,
     num: num, won: won,
     workDeduction: workDeduction, taxBracket: taxBracket, incomeTax: taxBracket,
     employmentCreditLimit: employmentCreditLimit, employmentCredit: employmentCredit,
