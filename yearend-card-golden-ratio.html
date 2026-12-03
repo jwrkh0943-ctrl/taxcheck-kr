@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12월 연말정산 카드 황금비율 계산기 | 신용카드 vs 체크카드·월세 2026 | 세금체크 KR</title>
+<meta name="description" content="2026년 12월 남은 4주 동안 신용카드와 체크카드·현금영수증을 어떤 비율로 써야 연말정산 환급이 최대인지 계산합니다. 총급여 25% 문턱, 카드 공제 한도, 전통시장·대중교통 추가한도, 월세 세액공제와 현금영수증 소득공제 유불리까지 한 번에 확인하세요.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/taxcheck-kr/yearend-card-golden-ratio.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2c5cff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="세금체크 KR">
+<meta property="og:title" content="12월 카드 황금비율 계산기 | 신용카드 vs 체크카드·월세 2026">
+<meta property="og:description" content="12월 31일 전에 카드를 어떻게 써야 2026년 연말정산 환급이 최대인지 1초 만에 계산합니다. 문턱·한도·월세까지 반영.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/taxcheck-kr/yearend-card-golden-ratio.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jwrkh0943-ctrl.github.io/taxcheck-kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@media (max-width: 560px) {
+  .header-inner { flex-wrap: wrap; }
+  .nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .nav a { flex: 0 0 auto; }
+}
+#goldenCard .result-amount { font-size: clamp(26px, 4.8vw, 34px); letter-spacing: -.04em; }
+.ratio-bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; background: var(--bg-soft); margin-top: 10px; }
+.ratio-bar span { height: 100%; }
+.ratio-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.ratio-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 99px; margin-right: 4px; }
+.stage-table td, .stage-table th { white-space: nowrap; }
+.badge-soft { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; background: var(--brand-soft); color: var(--brand); }
+.badge-soft.warn { background: var(--coral-soft); color: var(--coral); }
+.badge-soft.ok { background: var(--mint-soft); color: var(--mint); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "12월 연말정산 카드 황금비율 계산기",
+  "url": "https://jwrkh0943-ctrl.github.io/taxcheck-kr/yearend-card-golden-ratio.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any browser",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "2026년 12월 남은 기간의 지출을 신용카드·체크카드·현금영수증·전통시장·대중교통에 어떻게 나눠 써야 신용카드 등 소득공제와 월세 세액공제가 최대가 되는지 계산합니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "세금체크 KR", "item": "https://jwrkh0943-ctrl.github.io/taxcheck-kr/" },
+    { "@type": "ListItem", "position": 2, "name": "12월 카드 황금비율 계산기", "item": "https://jwrkh0943-ctrl.github.io/taxcheck-kr/yearend-card-golden-ratio.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "12월에 카드를 더 쓰면 연말정산 환급이 무조건 늘어나나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 세 가지 조건을 모두 넘겨야 환급이 늘어납니다. 첫째, 카드·현금영수증 사용액 합계가 총급여의 25%를 넘어야 하고, 둘째, 카드 소득공제 기본한도(총급여 7천만원 이하 300만원, 초과 250만원, 자녀 1명 350만원·275만원, 2명 이상 400만원·300만원)가 남아 있어야 하며, 셋째, 결정세액이 0원보다 커야 합니다. 셋째 조건이 깨지면 카드 공제를 늘려도 돌려받을 세금이 없습니다." } },
+    { "@type": "Question", "name": "12월에는 신용카드와 체크카드 중 무엇을 써야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총급여 25% 문턱을 아직 넘지 못했다면 문턱까지는 신용카드로 채우는 편이 유리합니다. 문턱 금액은 공제율이 낮은 신용카드 사용분부터 차감되므로, 체크카드로 문턱을 채우면 30% 공제가 그만큼 깎이기 때문입니다. 문턱을 넘은 뒤에는 체크카드·현금영수증(30%)이 신용카드(15%)보다 두 배 많은 공제를 만듭니다." } },
+    { "@type": "Question", "name": "전통시장·대중교통 40% 공제는 2026년에도 적용되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년에 사용한 금액은 결제수단과 관계없이 전통시장 40%, 대중교통 40%가 적용되고, 기본한도와 별도로 연 300만원(총급여 7천만원 초과는 200만원)까지 추가 공제됩니다. 조세특례제한법상 적용기한은 2028년 12월 31일 사용분까지입니다. 2027년 사용분부터 대중교통 우대를 없애는 개정안이 국회에 제출되어 있지만 2026년 사용분에는 영향이 없습니다." } },
+    { "@type": "Question", "name": "월세 세액공제와 월세 현금영수증 소득공제를 함께 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "같은 월세로 두 공제를 함께 받을 수 없습니다. 월세 세액공제를 받은 월세액은 신용카드 등 사용금액 소득공제 대상에서 빼야 합니다. 총급여 8,000만원 이하 무주택 세대주 등 요건을 갖추면 월세 세액공제(월세 1,000만원까지 17% 또는 15%)가 보통 유리하고, 요건을 못 갖추면 주택임차료 현금영수증을 발급받아 30% 소득공제로 돌릴 수 있습니다." } },
+    { "@type": "Question", "name": "월세가 연 1,000만원을 넘으면 초과분은 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 귀속 월세 세액공제 대상 금액은 연 1,000만원까지입니다. 초과분은 세액공제가 되지 않습니다. 2027년 1월 1일 이후 지급하는 월세부터 한도를 연 1,400만원으로 올리는 세법개정안이 국회 재정경제기획위원회를 통과했지만, 본회의 의결 전이라 2026년 귀속에는 현행 1,000만원이 적용됩니다." } },
+    { "@type": "Question", "name": "계산 결과가 회사 연말정산과 똑같나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 이 계산기는 근로소득공제, 기본공제(본인), 자녀세액공제, 근로소득세액공제, 표준세액공제, 신용카드 등 소득공제, 월세 세액공제만 반영합니다. 연금계좌, 보험료, 의료비, 교육비, 기부금, 주택자금 공제와 부양가족 공제는 빠져 있어 실제 환급액과 차이가 날 수 있습니다. 정확한 금액은 홈택스 연말정산 미리보기나 회사 정산 결과로 확인하세요." } }
+  ]
+}
+</script>
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<a class="sr-only" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="세금체크 KR 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-name">세금체크 <span>KR</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">연말정산</a>
+      <a href="yearend-card-golden-ratio.html" aria-current="page">12월 카드 비율</a>
+      <a href="yearend-tax-credit-guide.html">월세·카드 공제</a>
+      <a href="side-job.html">N잡·사업자</a>
+      <a href="33-percent-refund-calculator.html">3.3% 환급</a>
+      <a href="creator.html">크리에이터</a>
+      <a href="margin.html">셀러 마진</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main class="page" id="calc">
+  <section class="hero">
+    <span class="hero-badge"><span class="dot"></span>2026년 사용분 · 12월 31일 마감</span>
+    <h1>12월 카드, <em>어디에 얼마씩</em><br>써야 환급이 최대일까</h1>
+    <p class="lead">2026년에 쓴 카드값은 2027년 1~2월 연말정산에 반영됩니다. 12월 31일이 지나면 2027년 사용분으로 넘어가 이번 정산에는 한 푼도 들어가지 않습니다. 지금까지 쓴 금액과 12월에 남은 지출을 넣으면, 문턱과 한도를 반영해 결제수단별로 얼마씩 나눠야 하는지 바로 계산합니다.</p>
+    <div class="hero-meta">
+      <span class="pill">총급여 25% 문턱 자동 판정</span>
+      <span class="pill">카드 15% · 체크 30% · 시장·교통 40%</span>
+      <span class="pill">월세 세액공제 유불리 비교</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <form class="card" id="goldenForm" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>① 소득과 지금까지 쓴 금액</h2>
+          <p>카드사 앱의 ‘연간 사용금액’이나 홈택스 연말정산 간소화 자료를 보면 정확합니다. 12월 예상 지출은 카드·현금영수증으로 낼 금액만 넣고, 월세는 넣지 마세요.</p>
+          <div class="chips" style="margin-top:12px">
+            <button class="chip" type="button" data-example="near">예시: 총급여 5,500만 · 문턱 직전</button>
+            <button class="chip" type="button" data-example="capped">예시: 7,200만 · 한도 포화</button>
+            <button class="chip" type="button" data-example="early">예시: 3,800만 · 문턱 미달</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="gGross">총급여액 <span class="opt">비과세 제외</span></label>
+              <div class="input-wrap"><input id="gGross" data-money type="text" value="55,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="gChildren">부양자녀 수 <span class="opt">카드 한도 가산</span></label>
+              <div class="input-wrap select-wrap">
+                <select id="gChildren">
+                  <option value="0" selected>없음</option>
+                  <option value="1">1명 (한도 +50만)</option>
+                  <option value="2">2명 이상 (한도 +100만)</option>
+                </select>
+              </div>
+              <p class="group-hint">20세 이하·소득 100만원 이하 등 기본공제 대상 자녀만 셉니다.</p>
+            </div>
+          </div>
+
+          <fieldset class="group" style="margin-top:18px">
+            <legend class="group-title"><span class="step">1</span>지금까지 쓴 카드·현금영수증</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="gCredit">신용카드 <span class="opt">공제율 15%</span></label>
+                <div class="input-wrap"><input id="gCredit" data-money type="text" value="8,000,000"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <label for="gDebit">체크카드·현금영수증 <span class="opt">공제율 30%</span></label>
+                <div class="input-wrap"><input id="gDebit" data-money type="text" value="4,000,000"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <label for="gMarket">전통시장 <span class="opt">공제율 40%</span></label>
+                <div class="input-wrap"><input id="gMarket" data-money type="text" value="500,000"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <label for="gTransit">대중교통 <span class="opt">공제율 40%</span></label>
+                <div class="input-wrap"><input id="gTransit" data-money type="text" value="800,000"><span class="unit">원</span></div>
+              </div>
+              <div class="field" style="grid-column:1/-1">
+                <label for="gCulture">문화체육 <span class="opt">도서·공연·영화·수영장·체력단련장 · 30% · 총급여 7천만원 이하</span></label>
+                <div class="input-wrap"><input id="gCulture" data-money type="text" value="300,000"><span class="unit">원</span></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group" style="margin-top:18px">
+            <legend class="group-title"><span class="step">2</span>12월 남은 기간 예상 지출</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="gBudget">12월 카드 지출 예상 <span class="opt">12/3~12/31</span></label>
+                <div class="input-wrap"><input id="gBudget" data-money type="text" value="2,000,000"><span class="unit">원</span></div>
+                <p class="group-hint">월세·공과금처럼 카드로 내지 않는 돈은 빼고 넣으세요.</p>
+              </div>
+              <div class="field">
+                <label for="gMarketBudget">그중 전통시장·대중교통 <span class="opt">선택</span></label>
+                <div class="input-wrap"><input id="gMarketBudget" data-money type="text" value="300,000"><span class="unit">원</span></div>
+                <p class="group-hint">장보기·출퇴근처럼 40% 공제가 되는 지출의 예상액입니다.</p>
+              </div>
+            </div>
+            <div class="tip">
+              <b>이번 달 카드값은 이번 귀속</b> 2026년 12월 31일까지 결제(승인)된 금액이 2026년 사용분입니다. 1월에 청구되더라도 결제일이 12월이면 이번 정산에 들어갑니다.
+            </div>
+          </fieldset>
+
+          <fieldset class="group" style="margin-top:18px">
+            <legend class="group-title"><span class="step">3</span>월세 (무주택 세대주)</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="gRent">올해 월세 납입액 <span class="opt">12월 포함</span></label>
+                <div class="input-wrap"><input id="gRent" data-money type="text" value="8,400,000"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <label for="gRentEligible">월세 공제 요건</label>
+                <div class="input-wrap select-wrap">
+                  <select id="gRentEligible">
+                    <option value="yes" selected>무주택 세대주 (요건 충족)</option>
+                    <option value="no">해당 없음 / 세대원</option>
+                  </select>
+                </div>
+                <p class="group-hint">총급여 8,000만원 이하, 85㎡ 이하 또는 기준시가 4억원 이하, 주민등록 주소 = 계약서 주소.</p>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+
+      <div class="card" style="margin-top:18px">
+        <div class="card-head">
+          <h2>② 12월 4주 실행 순서</h2>
+          <p>위에서 계산한 배분을 실제 결제 순서로 바꾼 표입니다.</p>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table class="data stage-table">
+              <caption class="sr-only">12월 남은 기간 결제 순서와 금액</caption>
+              <thead>
+                <tr><th scope="col">순서</th><th scope="col">결제수단</th><th scope="col">금액</th><th scope="col">비고</th></tr>
+              </thead>
+              <tbody id="planBody">
+                <tr><td colspan="4">값을 넣으면 여기에 표시됩니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tip" id="planTip" style="margin-top:12px">계산 결과가 여기에 표시됩니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="result" aria-label="계산 결과">
+      <div class="result-card" id="goldenCard">
+        <div class="result-top">
+          <div class="result-label">12월 남은 4주 추천 결제</div>
+          <div class="result-amount num" id="gDominant">체크 79%</div>
+          <div class="result-sub" id="gSub">12월 추가 절세 0원</div>
+          <div class="result-note" id="gNote">값을 넣으면 추천 배분이 나옵니다.</div>
+        </div>
+        <div class="result-body">
+          <div class="ratio-bar" aria-hidden="true">
+            <span id="barCredit" style="width:0;background:#8fa4c8"></span>
+            <span id="barMarket" style="width:0;background:#f0a13a"></span>
+            <span id="barDebit" style="width:0;background:#2c5cff"></span>
+            <span id="barFree" style="width:0;background:#c9d2e2"></span>
+          </div>
+          <div class="ratio-legend">
+            <span><i style="background:#8fa4c8"></i>신용카드 <b id="lgCredit">0%</b></span>
+            <span><i style="background:#f0a13a"></i>전통시장·대중교통 <b id="lgMarket">0%</b></span>
+            <span><i style="background:#2c5cff"></i>체크·현금영수증 <b id="lgDebit">0%</b></span>
+            <span><i style="background:#c9d2e2"></i>공제 없는 지출 <b id="lgFree">0%</b></span>
+          </div>
+          <dl class="breakdown" style="margin-top:10px">
+            <div class="brow"><dt>총급여</dt><dd class="v" id="gbGross">-</dd></div>
+            <div class="brow"><dt>올해 사용액 (12월 예상 포함)</dt><dd class="v" id="gbUsed">-</dd></div>
+            <div class="brow"><dt>총급여 25% 문턱</dt><dd class="v" id="gbThreshold">-</dd></div>
+            <div class="brow"><dt>문턱 남은 금액</dt><dd class="v" id="gbLeft">-</dd></div>
+            <div class="brow"><dt>12월 신용카드</dt><dd class="v" id="gbCredit">-</dd></div>
+            <div class="brow"><dt>12월 체크·현금영수증</dt><dd class="v" id="gbDebit">-</dd></div>
+            <div class="brow"><dt>12월 전통시장·대중교통</dt><dd class="v" id="gbMarket">-</dd></div>
+            <div class="brow"><dt>12월 공제 없는 지출</dt><dd class="v" id="gbFree">-</dd></div>
+            <div class="brow"><dt>12월 추가 소득공제</dt><dd class="v minus" id="gbAdded">-</dd></div>
+            <div class="brow"><dt>12월 추가 절세액</dt><dd class="v" id="gbSaving">-</dd></div>
+            <div class="brow total"><dt>올해 카드 절세액 합계</dt><dd class="v" id="gbTotal">-</dd></div>
+          </dl>
+          <div class="tip" id="gTip">계산 결과가 여기에 표시됩니다.</div>
+        </div>
+      </div>
+
+      <div class="result-card is-zero" id="statusCard" style="margin-top:18px">
+        <div class="result-top">
+          <div class="result-label">문턱 · 한도 상태</div>
+          <div class="result-amount num" id="sStatus" style="font-size:clamp(22px,4vw,28px)">-</div>
+          <div class="result-sub" id="sSub">총급여 25% 문턱과 카드 공제 한도</div>
+        </div>
+        <div class="result-body">
+          <div class="bars">
+            <div class="bar-row">
+              <div class="bar-label"><span>문턱 진행률</span><span id="sThrPct">0%</span></div>
+              <div class="bar-track"><div class="bar-fill" id="sThrFill" style="width:0%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>기본한도 사용</span><span id="sLimitPct">0%</span></div>
+              <div class="bar-track"><div class="bar-fill mint" id="sLimitFill" style="width:0%"></div></div>
+            </div>
+          </div>
+          <dl class="breakdown">
+            <div class="brow"><dt>카드 기본한도</dt><dd class="v" id="sLimit">-</dd></div>
+            <div class="brow"><dt>지금까지 공제액</dt><dd class="v" id="sDeduction">-</dd></div>
+            <div class="brow"><dt>추가한도 (전통시장·교통)</dt><dd class="v" id="sExtra">-</dd></div>
+            <div class="brow"><dt>내 한계세율</dt><dd class="v" id="sRate">-</dd></div>
+            <div class="brow"><dt>1만원 더 쓸 때 (체크)</dt><dd class="v" id="sMargDebit">-</dd></div>
+            <div class="brow"><dt>1만원 더 쓸 때 (신용)</dt><dd class="v" id="sMargCredit">-</dd></div>
+          </dl>
+          <div class="tip" id="sTip">요건을 채우지 못한 항목은 0원으로 계산됩니다.</div>
+        </div>
+      </div>
+
+      <div class="result-card is-zero" id="rentCard" style="margin-top:18px">
+        <div class="result-top">
+          <div class="result-label">월세 세액공제 vs 현금영수증</div>
+          <div class="result-amount num" id="rBest" style="font-size:clamp(22px,4vw,28px)">-</div>
+          <div class="result-sub" id="rSub">같은 월세, 둘 중 하나만</div>
+        </div>
+        <div class="result-body">
+          <dl class="breakdown">
+            <div class="brow"><dt>연간 월세</dt><dd class="v" id="rRent">-</dd></div>
+            <div class="brow"><dt>세액공제 대상액</dt><dd class="v" id="rBase">-</dd></div>
+            <div class="brow"><dt>세액공제 (①)</dt><dd class="v minus" id="rCredit">-</dd></div>
+            <div class="brow"><dt>① 총 부담세액</dt><dd class="v" id="rTaxA">-</dd></div>
+            <div class="brow"><dt>② 현금영수증 소득공제 후</dt><dd class="v" id="rTaxB">-</dd></div>
+            <div class="brow total"><dt>유리한 쪽 차액</dt><dd class="v" id="rDiff">-</dd></div>
+          </dl>
+          <div class="tip" id="rTip">월세를 넣으면 비교합니다.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>같은 12월 예산, 어떻게 쓰면 얼마나 다른가</h2>
+        <p>지금까지 쓴 금액은 그대로 두고, 12월 예산만 결제수단을 바꿔 본 결과입니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <div class="table-wrap">
+        <table class="data stage-table">
+          <caption class="sr-only">12월 예산을 결제수단별로 몰아 썼을 때 비교</caption>
+          <thead>
+            <tr><th scope="col">12월 사용 방법</th><th scope="col">추가 소득공제</th><th scope="col">추가 절세액</th><th scope="col">추천</th></tr>
+          </thead>
+          <tbody id="optBody">
+            <tr><td colspan="4">값을 넣으면 여기에 표시됩니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="group-hint" style="margin-top:10px">절세액은 소득세 + 지방소득세(10%)를 합한 금액입니다. 소득공제는 과세표준을 낮추는 방식이라 한계세율만큼만 세금이 줄어듭니다.</p>
+    </div></div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>12월 카드 황금비율, 3가지만 기억하면 됩니다</h2>
+        <p>순서가 중요합니다. 같은 돈이라도 어디에 쓰느냐에 따라 공제가 0원이 되기도, 40%가 되기도 합니다.</p>
+      </div>
+    </div>
+    <div class="promo-grid">
+      <div class="promo">
+        <span class="promo-tag">1단계 · 문턱</span>
+        <h3>문턱까지는 신용카드</h3>
+        <p>총급여 25%까지는 어떤 카드를 써도 공제가 0원입니다. 문턱 금액은 공제율이 가장 낮은 신용카드(15%)부터 차감되므로, 신용카드로 채워 두면 체크카드의 30%가 온전히 남습니다. 이 구간에서는 포인트·마일리지가 큰 신용카드가 낫습니다.</p>
+      </div>
+      <div class="promo">
+        <span class="promo-tag">2단계 · 30%</span>
+        <h3>문턱을 넘으면 체크·현금영수증</h3>
+        <p>문턱을 넘긴 사용액부터 공제가 붙습니다. 체크카드·현금영수증은 30%, 신용카드는 15%입니다. 같은 100만원이면 30만원과 15만원 차이입니다. 기본한도(300만원, 자녀 2명 400만원)가 남아 있는 동안은 체크카드가 가장 효율이 좋습니다.</p>
+      </div>
+      <div class="promo">
+        <span class="promo-tag">3단계 · 40%</span>
+        <h3>한도가 차면 전통시장·대중교통</h3>
+        <p>기본한도가 꽉 차면 일반 결제로는 공제가 늘지 않습니다. 전통시장·대중교통 사용분은 40%로 계산되고 연 300만원(총급여 7천만원 초과 200만원) 추가한도가 따로 있습니다. 이것까지 채웠다면 더 쓰는 돈에는 공제가 없으니 카드 할인이나 연금저축으로 옮기세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>왜 12월 31일이 마감인가</h2>
+        <p>연말정산은 ‘1월 1일~12월 31일’에 쓴 돈으로 계산합니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <p><b>귀속연도가 기준입니다.</b> 신용카드 등 소득공제는 2026년 1월 1일부터 12월 31일까지 사용한 금액으로 계산해 2027년 1~2월 연말정산에 반영합니다. 12월 31일에 결제하고 1월에 청구되더라도 결제일이 12월이면 2026년 사용분입니다. 반대로 1월 1일 이후 결제는 아무리 12월에 예약했어도 2027년 사용분이 됩니다.</p>
+      <p><b>12월에 바꿀 수 있는 것은 결제수단과 사용처입니다.</b> 이미 쓴 돈은 바꿀 수 없지만, 남은 한 달의 지출을 신용카드에서 체크카드로 옮기는 것만으로 공제액이 두 배가 될 수 있습니다. 특히 총급여 25% 문턱을 코앞에 둔 사람은 12월 결제 몇 건으로 공제가 0원에서 수십만원으로 바뀝니다.</p>
+      <p><b>카드값이 실제로 빠져나가는 시점은 상관없습니다.</b> 12월 31일 이후에 통장에서 빠져나가도 결제일이 12월이면 이번 귀속입니다. 다만 취소·환불이 되면 사용액에서 빠지므로, 12월 말에 반품 예정인 물건은 공제 계산에서 빼고 보세요.</p>
+      <p><b>연말정산 간소화 자료는 2027년 1월에 열립니다.</b> 국세청이 카드·현금영수증·월세 납입 자료를 모아 제공하면, 2027년 1~2월에 회사에 공제 신고서를 내게 됩니다. 12월에 결제수단을 정리해 두면 그때 고칠 일이 줄어듭니다.</p>
+    </div></div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>월세는 세액공제와 현금영수증 중 하나만</h2>
+        <p>같은 월세로 두 번 받을 수 없습니다. 유리한 쪽을 골라야 합니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <p><b>월세 세액공제.</b> 총급여 8,000만원(종합소득금액 7,000만원) 이하 무주택 세대의 세대주 등이 대상입니다. 연 월세 1,000만원까지, 총급여 5,500만원 이하 17%·초과 8,000만원 이하 15%를 <b>세금에서 직접</b> 빼 줍니다. 월세 840만원이면 142만 8,000원(17%)이 세금에서 그대로 줄어듭니다. 지방소득세까지 합치면 약 157만원입니다.</p>
+      <p><b>월세 현금영수증 소득공제.</b> 집주인이 사업자가 아니어서 현금영수증을 못 받아도, 임차인이 홈택스에서 주택임차료를 신고하면 현금영수증이 발급됩니다. 이 금액은 신용카드 등 사용금액에 합산돼 30% 공제율로 계산됩니다. 다만 총급여 25% 문턱을 넘겨야 하고, 기본한도 안에서만 인정됩니다.</p>
+      <p><b>어느 쪽이 유리한가.</b> 세액공제는 한계세율과 무관하게 15~17%를 그대로 돌려받지만, 현금영수증 소득공제는 30%를 공제하되 한계세율(6~24%)만큼만 세금이 줄어 실제 환급은 그보다 작습니다. 보통은 월세 세액공제가 유리합니다. 다만 카드 사용액이 문턱을 못 넘겼거나 기본한도가 비어 있어 현금영수증이 문턱을 넘기는 역할까지 한다면 역전될 수 있습니다. 위 계산기의 월세 카드에서 두 값을 나란히 비교하세요.</p>
+      <p><b>중복은 추징 대상입니다.</b> 월세 세액공제를 받은 금액을 현금영수증 소득공제에 다시 넣으면 나중에 추징될 수 있습니다. 회사에 제출할 때 한쪽만 반영하세요.</p>
+    </div></div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>2027년부터 달라지는 것 (2026년 귀속에는 미적용)</h2>
+        <p>2026년 12월 3일 기준 국회 심의 중인 내용입니다. 확정 전이므로 이번 정산에는 현행 기준을 씁니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="sr-only">2026년 세제개편안 중 연말정산 관련 항목</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">현행 (2026년 귀속)</th><th scope="col">개편 내용</th><th scope="col">적용 시점</th></tr></thead>
+          <tbody>
+            <tr><td class="k">월세 세액공제 대상 월세</td><td>연 1,000만원</td><td>연 1,400만원 (정부안 1,200만원 → 국회 재경위 1,400만원 의결, 2026-11-30)</td><td>2027-01-01 이후 지급분</td></tr>
+            <tr><td class="k">대중교통 공제율</td><td>40%</td><td>신용 15%·체크 30%로 일원화</td><td>2027년 사용분 (국회 계류)</td></tr>
+            <tr><td class="k">문화체육 30% 총급여 요건</td><td>총급여 7,000만원 이하</td><td>요건 폐지, 추가한도는 200만원·100만원으로 조정</td><td>2027년 사용분 (국회 계류)</td></tr>
+            <tr><td class="k">카드 공제 자녀 수별 한도</td><td>적용 중 (2026년 사용분부터)</td><td>변경 없음</td><td>-</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip warn" style="margin-top:12px">
+        <b>확정 아님</b> 국회 본회의 의결과 공포 전에는 효력이 없습니다. 2026년에 쓴 금액은 12월 말에 결제해도 현행 공제율(신용 15%·체크 30%·전통시장·대중교통 40%)과 현행 한도가 그대로 적용됩니다.
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section-block" id="faq">
+    <div class="section-head"><div><h2>자주 묻는 질문</h2><p>12월 카드 비율에서 가장 많이 묻는 것.</p></div></div>
+    <div class="faq">
+      <details open>
+        <summary>12월에 카드를 더 쓰면 환급이 무조건 늘어나나요?</summary>
+        <div class="answer"><p>아닙니다. ① 사용액 합계가 총급여의 25%를 넘고 ② 카드 소득공제 기본한도가 남아 있고 ③ 결정세액이 0원보다 커야 합니다. 세 조건 중 하나라도 깨지면 12월에 더 써도 환급은 늘지 않습니다. 이 계산기는 세 가지를 모두 확인해, 공제가 늘지 않는 경우에는 그렇다고 표시합니다.</p></div>
+      </details>
+      <details>
+        <summary>문턱을 못 넘었는데 체크카드로 몰아 쓰면 안 되나요?</summary>
+        <div class="answer"><p>문턱 금액은 공제율이 낮은 신용카드부터 차감됩니다. 따라서 문턱을 넘기 전에 체크카드로 쓰면 그 금액이 문턱에 먹혀 30% 대신 15% 효과밖에 못 봅니다. 문턱까지는 신용카드로 채우고, 넘긴 뒤부터 체크카드로 바꾸는 것이 순서입니다. 문턱을 아예 못 넘을 것 같다면 억지로 소비를 늘리지 말고 내년 1월부터 비중을 조정하세요.</p></div>
+      </details>
+      <details>
+        <summary>전통시장·대중교통 40%는 2026년에도 그대로인가요?</summary>
+        <div class="answer"><p>네. 2026년 사용분은 결제수단과 관계없이 전통시장 40%, 대중교통 40%입니다. 기본한도와 별도로 연 300만원(총급여 7천만원 초과 200만원)까지 추가 공제됩니다. 적용기한은 2028년 12월 31일 사용분까지입니다. 2027년 사용분부터 대중교통 우대를 없애는 개정안이 국회에 계류 중이지만, 2026년 12월에 쓴 금액에는 영향이 없습니다.</p></div>
+      </details>
+      <details>
+        <summary>월세 세액공제와 현금영수증 소득공제를 같이 받을 수 있나요?</summary>
+        <div class="answer"><p>같은 월세로는 함께 받을 수 없습니다. 세액공제를 받은 월세액은 신용카드 등 소득공제에서 빼야 하고, 어기면 추징될 수 있습니다. 요건을 갖췄다면 보통 세액공제(17%·15%)가 유리하고, 요건을 못 갖췄다면 주택임차료 현금영수증을 신고해 30% 소득공제로 돌리세요.</p></div>
+      </details>
+      <details>
+        <summary>월세가 연 1,000만원을 넘으면 초과분은 어떻게 되나요?</summary>
+        <div class="answer"><p>2026년 귀속 세액공제 대상은 연 1,000만원까지이고 초과분은 공제되지 않습니다. 2027년 1월 1일 이후 지급분부터 한도를 1,400만원으로 올리는 개정안이 국회 재정경제기획위원회를 통과했지만 본회의 의결 전입니다. 이 계산기도 2026년 기준인 1,000만원으로 계산합니다.</p></div>
+      </details>
+      <details>
+        <summary>계산 결과가 회사 연말정산과 똑같나요?</summary>
+        <div class="answer"><p>아닙니다. 근로소득공제, 기본공제(본인), 자녀세액공제, 근로소득세액공제, 표준세액공제, 신용카드 등 소득공제, 월세 세액공제만 반영합니다. 연금계좌·보험료·의료비·교육비·기부금·주택자금 공제와 부양가족 공제는 빠져 있어 실제 환급액과 차이가 날 수 있습니다. 정확한 금액은 홈택스 연말정산 미리보기나 회사 정산 결과로 확인하세요.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head"><div><h2>함께 보면 좋은 계산기</h2><p>카드·월세 공제를 확인했다면, 전체 환급액과 다른 소득까지 이어서 보세요.</p></div></div>
+    <div class="promo-grid">
+      <a class="promo" href="index.html">
+        <span class="promo-tag">연말정산 전체</span>
+        <h3>환급액 한 번에 계산</h3>
+        <p>연금계좌·보험료·의료비까지 넣어 2026년 연말정산 환급액을 계산합니다.</p>
+        <span class="go">환급액 계산 →</span>
+      </a>
+      <a class="promo" href="yearend-tax-credit-guide.html">
+        <span class="promo-tag">월세·카드 공제</span>
+        <h3>공제 한도와 세액공제 자세히</h3>
+        <p>자녀 수별 카드 한도표와 월세 17%·15% 세액공제를 표로 정리했습니다.</p>
+        <span class="go">공제 계산 →</span>
+      </a>
+      <a class="promo" href="33-percent-refund-calculator.html">
+        <span class="promo-tag">프리랜서 · 3.3%</span>
+        <h3>5월에 돌려받을 3.3% 환급</h3>
+        <p>단순경비율로 2027년 5월 종합소득세 환급액을 계산합니다.</p>
+        <span class="go">3.3% 환급 계산 →</span>
+      </a>
+      <a class="promo" href="side-job.html">
+        <span class="promo-tag">N잡</span>
+        <h3>급여 + 부업 합산 세금</h3>
+        <p>부업 소득이 있으면 5월 종합소득세와 건강보험료가 달라집니다.</p>
+        <span class="go">합산 계산 →</span>
+      </a>
+      <a class="promo" href="https://jwrkh0943-ctrl.github.io/">
+        <span class="promo-tag">전체 도구</span>
+        <h3>세금·쇼츠·AI 무료 도구 모음</h3>
+        <p>연말정산 외에 쇼츠 세이프존, AI 보이스, 셀러 마진 계산기까지 한 곳에.</p>
+        <span class="go">전체 무료 도구 →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <div class="foot-links">
+      <a href="index.html">연말정산 계산기</a>
+      <a href="yearend-card-golden-ratio.html">12월 카드 비율</a>
+      <a href="yearend-tax-credit-guide.html">월세·카드 공제</a>
+      <a href="33-percent-refund-calculator.html">3.3% 프리랜서 환급</a>
+      <a href="side-job.html">N잡·사업자 세금</a>
+      <a href="creator.html">크리에이터 실수령</a>
+      <a href="margin.html">셀러 마진</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="https://rkh0943.tistory.com/" target="_blank" rel="noopener">AI 툴 연구소</a>
+      <a href="https://blog.naver.com/1min_lab" target="_blank" rel="noopener">1분 꿀템 노트</a>
+      <a href="https://www.youtube.com/@shotknow" target="_blank" rel="noopener">유튜브 1분 맞춤법</a>
+      <a href="https://jwrkh0943-ctrl.github.io/" target="_blank" rel="noopener">전체 무료 도구</a>
+    </div>
+    <div class="disclaimer">
+      <b>면책 안내</b> · 모의 계산용 참고 자료입니다. 2026년 귀속 소득세법·조세특례제한법의 주요 조문(§126조의2, §95의2 등)과 국세청 안내를 2026년 12월 3일 기준으로 반영했지만, 다른 공제·감면과 회사 정산 방식에 따라 실제 세액과 차이가 날 수 있습니다. 세법개정안은 국회 의결 전이며 이 계산에 반영하지 않았습니다.
+    </div>
+    <p style="margin-top:14px">© 2026 세금체크 KR · 2026년 사용분 기준 · 100% 브라우저 로컬 계산</p>
+  </footer>
+</main>
+
+<div class="mobile-summary" role="status">
+  <div>
+    <div class="ms-label" id="msLabel">12월 추가 절세액</div>
+    <div class="ms-value" id="msValue">0원</div>
+  </div>
+  <button class="ms-btn" type="button" onclick="document.querySelector('.result').scrollIntoView({behavior:'smooth',block:'start'})">내역 보기</button>
+</div>
+<div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+<script src="assets/js/tax-engine.js?v=20261203"></script>
+<script src="assets/js/common.js?v=20261203"></script>
+<script>
+/* 인라인 계산 엔진 — 아래 UI 스크립트보다 먼저 실행됩니다 */
+/* ============================================================
+   세금체크 KR · 12월 카드 황금비율 엔진 (2026년 귀속 · 2026년 사용분)
+   - 100% 브라우저 로컬 계산. 서버 전송 없음.
+   - 근거: 조세특례제한법 §126조의2(신용카드 등 소득공제),
+           소득세법 §47(근로소득공제)·§55(세율)·§59(근로소득세액공제),
+           조세특례제한법 §95의2(월세액 세액공제)
+   - 2026년 사용분 기준: 신용 15% / 체크·현금영수증 30% /
+     전통시장·대중교통 40% / 문화체육 30%(총급여 7천만원 이하)
+     기본한도 300·350·400만원(7천만원 초과 250·275·300만원),
+     전통시장·대중교통·문화체육 추가한도 300만원(초과 200만원)
+   ============================================================ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./tax-engine.js'));
+  } else {
+    root.GoldenKR = factory(root.TaxKR);
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (TaxKR) {
+  'use strict';
+
+  var BASIC_DEDUCTION = 1500000;   // 기본공제(본인)
+  var STANDARD_CREDIT = 130000;    // 표준세액공제
+  var LOCAL_RATE = 0.1;            // 개인지방소득세
+  var RENT_LIMIT = 10000000;       // 2026년 귀속 월세 세액공제 대상 월세 한도
+  var RATE = { credit: 0.15, debit: 0.30, market: 0.40, transit: 0.40, culture: 0.30 };
+
+  function num(v) {
+    if (v === null || v === undefined || v === '') return 0;
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var n = Number(String(v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function won(v) { return Math.round(v); }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  /* ---------- 신용카드 등 소득공제 (조특법 §126의2) ----------
+     공제액 = ①전통시장 40% + ②대중교통 40% + ③문화체육 30%
+            + ④직불·현금영수증 30% + ⑤신용카드 15%
+            − ⑥최저사용금액(총급여 25%)을 낮은 공제율 순서로 차감한 금액
+     한도 = 기본한도(총급여·자녀등 수) + 추가한도(전통시장·대중교통·문화체육) */
+  function cardDeduction(o) {
+    o = o || {};
+    var gross = Math.max(0, num(o.gross));
+    var children = Math.floor(clamp(num(o.children), 0, 9));
+    var credit = Math.max(0, num(o.credit));
+    var debit = Math.max(0, num(o.debit));
+    var market = Math.max(0, num(o.market));
+    var transit = Math.max(0, num(o.transit));
+    var culture = Math.max(0, num(o.culture));
+
+    var cultureEligible = gross > 0 && gross <= 70000000;
+    if (!cultureEligible && culture > 0) {
+      // 총급여 7천만원 초과자는 문화체육 30% 대상이 아니다.
+      // 결제수단 정보가 없으므로 신용카드 결제로 가정해 15%로 계산한다.
+      credit += culture;
+      culture = 0;
+    }
+
+    var threshold = gross * 0.25;
+    var used = credit + debit + market + transit + culture;
+    var tier = gross <= 70000000 ? [3000000, 3500000, 4000000] : [2500000, 2750000, 3000000];
+    var limit = tier[children >= 2 ? 2 : children];
+    var extraLimit = gross <= 70000000 ? 3000000 : 2000000;
+
+    var res = {
+      gross: gross, children: children,
+      threshold: won(threshold), used: won(used),
+      credit: won(credit), debit: won(debit), market: won(market),
+      transit: won(transit), culture: won(culture),
+      cultureEligible: cultureEligible,
+      limit: limit, extraLimit: extraLimit,
+      beforeLimit: 0, deduction: 0, extra: 0,
+      capped: false, passed: used > threshold,
+      thresholdLeft: won(Math.max(0, threshold - used)),
+      basicRoom: limit
+    };
+    if (gross <= 0 || used <= threshold) return res;
+
+    // ⑥ 최저사용금액 차감: 신용카드(15%) → 직불·현금·문화(30%) → 전통시장·대중교통(40%)
+    var remain = threshold;
+    var eatCredit = Math.min(credit, remain); remain -= eatCredit;
+    var eatDebit = Math.min(debit + culture, remain); remain -= eatDebit;
+    var eatOther = Math.min(market + transit, remain);
+
+    var value = credit * RATE.credit
+      + (debit + culture) * RATE.debit
+      + (market + transit) * RATE.market
+      - eatCredit * RATE.credit
+      - eatDebit * RATE.debit
+      - eatOther * RATE.market;
+
+    var beforeLimit = Math.max(0, won(value));
+    var extraPool = market * RATE.market + transit * RATE.transit + culture * RATE.culture;
+
+    res.beforeLimit = beforeLimit;
+    if (beforeLimit <= limit) {
+      res.deduction = beforeLimit;
+    } else {
+      res.capped = true;
+      var extra = Math.min(beforeLimit - limit, won(extraPool), extraLimit);
+      res.extra = won(extra);
+      res.deduction = won(limit + extra);
+    }
+    res.basicRoom = Math.max(0, limit - Math.min(beforeLimit, limit));  // 기본한도 남은 공제액
+    return res;
+  }
+
+  /* ---------- 근로소득세 (본인 기준, 카드·월세 외 공제 없음) ---------- */
+  function taxModel(o) {
+    o = o || {};
+    var gross = Math.max(0, num(o.gross));
+    var children = Math.floor(clamp(num(o.children), 0, 9));
+    var cardDed = Math.max(0, num(o.cardDeduction));
+    var rentCredit = Math.max(0, num(o.rentCredit));
+
+    var workDed = TaxKR.workDeduction(gross);
+    var earned = Math.max(0, gross - workDed);
+    var taxBase = Math.max(0, earned - BASIC_DEDUCTION - cardDed);
+    var bracket = TaxKR.taxBracket(taxBase);
+    var grossTax = bracket.tax;
+    var emp = TaxKR.employmentCredit(grossTax, gross).amount;
+    var child = TaxKR.childCredit(children);
+    var standard = rentCredit > 0 ? 0 : STANDARD_CREDIT;
+    var creditSum = Math.min(grossTax, emp + child + rentCredit + standard);
+    var finalTax = Math.max(0, grossTax - creditSum);
+    var localTax = won(finalTax * LOCAL_RATE);
+
+    return {
+      gross: gross, workDeduction: workDed, earned: earned,
+      taxBase: taxBase, grossTax: grossTax, marginalRate: bracket.rate,
+      credits: { employment: emp, child: child, rent: rentCredit, standard: standard, total: won(creditSum) },
+      finalTax: finalTax, localTax: localTax, totalTax: finalTax + localTax,
+      cardDeduction: cardDed
+    };
+  }
+
+  /* ---------- 12월 배분 최적화 ----------
+     총급여 25% 문턱은 공제율이 낮은 신용카드부터 채우고,
+     문턱을 넘긴 뒤에는 공제율이 높은 결제수단에 먼저 배분한다.
+     1만원 단위 탐욕 배분(공제액 증가분이 가장 큰 수단 선택). */
+  var STEP = 10000;
+
+  function analyze(input) {
+    var i = input || {};
+    var gross = Math.max(0, num(i.gross));
+    var children = Math.floor(clamp(num(i.children), 0, 9));
+    var base = {
+      gross: gross, children: children,
+      credit: Math.max(0, num(i.credit)),
+      debit: Math.max(0, num(i.debit)),
+      market: Math.max(0, num(i.market)),
+      transit: Math.max(0, num(i.transit)),
+      culture: Math.max(0, num(i.culture))
+    };
+
+    var cur = cardDeduction(base);
+    if (cur.thresholdLeft === undefined) cur.thresholdLeft = won(Math.max(0, cur.threshold - cur.used));
+
+    var taxNow = taxModel({ gross: gross, children: children, cardDeduction: cur.deduction });
+    var taxNone = taxModel({ gross: gross, children: children, cardDeduction: 0 });
+    var savingNow = Math.max(0, taxNone.totalTax - taxNow.totalTax);
+
+    /* --- 12월 예산 배분: ① 문턱은 신용카드 ② 시장·교통 ③ 나머지 체크 --- */
+    var budget = Math.min(Math.max(0, num(i.decemberBudget)), 50000000);
+    var marketBudget = Math.min(budget, Math.max(0, num(i.decemberMarket)));
+    var add = { credit: 0, debit: 0, market: 0, free: 0 };
+
+    add.credit = Math.min(budget, Math.max(0, cur.thresholdLeft));
+    var rest = budget - add.credit;
+    add.market = Math.min(rest, marketBudget);
+    add.debit = rest - add.market;
+
+    function dedOf(c, d, m) {
+      return cardDeduction({
+        gross: gross, children: children,
+        credit: base.credit + c, debit: base.debit + d,
+        market: base.market + m, transit: base.transit, culture: base.culture
+      }).deduction;
+    }
+
+    // 기본한도가 이미 찼다면 체크 결제분은 공제가 늘지 않는다.
+    // 그 몫은 '공제 없는 지출(카드 혜택 우선)'으로 분리하고,
+    // 전통시장·대중교통으로 돌렸을 때의 추가 이득을 따로 계산한다.
+    var shiftPotential = 0;
+    if (budget > 0 && add.debit > 0) {
+      var gainFromDebit = dedOf(add.credit, add.debit, add.market) - dedOf(add.credit, 0, add.market);
+      if (gainFromDebit <= 0) {
+        shiftPotential = Math.max(0, dedOf(add.credit, 0, add.market + add.debit) - dedOf(add.credit, 0, add.market));
+        add.free = add.debit;
+        add.debit = 0;
+      }
+    }
+
+    var amountsAfter = {
+      gross: gross, children: children,
+      credit: base.credit + add.credit, debit: base.debit + add.debit,
+      market: base.market + add.market, transit: base.transit, culture: base.culture
+    };
+    var after = cardDeduction(amountsAfter);
+    var addedDeduction = Math.max(0, after.deduction - cur.deduction);
+    var taxAfter = taxModel({ gross: gross, children: children, cardDeduction: after.deduction });
+    var addedSaving = Math.max(0, taxNow.totalTax - taxAfter.totalTax);
+
+    /* --- 비교 옵션: 같은 12월 예산을 한 수단으로만 썼을 때 --- */
+    function optionOf(c, d, m) {
+      return cardDeduction({
+        gross: gross, children: children,
+        credit: base.credit + c, debit: base.debit + d,
+        market: base.market + m, transit: base.transit, culture: base.culture
+      });
+    }
+    var optAllCredit = optionOf(budget, 0, 0);
+    var optAllDebit = optionOf(0, budget, 0);
+    var options = [
+      { key: 'plan', label: '추천 배분', deduction: after.deduction },
+      { key: 'allCredit', label: '전부 신용카드', deduction: optAllCredit.deduction },
+      { key: 'allDebit', label: '전부 체크·현금영수증', deduction: optAllDebit.deduction }
+    ].map(function (o) {
+      var t = taxModel({ gross: gross, children: children, cardDeduction: o.deduction });
+      return {
+        key: o.key, label: o.label, deduction: o.deduction,
+        addedDeduction: Math.max(0, o.deduction - cur.deduction),
+        addedSaving: Math.max(0, taxNow.totalTax - t.totalTax)
+      };
+    });
+
+    /* --- 단계별 실행 --- */
+    var stages = [];
+    if (add.credit > 0) {
+      stages.push({
+        key: 'credit', label: '신용카드', amount: add.credit,
+        rate: RATE.credit,
+        note: cur.thresholdLeft > 0 ? '문턱 채우기 · 15%' : '일반 사용분 15%'
+      });
+    }
+    if (add.market > 0) {
+      stages.push({
+        key: 'market', label: '전통시장·대중교통', amount: add.market,
+        rate: RATE.market, note: '40% · 추가한도 별도'
+      });
+    }
+    if (add.debit > 0) {
+      stages.push({
+        key: 'debit', label: '체크카드·현금영수증', amount: add.debit,
+        rate: RATE.debit, note: '30%'
+      });
+    }
+    if (add.free > 0) {
+      stages.push({
+        key: 'free', label: '공제 없는 지출', amount: add.free,
+        rate: 0, note: '공제 0원'
+      });
+    }
+
+    /* --- 월세: 세액공제 vs 현금영수증 소득공제 --- */
+    var rent = Math.max(0, num(i.rentAnnual));
+    var rentEligible = !!i.rentEligible && gross > 0 && gross <= 80000000 && rent > 0;
+    var rentRate = gross <= 55000000 ? 0.17 : 0.15;
+    var rentCredit = rentEligible ? won(Math.min(rent, RENT_LIMIT) * rentRate) : 0;
+
+    var taxA = taxModel({ gross: gross, children: children, cardDeduction: after.deduction, rentCredit: rentCredit });
+    var withRent = cardDeduction({
+      gross: gross, children: children,
+      credit: amountsAfter.credit, debit: amountsAfter.debit + rent,
+      market: amountsAfter.market, transit: amountsAfter.transit, culture: amountsAfter.culture
+    });
+    var taxB = taxModel({ gross: gross, children: children, cardDeduction: withRent.deduction, rentCredit: 0 });
+
+    var rentResult = {
+      rent: rent, eligible: rentEligible, rate: rentRate,
+      creditBase: rentEligible ? won(Math.min(rent, RENT_LIMIT)) : 0,
+      credit: rentCredit,
+      creditOption: { cardDeduction: after.deduction, tax: taxA },
+      receiptOption: { cardDeduction: withRent.deduction, tax: taxB },
+      best: taxA.totalTax <= taxB.totalTax ? 'credit' : 'receipt',
+      diff: Math.abs(taxA.totalTax - taxB.totalTax),
+      creditSaving: taxB.totalTax - taxA.totalTax,
+      receiptSaving: taxA.totalTax - taxB.totalTax,
+      rentExcludedAboveLimit: rentEligible ? Math.max(0, rent - RENT_LIMIT) : 0
+    };
+
+    /* --- 지금 상태에서 1만원을 더 썼을 때 늘어나는 절세액 --- */
+    function marginalSaving(amounts) {
+      var d = cardDeduction(amounts).deduction;
+      var t = taxModel({ gross: gross, children: children, cardDeduction: d });
+      return Math.max(0, taxNow.totalTax - t.totalTax);
+    }
+    var marginal = {
+      credit: marginalSaving({ gross: gross, children: children, credit: base.credit + 10000, debit: base.debit, market: base.market, transit: base.transit, culture: base.culture }),
+      debit: marginalSaving({ gross: gross, children: children, credit: base.credit, debit: base.debit + 10000, market: base.market, transit: base.transit, culture: base.culture }),
+      market: marginalSaving({ gross: gross, children: children, credit: base.credit, debit: base.debit, market: base.market + 10000, transit: base.transit, culture: base.culture })
+    };
+
+    /* --- 진단 문구 --- */
+    var headline, headlineSub, advice = [];
+    var pctCredit = budget > 0 ? Math.round(add.credit / budget * 100) : 0;
+    var pctMarket = budget > 0 ? Math.round(add.market / budget * 100) : 0;
+    var pctFree = budget > 0 ? Math.round(add.free / budget * 100) : 0;
+    var pctDebit = Math.max(0, 100 - pctCredit - pctMarket - pctFree);
+    var dominant = 'credit';
+    var bestPct = -1;
+    [['credit', pctCredit], ['market', pctMarket], ['debit', pctDebit], ['free', pctFree]].forEach(function (p) {
+      if (p[1] > bestPct) { bestPct = p[1]; dominant = p[0]; }
+    });
+
+    if (cur.thresholdLeft > 0) {
+      if (budget <= 0) {
+        headline = '문턱까지 ' + Math.round(cur.thresholdLeft / 10000) + '만원';
+        headlineSub = '12월 예상 지출을 넣으면 배분을 계산합니다';
+      } else if (budget < cur.thresholdLeft) {
+        headline = '문턱까지 ' + Math.round((cur.thresholdLeft - budget) / 10000) + '만원 부족';
+        headlineSub = '이번 귀속에는 카드 소득공제 0원';
+        advice.push('지금 쓰는 금액으로는 총급여 25% 문턱(' + fmtMan(cur.threshold) + ')을 넘지 못해 카드 소득공제가 0원입니다.');
+        advice.push('문턱을 억지로 채우려고 소비를 늘리면 손해입니다. 결제수단만 신용카드로 몰아도 이번 귀속에는 공제가 붙지 않습니다.');
+        advice.push('내년에는 1월부터 체크카드·현금영수증 비중을 높여 문턱을 넘긴 뒤 30% 공제를 쌓는 편이 유리합니다.');
+      } else {
+        headline = '먼저 신용카드로 문턱 ' + fmtMan(cur.thresholdLeft) + ' 채우기';
+        headlineSub = '문턱은 신용카드부터 차감됩니다';
+        advice.push('12월 예산 중 ' + fmtMan(add.credit) + '을 신용카드로 써서 총급여 25% 문턱을 먼저 채우세요. 문턱은 공제율이 낮은 신용카드부터 차감되기 때문에, 체크카드로 채우면 30% 공제가 그만큼 깎입니다.');
+        if (add.debit > 0) advice.push('문턱을 넘긴 뒤 남은 ' + fmtMan(add.debit) + '은 체크카드·현금영수증(30%)으로 결제하세요. 같은 돈이라도 신용카드(15%)의 두 배가 공제됩니다.');
+        if (add.market > 0) advice.push('전통시장·대중교통 ' + fmtMan(add.market) + '은 40%로 계산되고 추가한도도 따로 있습니다.');
+        if (add.free > 0) advice.push('체크 결제분 ' + fmtMan(add.free) + '은 기본한도가 차서 공제가 붙지 않습니다. 카드 할인·포인트가 큰 카드로 결제하세요.');
+      }
+    } else if (cur.capped) {
+      var extraLeft = Math.max(0, cur.extraLimit - cur.extra);
+      if (extraLeft > 0 && budget > 0) {
+        headline = '기본한도 포화 · 추가한도 ' + fmtMan(extraLeft) + ' 남음';
+        headlineSub = '전통시장·대중교통 40%만 더 인정';
+        advice.push('카드 소득공제 기본한도(' + fmtMan(cur.limit) + ')가 이미 찼습니다. 일반 결제를 더 해도 공제는 늘지 않습니다.');
+        advice.push('남은 추가한도 ' + fmtMan(extraLeft) + '은 전통시장·대중교통·문화체육 사용분에만 적용됩니다. 12월 장보기·선물을 전통시장에서 하면 40%가 추가로 인정됩니다.');
+        if (shiftPotential > 0) advice.push('지금 예상대로면 체크 결제분 ' + fmtMan(add.free + add.debit) + '에는 공제가 붙지 않습니다. 그 지출을 전통시장·대중교통으로 돌리면 최대 ' + fmtMan(shiftPotential) + '을 더 공제받을 수 있습니다.');
+        advice.push('추가한도까지 채웠다면 더 쓰는 돈에는 공제가 없으니, 포인트·청구할인이 큰 카드로 결제하거나 연금저축·IRP(최대 900만원 세액공제)로 절세를 옮기는 편이 낫습니다.');
+      } else {
+        headline = '공제 한도 소진';
+        headlineSub = '추가 결제는 공제 0원 · 카드 혜택으로';
+        advice.push('기본한도와 추가한도를 모두 채워, 12월에 더 써도 소득공제가 늘지 않습니다.');
+        advice.push('남은 지출은 카드사 자체 할인·포인트가 큰 카드로 결제하고, 절세는 연금저축·IRP 900만원 한도로 옮기세요.');
+      }
+    } else {
+      headline = '문턱 통과 · 30% 공제 구간';
+      headlineSub = '체크카드·현금영수증이 신용카드의 두 배';
+      advice.push('이미 총급여 25% 문턱(' + fmtMan(cur.threshold) + ')을 넘었습니다. 12월 지출은 체크카드·현금영수증(30%)으로 결제하면 신용카드(15%)보다 공제가 두 배 쌓입니다.');
+      if (cur.basicRoom < budget * RATE.debit) {
+        advice.push('기본한도(' + fmtMan(cur.limit) + ')까지 ' + fmtMan(cur.basicRoom) + ' 남았습니다. 체크카드로 약 ' + fmtMan(cur.basicRoom / RATE.debit) + '을 더 쓰면 한도가 찹니다.');
+      }
+      if (add.market > 0) advice.push('전통시장·대중교통 ' + fmtMan(add.market) + '은 40%로 계산되고 추가한도도 따로 있습니다.');
+      if (add.free > 0) advice.push('체크 결제분 ' + fmtMan(add.free) + '은 기본한도가 차서 공제가 붙지 않습니다. 카드 할인·포인트가 큰 카드로 결제하세요.');
+    }
+
+    if (taxNow.finalTax <= 0) {
+      advice.unshift('결정세액이 0원이라 소득공제를 늘려도 돌려받을 세금이 없습니다. 카드 공제보다 연금저축·IRP(세액공제 900만원)를 먼저 확인하세요.');
+    }
+
+    return {
+      input: base, threshold: cur.threshold, used: cur.used, passed: cur.passed,
+      thresholdLeft: cur.thresholdLeft, card: cur,
+      taxNow: taxNow, taxNone: taxNone, savingNow: savingNow,
+      marginalRate: taxNow.marginalRate,
+      plan: {
+        budget: budget, marketBudget: marketBudget,
+        credit: add.credit, debit: add.debit, market: add.market, free: add.free,
+        pct: { credit: pctCredit, debit: pctDebit, market: pctMarket, free: pctFree },
+        shiftPotential: shiftPotential,
+        amountsAfter: amountsAfter, cardAfter: after,
+        addedDeduction: addedDeduction, addedSaving: addedSaving,
+        totalSavingAfter: Math.max(0, taxNone.totalTax - taxAfter.totalTax),
+        taxAfter: taxAfter,
+        stages: stages,
+        dominant: dominant,
+        headline: headline, headlineSub: headlineSub, advice: advice
+      },
+      options: options,
+      marginal: marginal,
+      rent: rentResult
+    };
+  }
+
+  function fmtMan(v) {
+    var n = Math.round(Number(v) || 0);
+    if (Math.abs(n) >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, '') + '억원';
+    return Math.round(n / 10000).toLocaleString('ko-KR') + '만원';
+  }
+
+  var API = {
+    cardDeduction: cardDeduction,
+    taxModel: taxModel,
+    analyze: analyze,
+    fmtMan: fmtMan,
+    RATE: RATE,
+    RENT_LIMIT: RENT_LIMIT,
+    STANDARD_CREDIT: STANDARD_CREDIT
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  return API;
+});
+</script>
+<script>
+(function () {
+  'use strict';
+  var G = window.GoldenKR;
+  var $ = function (id) { return document.getElementById(id); };
+  var MONEY_IDS = ['gGross', 'gCredit', 'gDebit', 'gMarket', 'gTransit', 'gCulture', 'gBudget', 'gMarketBudget', 'gRent'];
+
+  function read() {
+    return {
+      gross: UI.readMoney('gGross'),
+      children: Number($('gChildren').value) || 0,
+      credit: UI.readMoney('gCredit'),
+      debit: UI.readMoney('gDebit'),
+      market: UI.readMoney('gMarket'),
+      transit: UI.readMoney('gTransit'),
+      culture: UI.readMoney('gCulture'),
+      decemberBudget: UI.readMoney('gBudget'),
+      decemberMarket: UI.readMoney('gMarketBudget'),
+      rentAnnual: UI.readMoney('gRent'),
+      rentEligible: $('gRentEligible').value === 'yes'
+    };
+  }
+  function won(v) { return UI.fmt(v) + '원'; }
+  function man(v) { return G.fmtMan(v); }
+  function pct(n) { return Math.round(n * 100) + '%'; }
+
+  function render() {
+    var i = read();
+    var r = G.analyze(i);
+    var plan = r.plan;
+
+    /* ---- 대표 카드 ---- */
+    var card = $('goldenCard');
+    card.classList.remove('is-plus', 'is-zero');
+    if (plan.addedSaving <= 0) card.classList.add('is-zero');
+
+    var dominant = plan.dominant;
+    var dlabel = dominant === 'credit' ? '신용카드' : dominant === 'market' ? '전통시장·대중교통' : dominant === 'free' ? '공제 없는 지출' : '체크·현금영수증';
+    var dpct = dominant === 'credit' ? plan.pct.credit : dominant === 'market' ? plan.pct.market : dominant === 'free' ? plan.pct.free : plan.pct.debit;
+    UI.setText('gDominant', i.decemberBudget <= 0 ? '12월 예산 입력' : dlabel + ' ' + dpct + '%');
+    UI.setText('gSub', plan.addedSaving > 0
+      ? '12월 추가 절세 ' + won(plan.addedSaving) + ' · 공제 ' + won(plan.addedDeduction)
+      : (r.thresholdLeft > 0 && i.decemberBudget > 0 && i.decemberBudget < r.thresholdLeft
+        ? '12월에는 공제가 늘지 않습니다'
+        : '12월 추가 절세 0원'));
+    UI.setText('gNote', plan.headlineSub + (plan.headline ? ' · ' + plan.headline : ''));
+
+    $('barCredit').style.width = plan.pct.credit + '%';
+    $('barMarket').style.width = plan.pct.market + '%';
+    $('barDebit').style.width = plan.pct.debit + '%';
+    $('barFree').style.width = plan.pct.free + '%';
+    UI.setText('lgCredit', plan.pct.credit + '%');
+    UI.setText('lgMarket', plan.pct.market + '%');
+    UI.setText('lgDebit', plan.pct.debit + '%');
+    UI.setText('lgFree', plan.pct.free + '%');
+
+    UI.setText('gbGross', won(r.input.gross));
+    UI.setText('gbUsed', won(r.used + plan.budget));
+    UI.setText('gbThreshold', won(r.threshold));
+    UI.setText('gbLeft', r.thresholdLeft > 0 ? won(r.thresholdLeft) : '문턱 통과');
+    UI.setText('gbCredit', won(plan.credit));
+    UI.setText('gbDebit', won(plan.debit));
+    UI.setText('gbMarket', won(plan.market));
+    UI.setText('gbFree', plan.free > 0 ? won(plan.free) : '0원');
+    UI.setText('gbAdded', plan.addedDeduction > 0 ? '-' + won(plan.addedDeduction) : '0원');
+    UI.setText('gbSaving', won(plan.addedSaving));
+    UI.setText('gbTotal', won(plan.totalSavingAfter));
+
+    $('gTip').innerHTML = plan.advice.length
+      ? plan.advice.map(function (t) { return '• ' + t; }).join('<br>')
+      : '값을 넣으면 여기에 조언이 표시됩니다.';
+
+    /* ---- 상태 카드 ---- */
+    var st = $('statusCard');
+    st.classList.remove('is-plus', 'is-zero');
+    if (!r.passed) st.classList.add('is-zero');
+    UI.setText('sStatus', r.passed ? '문턱 통과' : '문턱 미달');
+    UI.setText('sSub', r.passed
+      ? '사용액 ' + man(r.used) + ' / 문턱 ' + man(r.threshold)
+      : '문턱까지 ' + man(r.thresholdLeft) + ' 남음');
+
+    var thrPct = r.threshold > 0 ? Math.min(100, Math.round(r.used / r.threshold * 100)) : 0;
+    $('sThrFill').style.width = thrPct + '%';
+    $('sThrFill').className = 'bar-fill ' + (r.passed ? 'mint' : 'gray');
+    UI.setText('sThrPct', thrPct + '%');
+
+    var limPct = r.card.limit > 0 ? Math.min(100, Math.round(r.card.deduction / r.card.limit * 100)) : 0;
+    $('sLimitFill').style.width = limPct + '%';
+    UI.setText('sLimitPct', limPct + '%');
+
+    UI.setText('sLimit', man(r.card.limit) + (r.input.children >= 2 ? ' (자녀 2명+)' : r.input.children === 1 ? ' (자녀 1명)' : ''));
+    UI.setText('sDeduction', won(r.card.deduction) + (r.card.capped ? ' · 한도 도달' : ''));
+    UI.setText('sExtra', '추가 ' + man(r.card.extra) + ' / ' + man(r.card.extraLimit));
+    UI.setText('sRate', pct(r.marginalRate) + ' (지방세 포함 ' + (r.marginalRate * 1.1 * 100).toFixed(1) + '%)');
+    UI.setText('sMargDebit', won(r.marginal.debit));
+    UI.setText('sMargCredit', won(r.marginal.credit));
+    UI.setText('sTip', r.card.capped
+      ? '기본한도가 찼습니다. 전통시장·대중교통·문화체육 사용분만 추가한도 안에서 더 인정됩니다.'
+      : (!r.passed ? '문턱을 넘기 전에는 어떤 결제수단을 써도 공제가 0원입니다.' : '기본한도까지 ' + man(r.card.basicRoom) + ' 남았습니다.'));
+
+    /* ---- 월세 카드 ---- */
+    var rent = r.rent;
+    var rc = $('rentCard');
+    rc.classList.remove('is-plus', 'is-zero');
+    if (rent.rent <= 0) {
+      rc.classList.add('is-zero');
+      UI.setText('rBest', '월세 없음');
+      UI.setText('rSub', '월세를 넣으면 비교합니다');
+      UI.setText('rTip', '월세를 내고 있다면 연간 납입액을 넣어 주세요.');
+      ['rRent', 'rBase', 'rCredit', 'rTaxA', 'rTaxB', 'rDiff'].forEach(function (id) { UI.setText(id, '-'); });
+    } else {
+      UI.setText('rBest', rent.best === 'credit' ? '세액공제 유리' : '현금영수증 유리');
+      UI.setText('rSub', rent.eligible
+        ? '차액 ' + won(rent.diff) + ' · ' + pct(rent.rate) + ' 세액공제 기준'
+        : (rent.best === 'receipt' ? '세액공제 요건 미충족 · 소득공제만 가능' : '요건 미충족'));
+      UI.setText('rRent', won(rent.rent));
+      UI.setText('rBase', rent.eligible ? won(rent.creditBase) + ' / 한도 1,000만원' : '대상 아님');
+      UI.setText('rCredit', rent.credit > 0 ? '-' + won(rent.credit) : '0원');
+      UI.setText('rTaxA', won(rent.creditOption.tax.totalTax));
+      UI.setText('rTaxB', won(rent.receiptOption.tax.totalTax));
+      UI.setText('rDiff', won(rent.diff));
+      var rtip = rent.best === 'credit'
+        ? '월세 세액공제가 ' + man(rent.diff) + ' 더 유리합니다. 홈택스 간소화 자료에 월세가 잡히지 않으면 임대차계약서 사본과 이체 내역을 회사에 내세요.'
+        : '현금영수증 소득공제가 ' + man(rent.diff) + ' 더 유리합니다. 홈택스에서 주택임차료 신고로 현금영수증을 발급받으세요.';
+      if (rent.rentExcludedAboveLimit > 0) rtip += ' 연 1,000만원을 넘는 ' + man(rent.rentExcludedAboveLimit) + '은 세액공제 대상이 아니며, 이 계산에는 소득공제로 돌리는 효과를 넣지 않았습니다.';
+      if (r.taxNow.finalTax <= 0) rtip = '결정세액이 0원이라 두 방법 모두 돌려받을 세금이 없습니다.';
+      UI.setText('rTip', rtip);
+    }
+
+    /* ---- 실행 순서 표 ---- */
+    var rows = plan.stages.map(function (s, idx) {
+      return '<tr><td class="k">' + (idx + 1) + '단계</td><td>' + s.label + '</td><td><b>' + UI.fmt(s.amount) + '원</b></td><td>' + s.note + '</td></tr>';
+    });
+    if (!rows.length) rows.push('<tr><td colspan="4">12월 예상 지출을 넣으면 배분이 표시됩니다.</td></tr>');
+    $('planBody').innerHTML = rows.join('');
+
+    var plans = [];
+    if (i.decemberBudget > 0) {
+      plans.push('12월 예상 지출 <b>' + man(i.decemberBudget) + '</b> 중 <b>' + man(plan.credit) + '</b>은 신용카드, <b>' + man(plan.debit) + '</b>은 체크카드·현금영수증' + (plan.market > 0 ? ', <b>' + man(plan.market) + '</b>은 전통시장·대중교통' : '') + '으로 나누면 추가 공제가 <b>' + man(plan.addedDeduction) + '</b> 늘어납니다.');
+      if (plan.free > 0) plans.push('<b>' + man(plan.free) + '</b>은 기본한도가 차서 공제가 붙지 않습니다. 카드 할인·포인트가 큰 카드로 결제하세요.');
+      if (plan.addedSaving > 0) plans.push('한계세율 ' + pct(r.marginalRate) + ' 기준으로 소득세 ' + man(plan.addedSaving) + '를 아끼는 셈입니다(지방소득세 포함).');
+      if (r.thresholdLeft > 0 && i.decemberBudget < r.thresholdLeft) plans.push('문턱까지 ' + man(r.thresholdLeft - i.decemberBudget) + '이 모자라 이번 귀속에는 공제가 0원입니다. 소비를 억지로 늘리지는 마세요.');
+      if (plan.addedDeduction === 0 && r.thresholdLeft <= 0) plans.push('기본한도와 추가한도가 이미 찼습니다. 더 써도 공제는 늘지 않습니다.');
+    }
+    $('planTip').innerHTML = plans.length ? plans.map(function (t) { return '• ' + t; }).join('<br>') : '12월 예상 지출을 넣으면 배분을 계산합니다.';
+
+    /* ---- 옵션 비교 ---- */
+    var optRows = r.options.map(function (o) {
+      var isPlan = o.key === 'plan';
+      return '<tr' + (isPlan ? ' style="background:var(--brand-soft)"' : '') + '><td class="k">' + o.label + '</td><td>' + (o.addedDeduction > 0 ? UI.fmt(o.addedDeduction) + '원' : '0원') + '</td><td><b>' + UI.fmt(o.addedSaving) + '원</b></td><td>' + (isPlan ? '<span class="badge-soft">추천</span>' : '') + '</td></tr>';
+    });
+    $('optBody').innerHTML = optRows.join('');
+
+    UI.setMobileSummary('12월 추가 절세액', UI.fmt(plan.addedSaving) + '원', plan.addedSaving > 0 ? 'plus' : '');
+    UI.announce((i.decemberBudget > 0 ? '12월 추천 배분 ' : '') + dlabel + ' ' + dpct + '%, 추가 절세 ' + UI.fmt(plan.addedSaving) + '원');
+  }
+
+  var timer = null;
+  function schedule() { clearTimeout(timer); timer = setTimeout(render, 120); }
+
+  UI.onReady(function () {
+    UI.initMoneyInputs(document);
+    MONEY_IDS.forEach(function (id) {
+      var el = $(id);
+      el.addEventListener('input', schedule);
+      el.addEventListener('moneychange', schedule);
+    });
+    ['gChildren', 'gRentEligible'].forEach(function (id) {
+      $(id).addEventListener('change', render);
+    });
+
+    document.querySelectorAll('[data-example]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var kind = btn.getAttribute('data-example');
+        if (kind === 'near') {
+          UI.setMoney('gGross', 55000000); $('gChildren').value = '0';
+          UI.setMoney('gCredit', 8000000); UI.setMoney('gDebit', 4000000);
+          UI.setMoney('gMarket', 500000); UI.setMoney('gTransit', 800000); UI.setMoney('gCulture', 300000);
+          UI.setMoney('gBudget', 2000000); UI.setMoney('gMarketBudget', 300000);
+          UI.setMoney('gRent', 8400000); $('gRentEligible').value = 'yes';
+        } else if (kind === 'capped') {
+          UI.setMoney('gGross', 72000000); $('gChildren').value = '1';
+          UI.setMoney('gCredit', 22000000); UI.setMoney('gDebit', 6000000);
+          UI.setMoney('gMarket', 1000000); UI.setMoney('gTransit', 900000); UI.setMoney('gCulture', 0);
+          UI.setMoney('gBudget', 3000000); UI.setMoney('gMarketBudget', 500000);
+          UI.setMoney('gRent', 9600000); $('gRentEligible').value = 'yes';
+        } else {
+          UI.setMoney('gGross', 42000000); $('gChildren').value = '0';
+          UI.setMoney('gCredit', 5000000); UI.setMoney('gDebit', 1500000);
+          UI.setMoney('gMarket', 200000); UI.setMoney('gTransit', 300000); UI.setMoney('gCulture', 0);
+          UI.setMoney('gBudget', 1500000); UI.setMoney('gMarketBudget', 200000);
+          UI.setMoney('gRent', 6000000); $('gRentEligible').value = 'yes';
+        }
+        render();
+      });
+    });
+
+    render();
+  });
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="ko" data-report-target="#goldenCard,#rentCard" data-report-title="12월 연말정산 카드 황금비율 계산 결과" data-cta-href="https://jwrkh0943-ctrl.github.io/taxcheck-kr/yearend-tax-credit-guide.html" data-cta-label="월세·카드 공제 계산기" data-cta-note="무료 계산기"></script>
+</body>
+</html>
