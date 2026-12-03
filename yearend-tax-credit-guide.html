@@ -455,13 +455,15 @@
       : '총급여 25%까지 ' + UI.fmt(r.thresholdLeft) + '원 남았습니다';
     UI.setText('ysLimit', UI.fmt(r.card.limit + r.card.extraLimit) + '원' + (r.card.extra > 0 ? ' (추가 ' + UI.fmt(r.card.extra) + '원 포함)' : ''));
     UI.setText('ysCapped', r.card.capped ? '한도 도달' : (r.card.deduction > 0 ? '한도 이내' : '공제 없음'));
-    UI.setText('ysRentRate', r.rent.eligible ? Math.round(r.rent.rate * 100) + '%' : '대상 아님');
+    UI.setText('ysRentRate', r.rentSkipped ? '표준세액공제 선택' : (r.rent.eligible ? Math.round(r.rent.rate * 100) + '%' : '대상 아님'));
     UI.setText('ysRentBase', r.rent.eligible ? UI.fmt(r.rent.base) + '원 / 한도 1,000만원' : '0원');
     UI.setText('ysCulture', r.cultureEligible ? '적용 (30%)' : '총급여 7천만원 초과 — 미적용');
 
-    UI.setText('ycTip', r.card.capped
-      ? '카드 공제는 한도(' + UI.fmt(r.card.limit) + '원)에 도달했습니다. 남은 지출로는 공제가 더 늘지 않습니다.'
-      : (r.thresholdPassed ? '문턱을 넘은 사용액의 공제율을 결제수단별로 적용했습니다.' : '카드 사용액이 총급여 25%를 넘지 못해 카드 공제는 0원입니다.'));
+    UI.setText('ycTip', r.rentSkipped
+      ? '월세 세액공제보다 표준세액공제 13만원이 커서 표준세액공제를 적용했습니다. 월세를 더 내면 월세 공제가 유리해질 수 있습니다.'
+      : (r.card.capped
+        ? '카드 공제는 한도(' + UI.fmt(r.card.limit) + '원)에 도달했습니다. 남은 지출로는 공제가 더 늘지 않습니다.'
+        : (r.thresholdPassed ? '문턱을 넘은 사용액의 공제율을 결제수단별로 적용했습니다.' : '카드 사용액이 총급여 25%를 넘지 못해 카드 공제는 0원입니다.')));
 
     UI.setMobileSummary('카드·월세 절세액', UI.fmt(r.savings) + '원', 'plus');
     UI.announce('카드와 월세로 아끼는 세금 ' + UI.fmt(r.savings) + '원');
