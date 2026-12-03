@@ -12,6 +12,7 @@
 | `side-job.html` | 급여 + 부업(3.3%) 종합소득세 5월 정산, 간이과세 vs 일반과세 부가세 비교 |
 | `creator.html` | 애드센스·쿠팡파트너스·해외 제휴 수익의 3.3% 원천징수, 달러 환산, 5월 종합소득세, 2026년 건강보험료(보수 외 소득 2,000만원·지역가입자 소득+재산)를 반영한 월 실수령액 |
 | `33-percent-refund-calculator.html` | 3.3% 프리랜서 종합소득세 환급 계산 — 업종별 단순경비율(4천만원 초과분 초과율 반영)·기준경비율·장부 비교, 기본공제·국민연금·노란우산·연금계좌 세액공제, 수입 구간별 환급표 |
+| `yearend-card-golden-ratio.html` | 12월 카드 황금비율 — 2026년 12월 남은 지출을 신용카드(문턱)·체크·현금영수증(30%)·전통시장·대중교통(40%)으로 배분, 월세 세액공제 vs 현금영수증 소득공제 비교 |
 | `yearend-tax-credit-guide.html` | 연말정산 월세·신용카드 공제 계산 — 25% 문턱, 자녀 수별 카드 한도(2026년), 전통시장·대중교통·문화체육 추가 공제, 월세 17%·15% 세액공제와 표준세액공제 비교 |
 | `margin.html` | 쿠팡·스마트스토어·크몽·유튜브·제휴 수익의 수수료·부가세 반영 순이익, 마진율, 손익분기 판매가 |
 | `about.html` · `privacy.html` | 계산 기준(법 조문)과 개인정보처리방침 |
@@ -40,6 +41,7 @@ assets/css/style.css
 assets/js/tax-engine.js   ← 계산 엔진 (의존성 없음)
 assets/js/common.js       ← 테마·숫자 입력·공용 UI
 assets/js/yearend.js  sidejob.js  creator.js  margin.js
+(yearend-card-golden-ratio.html은 계산 엔진을 페이지 안에 인라인으로 포함)
 sitemap.xml  robots.txt
 ```
 

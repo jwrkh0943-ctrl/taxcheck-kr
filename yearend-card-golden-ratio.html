@@ -1079,7 +1079,11 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
 
     var plans = [];
     if (i.decemberBudget > 0) {
-      plans.push('12월 예상 지출 <b>' + man(i.decemberBudget) + '</b> 중 <b>' + man(plan.credit) + '</b>은 신용카드, <b>' + man(plan.debit) + '</b>은 체크카드·현금영수증' + (plan.market > 0 ? ', <b>' + man(plan.market) + '</b>은 전통시장·대중교통' : '') + '으로 나누면 추가 소득공제가 <b>' + won(plan.addedDeduction) + '</b> 늘어납니다.');
+      var parts = [];
+      if (plan.credit > 0) parts.push('<b>' + man(plan.credit) + '</b>은 신용카드');
+      if (plan.debit > 0) parts.push('<b>' + man(plan.debit) + '</b>은 체크카드·현금영수증');
+      if (plan.market > 0) parts.push('<b>' + man(plan.market) + '</b>은 전통시장·대중교통');
+      plans.push('12월 예상 지출 <b>' + man(i.decemberBudget) + '</b> 가운데 ' + (parts.length ? parts.join(', ') : '전액이 공제 대상이 아니고') + '으로 나누면 추가 소득공제가 <b>' + won(plan.addedDeduction) + '</b> 늘어납니다.');
       if (plan.free > 0) plans.push('<b>' + man(plan.free) + '</b>은 기본한도가 차서 공제가 붙지 않습니다. 카드 할인·포인트가 큰 카드로 결제하세요.');
       if (plan.addedSaving > 0) plans.push('한계세율 ' + pct(r.marginalRate) + ' 기준으로 소득세와 지방소득세를 합쳐 <b>' + won(plan.addedSaving) + '</b> 줄어듭니다.');
       if (r.thresholdLeft > 0 && i.decemberBudget < r.thresholdLeft) plans.push('문턱까지 ' + man(r.thresholdLeft - i.decemberBudget) + '이 모자라 이번 귀속에는 공제가 0원입니다. 소비를 억지로 늘리지는 마세요.');
