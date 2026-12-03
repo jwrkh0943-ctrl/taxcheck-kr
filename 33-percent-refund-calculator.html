@@ -19,6 +19,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css?v=20261203">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@media (max-width: 560px) {
+  .header-inner { flex-wrap: wrap; }
+  .nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .nav a { flex: 0 0 auto; }
+}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -214,7 +221,7 @@
               <tbody></tbody>
             </table>
           </div>
-          <p class="group-hint" style="margin-top:10px">음수(−)는 환급, 양수(+)는 추가납부입니다. 부양가족·국민연금·노란우산·연금저축을 넣으면 환급이 커지거나 추가납부가 줄어듭니다.</p>
+          <p class="group-hint" style="margin-top:10px">"환급"은 5월에 돌려받는 금액, "추납"은 추가로 내는 금액입니다. 부양가족·국민연금·노란우산·연금저축을 넣으면 환급이 커지거나 추납이 줄어듭니다.</p>
         </div>
       </div>
     </div>
@@ -458,7 +465,7 @@
   function signed(v) {
     var n = Math.round(Number(v) || 0);
     if (n === 0) return '0원';
-    return (n > 0 ? '+' : '−') + UI.fmt(Math.abs(n)) + '원';
+    return (n > 0 ? '환급 ' : '추납 ') + UI.fmt(Math.abs(n)) + '원';
   }
 
   function render() {
