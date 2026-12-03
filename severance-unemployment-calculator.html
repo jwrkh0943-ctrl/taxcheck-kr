@@ -62,9 +62,10 @@
 </script>
 <style>
 @media (max-width: 640px) {
-  .header-inner { flex-wrap: nowrap; }
-  .nav { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
+  .header-inner { flex-wrap: wrap; row-gap: 2px; }
+  .nav { order: 3; width: 100%; margin-left: 0; flex-wrap: wrap; gap: 2px; padding-bottom: 2px; }
+  .nav a { padding: 6px 8px; font-size: 12px; }
+  .theme-toggle { margin-left: auto; }
 }
 .layout-single { display: block; }
 .calc-grid { display: grid; grid-template-columns: minmax(0,1fr) 360px; gap: 20px; align-items: start; }
@@ -191,12 +192,8 @@
                 </div>
               </div>
 
-              <div class="check" style="margin-top:12px">
-                <input type="checkbox" id="svIrp" checked>
-                <div>
-                  <label for="svIrp" style="font-weight:650">IRP로 이전해 과세이연</label>
-                  <small>55세 이후 연금으로 받으면 이전할 때 세금을 떼지 않습니다. 체크하면 세후 대신 세전 금액을 크게 보여줍니다.</small>
-                </div>
+              <div class="tip" style="margin-top:12px">
+                <b>IRP로 이전하면 과세이연</b> · 55세 이후 연금으로 받으면 이전할 때 세금을 떼지 않습니다. 아래 결과는 지금 일시금으로 받는 경우의 원천징수 세액입니다.
               </div>
               <div class="tip warn" id="svTip" hidden></div>
             </form>
@@ -663,7 +660,6 @@
     });
     var tx = retirementTax(sv.pay, days);
     var net = Math.max(0, sv.pay - tx.total);
-    var irp = $('svIrp').checked;
 
     $('svDays').textContent = fmt(sv.days) + '일';
     $('svYears').textContent = (sv.days / 365).toFixed(1) + '년';
@@ -686,9 +682,7 @@
       '<li><span>퇴직소득세 (10원 미만 절사)</span><b>' + won(tx.incomeTax) + '</b></li>' +
       '<li><span>지방소득세 10%</span><b>' + won(tx.localTax) + '</b></li>';
 
-    $('svNote').textContent = irp
-      ? 'IRP로 이전하면 지금은 세금을 떼지 않고, 55세 이후 연금으로 받을 때 나눠 냅니다. 지금 받는 일시금은 위 세액이 원천징수됩니다.'
-      : '일시금으로 받으면 위 퇴직소득세와 지방소득세가 원천징수됩니다.';
+    $('svNote').textContent = '일시금으로 받으면 위 퇴직소득세와 지방소득세가 원천징수되고, IRP로 이전하면 55세 이후 연금 수령 때까지 과세가 미뤄집니다.';
 
     var tip = $('svTip');
     if (sv.days > 0 && sv.days < 365) {
@@ -793,7 +787,7 @@
   }
 
   /* 이벤트 */
-  ['svStart', 'svEnd', 'svWage3', 'svDays3', 'svUsual', 'svIrp'].forEach(function (id) {
+  ['svStart', 'svEnd', 'svWage3', 'svDays3', 'svUsual'].forEach(function (id) {
     var el = $(id); if (!el) { return; }
     el.addEventListener('input', renderAll); el.addEventListener('change', renderAll);
     el.addEventListener('moneychange', renderAll);
