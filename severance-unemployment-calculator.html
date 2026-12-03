@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 퇴직금·실업급여·연차수당 실수령 계산기 | 세후 퇴직금·구직급여 68,100원 | 세금체크 KR</title>
+<meta name="description" content="2026년 기준으로 퇴직금(평균임금 30일분)과 퇴직소득세·지방소득세를 계산해 세후 실수령액을 보여주고, 구직급여 1일 68,100원 상한·66,048원 하한과 소정급여일수(120~270일), 미사용 연차수당까지 한 번에 계산합니다. 등록 없이 브라우저에서만 계산합니다.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/taxcheck-kr/severance-unemployment-calculator.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2c5cff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="세금체크 KR">
+<meta property="og:title" content="2026 퇴직금·실업급여·연차수당 실수령 계산기">
+<meta property="og:description" content="퇴직금 세후 실수령액, 구직급여 1일액과 소정급여일수, 미사용 연차수당을 한 화면에서. 2026년 최저임금·고용보험 상하한 반영.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/taxcheck-kr/severance-unemployment-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jwrkh0943-ctrl.github.io/taxcheck-kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"2026 퇴직금·실업급여·연차수당 실수령 계산기",
+  "url":"https://jwrkh0943-ctrl.github.io/taxcheck-kr/severance-unemployment-calculator.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"모든 브라우저",
+  "inLanguage":"ko-KR",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+  "description":"퇴직금(평균임금 30일분)과 퇴직소득세·지방소득세, 구직급여 1일액·소정급여일수, 미사용 연차수당을 2026년 기준으로 한 번에 계산합니다.",
+  "featureList":["법정 퇴직금과 평균임금","퇴직소득세·지방소득세 세후 실수령","구직급여 상한 68,100원·하한 66,048원","소정급여일수 120~270일","연차 발생일수와 미사용 연차수당","퇴사 패키지 합계"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"세금체크 KR","item":"https://jwrkh0943-ctrl.github.io/taxcheck-kr/"},
+    {"@type":"ListItem","position":2,"name":"퇴직금·실업급여·연차수당","item":"https://jwrkh0943-ctrl.github.io/taxcheck-kr/severance-unemployment-calculator.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"2026년 실업급여 하루 상한액과 하한액은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 1월 1일 이후 이직자 기준으로 1일 상한액은 68,100원, 하한액은 66,048원(1일 8시간 기준)입니다. 최저임금이 10,320원으로 오르면서 하한액(10,320×8×80%)이 기존 상한액 66,000원을 넘어서, 상한액이 68,100원으로 인상됐습니다."}},
+    {"@type":"Question","name":"퇴직금은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"계속근로기간 1년에 대해 30일분 이상의 평균임금을 지급합니다. 퇴직금 = 평균임금(1일) × 30 × 재직일수 ÷ 365이고, 평균임금은 퇴직 전 3개월 동안 받은 임금총액을 그 기간의 총일수로 나눈 금액입니다. 평균임금이 통상임금보다 적으면 통상임금을 씁니다."}},
+    {"@type":"Question","name":"퇴직금에 세금은 얼마나 떼나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직소득은 다른 소득과 합산하지 않고 따로 계산합니다. 퇴직급여에서 근속연수공제를 빼고 12배로 환산한 뒤 환산급여공제와 기본세율(6~45%)을 적용하고, 다시 근속연수로 되돌린 금액이 퇴직소득세입니다. 여기에 지방소득세 10%가 붙습니다. 퇴직금 1억원·근속 20년이면 퇴직소득세 112만원, 지방소득세 포함 123만 2천원입니다."}},
+    {"@type":"Question","name":"연차수당은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"연차수당 = 1일 통상임금 × 미사용 연차일수입니다. 월급제라면 월 통상임금을 209시간(주 40시간·주휴 8시간 포함)으로 나눠 통상시급을 구하고, 여기에 1일 소정근로시간을 곱합니다. 월 통상임금 300만원, 8시간 근무면 1일 114,832원입니다."}},
+    {"@type":"Question","name":"1년 미만 근무자는 퇴직금을 못 받나요?","acceptedAnswer":{"@type":"Answer","text":"네. 근로자퇴직급여 보장법은 계속근로기간 1년 미만이거나 4주 평균 주 소정근로시간이 15시간 미만인 근로자는 퇴직급여제도 설정 의무에서 제외합니다. 다만 1년을 채우면 그 전 기간을 모두 합쳐 계산하므로, 1년 직전에 그만두면 퇴직금이 0이 됩니다."}},
+    {"@type":"Question","name":"실업급여를 받으려면 어떤 조건이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"이직 전 18개월 동안 피보험 단위기간이 합산 180일 이상이어야 하고, 권고사직·계약만료·정리해고처럼 비자발적 이직이어야 합니다. 자발적 퇴사는 원칙적으로 받을 수 없고, 임금체불·괴롭힘 등 정당한 사유가 있으면 인정될 수 있습니다. 실업 신고 후 7일은 대기기간으로 지급되지 않습니다."}},
+    {"@type":"Question","name":"소정급여일수는 어떻게 정해지나요?","acceptedAnswer":{"@type":"Answer","text":"이직일 현재 나이와 피보험기간으로 정해집니다. 50세 미만은 1년 미만 120일, 1~3년 150일, 3~5년 180일, 5~10년 210일, 10년 이상 240일이고, 50세 이상이나 장애인은 120·180·210·240·270일입니다. 수급기간은 이직일 다음 날부터 12개월 안에 그 일수만큼 받습니다."}},
+    {"@type":"Question","name":"5인 미만 사업장에서도 퇴직금과 연차수당을 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직금은 받을 수 있습니다. 근로자퇴직급여 보장법은 근로자를 사용하는 모든 사업장에 적용됩니다. 반면 연차 유급휴가는 근로기준법 제60조라서 상시 5명 이상 사업장에 적용되고, 5인 미만은 원칙적으로 적용되지 않습니다."}}
+  ]
+}
+</script>
+<style>
+@media (max-width: 640px) {
+  .header-inner { flex-wrap: nowrap; }
+  .nav { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+}
+.layout-single { display: block; }
+.calc-grid { display: grid; grid-template-columns: minmax(0,1fr) 360px; gap: 20px; align-items: start; }
+@media (max-width: 980px) { .calc-grid { grid-template-columns: minmax(0,1fr); } }
+.res { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+@media (min-width: 981px) { .res { position: sticky; top: 84px; } }
+.res-top { padding: 20px 22px 18px; background: linear-gradient(140deg, #2c5cff 0%, #1b3fd0 62%, #1736b4 100%); color: #fff; }
+.res-top.green { background: linear-gradient(140deg, #00b894 0%, #0a9d80 60%, #068069 100%); }
+.res-top.slate { background: linear-gradient(140deg, #4a5b7d 0%, #2c3852 100%); }
+.res-top .lab { font-size: 13px; font-weight: 650; opacity: .9; }
+.res-top .amt { margin-top: 4px; font-size: clamp(28px, 6vw, 38px); font-weight: 800; letter-spacing: -.045em; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.res-top .amt .won { font-size: .58em; margin-left: 2px; opacity: .9; }
+.res-top .sub { margin-top: 7px; font-size: 12.5px; opacity: .9; line-height: 1.55; }
+.res-body { padding: 14px 20px 18px; }
+.brow2 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 0; font-size: 13px; }
+.brow2 + .brow2 { border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
+.brow2 .k { color: var(--muted); font-weight: 600; min-width: 0; }
+.brow2 .v { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.brow2.total { border-top: 1.5px solid var(--line); padding-top: 11px; font-size: 14px; }
+.brow2.total .v { font-size: 16px; }
+.v.minus { color: var(--coral); }
+.v.plus { color: var(--mint); }
+.note-line { margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.steps { margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--text-2); }
+.steps li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed color-mix(in srgb, var(--line) 80%, transparent); }
+.steps li:last-child { border-bottom: 0; }
+.steps b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pkg { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+@media (max-width: 760px) { .pkg { grid-template-columns: minmax(0,1fr); } }
+.pkg .item { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; }
+.pkg .item .k { font-size: 12px; color: var(--muted); font-weight: 650; }
+.pkg .item .v { font-size: 19px; font-weight: 800; letter-spacing: -.03em; margin-top: 3px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pkg .item .n { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+.flag { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 750; padding: 3px 9px; border-radius: 999px; background: var(--bg-soft); color: var(--text-2); }
+.flag.ok { background: var(--mint-soft); color: var(--mint); }
+.flag.warn { background: var(--coral-soft); color: var(--coral); }
+.src-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-2); line-height: 1.8; }
+.src-list a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<a class="sr-only" href="#sec-severance">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="세금체크 KR 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-name">세금체크 <span>KR</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">연말정산</a>
+      <a href="yearend-card-golden-ratio.html">12월 카드 비율</a>
+      <a href="side-job.html">N잡·사업자</a>
+      <a href="creator.html">크리에이터</a>
+      <a href="margin.html">셀러 마진</a>
+      <a href="severance-unemployment-calculator.html" aria-current="page">퇴직·실업급여</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main class="page" id="calc">
+  <section class="hero">
+    <span class="hero-badge"><span class="dot"></span>2026년 12월 기준 · 근로기준법·퇴직급여법·고용보험법</span>
+    <h1>그만두면 얼마 받나,<br><em>퇴직금·실업급여·연차수당</em></h1>
+    <p class="lead">
+      퇴직금은 평균임금 30일분에 재직일수를 곱해 계산하고, 퇴직소득세를 떼면 실제 통장에 들어오는 금액이 달라집니다.
+      여기에 2026년 기준 구직급여 1일 68,100원 상한·66,048원 하한, 나이와 피보험기간에 따른 소정급여일수(120~270일),
+      그리고 쓰지 못한 연차수당까지 한 화면에서 계산합니다.
+    </p>
+    <div class="hero-meta">
+      <span class="pill">2026 최저임금 10,320원</span>
+      <span class="pill">구직급여 상한 68,100원 · 하한 66,048원</span>
+      <span class="pill">로그인·저장 없음</span>
+    </div>
+  </section>
+
+  <div class="layout-single">
+    <div>
+      <section class="card" id="sec-severance">
+        <div class="card-head">
+          <h2>1 · 퇴직금 (세후 실수령)</h2>
+          <p>입사일·퇴사일과 최근 3개월 임금총액을 넣으면 법정 퇴직금과 퇴직소득세를 계산합니다. 상여·연차수당도 3개월분에 포함해 넣으세요.</p>
+        </div>
+        <div class="card-body">
+          <div class="calc-grid">
+            <form id="svForm" autocomplete="off" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="svStart">입사일</label>
+                  <div class="input-wrap"><input id="svStart" type="date" value="2021-03-02"></div>
+                </div>
+                <div class="field">
+                  <label for="svEnd">퇴사일</label>
+                  <div class="input-wrap"><input id="svEnd" type="date" value="2026-12-31"></div>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:12px">
+                <label for="svWage3">최근 3개월 임금총액 <span class="opt">기본급+수당+상여 3개월분+연차수당</span></label>
+                <div class="input-wrap">
+                  <input id="svWage3" data-money type="text" inputmode="numeric" value="9,600,000">
+                  <span class="unit">원</span>
+                  <button class="chip" type="button" id="svFill" style="padding:4px 9px;font-size:11.5px;flex:0 0 auto">월급×3</button>
+                </div>
+                <p class="group-hint" style="margin-top:6px">퇴직 전 3개월에 받은 임금 전부입니다. 월급 320만원이면 960만원.</p>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="svDays3">그 3개월의 총일수</label>
+                  <div class="input-wrap">
+                    <input id="svDays3" type="number" min="1" max="120" step="1" value="92">
+                    <span class="unit">일</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="svUsual">월 통상임금 <span class="opt">평균임금보다 크면 이 값을 씀</span></label>
+                  <div class="input-wrap">
+                    <input id="svUsual" data-money type="text" inputmode="numeric" value="3,200,000">
+                    <span class="unit">원</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="check" style="margin-top:12px">
+                <input type="checkbox" id="svIrp" checked>
+                <div>
+                  <label for="svIrp" style="font-weight:650">IRP로 이전해 과세이연</label>
+                  <small>55세 이후 연금으로 받으면 이전할 때 세금을 떼지 않습니다. 체크하면 세후 대신 세전 금액을 크게 보여줍니다.</small>
+                </div>
+              </div>
+              <div class="tip warn" id="svTip" hidden></div>
+            </form>
+
+            <div class="res">
+              <div class="res-top">
+                <div class="lab">세후 퇴직금</div>
+                <div class="amt num" id="svNet">21,177,893<span class="won">원</span></div>
+                <div class="sub" id="svSub">퇴직금 2,145만원 · 퇴직소득세 28만원</div>
+              </div>
+              <div class="res-body">
+                <div class="brow2"><span class="k">재직일수</span><span class="v num" id="svDays">2,131일</span></div>
+                <div class="brow2"><span class="k">근속연수</span><span class="v num" id="svYears">5.8년</span></div>
+                <div class="brow2"><span class="k">평균임금 (1일)</span><span class="v num" id="svAvg">122,488원</span></div>
+                <div class="brow2"><span class="k">법정 퇴직금</span><span class="v num" id="svPay">21,453,863원</span></div>
+                <div class="brow2"><span class="k">퇴직소득세</span><span class="v num minus" id="svTax">-250,890원</span></div>
+                <div class="brow2"><span class="k">지방소득세 (10%)</span><span class="v num minus" id="svLocal">-25,080원</span></div>
+                <div class="brow2 total"><span class="k">실수령</span><span class="v num" id="svNet2">21,177,893원</span></div>
+                <details class="adv" style="margin-top:12px">
+                  <summary style="font-size:12.5px;font-weight:700;cursor:pointer">퇴직소득세 계산 과정 보기</summary>
+                  <ul class="steps" id="svSteps" style="margin-top:8px"></ul>
+                </details>
+                <p class="note-line" id="svNote">퇴직금은 퇴직일부터 14일 안에 지급해야 하고, 원칙적으로 IRP 계정으로 이전됩니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="sec-benefit">
+        <div class="card-head">
+          <h2>2 · 실업급여 (구직급여)</h2>
+          <p>이직 전 3개월 평균임금의 60%를 기준으로, 2026년 상한 68,100원과 하한 66,048원 사이에서 1일 지급액이 정해집니다.</p>
+        </div>
+        <div class="card-body">
+          <div class="calc-grid">
+            <form id="ubForm" autocomplete="off" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="ubAge">이직일 현재 나이</label>
+                  <div class="input-wrap"><input id="ubAge" type="number" min="15" max="80" step="1" value="38"><span class="unit">세</span></div>
+                </div>
+                <div class="field">
+                  <label for="ubInsured">총 피보험기간</label>
+                  <div class="input-wrap"><input id="ubInsured" type="number" min="0" max="50" step="0.1" value="5.8"><span class="unit">년</span></div>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top:12px">
+                <div class="field">
+                  <label for="ubWage3">이직 전 3개월 임금총액</label>
+                  <div class="input-wrap">
+                    <input id="ubWage3" data-money type="text" inputmode="numeric" value="9,600,000">
+                    <span class="unit">원</span>
+                    <button class="chip" type="button" id="ubFill" style="padding:4px 9px;font-size:11.5px;flex:0 0 auto">월급×3</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="ubDays3">그 3개월의 총일수</label>
+                  <div class="input-wrap"><input id="ubDays3" type="number" min="1" max="120" step="1" value="92"><span class="unit">일</span></div>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top:12px">
+                <div class="field">
+                  <label for="ubHours">1일 소정근로시간</label>
+                  <div class="input-wrap"><input id="ubHours" type="number" min="1" max="12" step="1" value="8"><span class="unit">시간</span></div>
+                </div>
+                <div class="field">
+                  <label>이직 사유</label>
+                  <div class="input-wrap select-wrap">
+                    <select id="ubReason">
+                      <option value="invol" selected>권고사직·계약만료 등 비자발적</option>
+                      <option value="vol">자발적 퇴사</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="check" style="margin-top:12px">
+                <input type="checkbox" id="ub180" checked>
+                <div>
+                  <label for="ub180" style="font-weight:650">이직 전 18개월 중 피보험 단위기간 180일 이상</label>
+                  <small>주 5일 근무면 약 8개월, 주 2~3일이면 180일을 채우는 데 1년 이상 걸릴 수 있습니다.</small>
+                </div>
+              </div>
+              <div class="check" style="margin-top:8px">
+                <input type="checkbox" id="ubDisabled">
+                <div><label for="ubDisabled" style="font-weight:650">장애인</label><small>50세 이상과 같은 소정급여일수 표를 적용합니다.</small></div>
+              </div>
+              <div class="tip warn" id="ubTip" hidden></div>
+            </form>
+
+            <div class="res">
+              <div class="res-top green">
+                <div class="lab">1일 구직급여</div>
+                <div class="amt num" id="ubDaily">66,048<span class="won">원</span></div>
+                <div class="sub" id="ubSub">평균임금 104,348원 × 60% → 하한 66,048원 적용</div>
+              </div>
+              <div class="res-body">
+                <div class="brow2"><span class="k">평균임금 (1일)</span><span class="v num" id="ubAvg">104,348원</span></div>
+                <div class="brow2"><span class="k">기초일액 (상한 113,500원)</span><span class="v num" id="ubBase">104,348원</span></div>
+                <div class="brow2"><span class="k">60% 계산값</span><span class="v num" id="ubSixty">62,608원</span></div>
+                <div class="brow2"><span class="k">2026년 하한 / 상한</span><span class="v num" id="ubRange">66,048 / 68,100원</span></div>
+                <div class="brow2"><span class="k">소정급여일수</span><span class="v num" id="ubDays">210일</span></div>
+                <div class="brow2 total"><span class="k">총 예상 수령액</span><span class="v num" id="ubTotal">13,870,080원</span></div>
+                <p class="note-line" id="ubNote">신고 후 7일은 대기기간으로 지급되지 않고, 이직일 다음 날부터 12개월 안에 받습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:16px">
+            <table class="data" id="ubTable">
+              <thead><tr><th>이직일 현재 나이</th><th>1년 미만</th><th>1~3년</th><th>3~5년</th><th>5~10년</th><th>10년 이상</th></tr></thead>
+              <tbody>
+                <tr id="ubRowYoung"><td>50세 미만</td><td>120일</td><td>150일</td><td>180일</td><td>210일</td><td>240일</td></tr>
+                <tr id="ubRowSenior"><td>50세 이상·장애인</td><td>120일</td><td>180일</td><td>210일</td><td>240일</td><td>270일</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="sec-leave">
+        <div class="card-head">
+          <h2>3 · 연차수당 (미사용 연차)</h2>
+          <p>근속연수로 발생 연차를 계산하고, 쓰지 못한 일수만큼 1일 통상임금을 곱합니다. 회사 규정이 평균임금을 쓰면 그쪽이 유리할 수 있습니다.</p>
+        </div>
+        <div class="card-body">
+          <div class="calc-grid">
+            <form id="lvForm" autocomplete="off" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="lvStart">입사일</label>
+                  <div class="input-wrap"><input id="lvStart" type="date" value="2021-03-02"></div>
+                </div>
+                <div class="field">
+                  <label for="lvEnd">기준일 <span class="opt">퇴사일 또는 오늘</span></label>
+                  <div class="input-wrap"><input id="lvEnd" type="date" value="2026-12-31"></div>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top:12px">
+                <div class="field">
+                  <label for="lvMonthly">월 통상임금</label>
+                  <div class="input-wrap"><input id="lvMonthly" data-money type="text" inputmode="numeric" value="3,200,000"><span class="unit">원</span></div>
+                </div>
+                <div class="field">
+                  <label for="lvHours">1일 소정근로시간</label>
+                  <div class="input-wrap"><input id="lvHours" type="number" min="1" max="12" step="1" value="8"><span class="unit">시간</span></div>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top:12px">
+                <div class="field">
+                  <label for="lvEnt">발생 연차일수 <span class="opt">자동 계산값</span></label>
+                  <div class="input-wrap">
+                    <input id="lvEnt" type="number" min="0" max="40" step="0.5" value="17">
+                    <span class="unit">일</span>
+                    <button class="chip" type="button" id="lvAuto" style="padding:4px 9px;font-size:11.5px;flex:0 0 auto">자동</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="lvUsed">그중 사용한 연차</label>
+                  <div class="input-wrap"><input id="lvUsed" type="number" min="0" max="40" step="0.5" value="8"><span class="unit">일</span></div>
+                </div>
+              </div>
+              <div class="tip" id="lvTip" style="margin-top:12px">연차수당은 근로소득으로 과세됩니다. 아래 금액은 세전이고, 실제 입금액은 원천징수와 4대보험에 따라 달라집니다.</div>
+            </form>
+
+            <div class="res">
+              <div class="res-top slate">
+                <div class="lab">연차수당 (세전)</div>
+                <div class="amt num" id="lvPay">1,102,392<span class="won">원</span></div>
+                <div class="sub" id="lvSub">1일 통상임금 122,488원 × 미사용 9일</div>
+              </div>
+              <div class="res-body">
+                <div class="brow2"><span class="k">근속연수</span><span class="v num" id="lvYears">5년</span></div>
+                <div class="brow2"><span class="k">발생 연차</span><span class="v num" id="lvEntOut">17일</span></div>
+                <div class="brow2"><span class="k">사용 연차</span><span class="v num" id="lvUsedOut">8일</span></div>
+                <div class="brow2"><span class="k">미사용 연차</span><span class="v num" id="lvLeft">9일</span></div>
+                <div class="brow2"><span class="k">통상시급 (÷209)</span><span class="v num" id="lvHourly">15,311원</span></div>
+                <div class="brow2 total"><span class="k">1일 통상임금</span><span class="v num" id="lvDay">122,488원</span></div>
+                <p class="note-line" id="lvNote">입사 1년 미만은 1개월 개근에 1일(최대 11일), 1년 이상은 15일, 3년 이상은 2년마다 1일씩 늘어 최대 25일입니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="sec-package">
+        <div class="card-head">
+          <h2>4 · 퇴사하면 한 번에 얼마</h2>
+          <p>위 세 계산을 합친 금액입니다. 실업급여는 12개월 안에 나눠 받는 돈이라 성격이 다릅니다.</p>
+        </div>
+        <div class="card-body">
+          <div class="pkg">
+            <div class="item">
+              <div class="k">퇴직금 (세후)</div>
+              <div class="v num" id="pkSeverance">21,177,893원</div>
+              <div class="n">퇴직소득세·지방소득세 차감 후</div>
+            </div>
+            <div class="item">
+              <div class="k">연차수당 (세전)</div>
+              <div class="v num" id="pkLeave">1,102,392원</div>
+              <div class="n">근로소득으로 과세</div>
+            </div>
+            <div class="item">
+              <div class="k">실업급여 (총액)</div>
+              <div class="v num" id="pkBenefit">13,870,080원</div>
+              <div class="n">비과세 · 소정급여일수 기준</div>
+            </div>
+          </div>
+          <div class="brow2 total" style="margin-top:14px">
+            <span class="k">퇴직금 + 연차수당 합계 (퇴사 직후 받는 돈)</span>
+            <span class="v num" id="pkNow">22,280,285원</span>
+          </div>
+          <div class="brow2">
+            <span class="k">여기에 실업급여까지 더한 총액</span>
+            <span class="v num" id="pkAll">36,150,365원</span>
+          </div>
+          <p class="note-line">실업급여는 이직 후 실업 신고와 재취업활동(구직활동)을 해야 받을 수 있고, 취업하면 남은 일수는 지급되지 않습니다.</p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>계산에 쓴 2026년 기준</h2>
+            <p>바뀐 숫자만 먼저 확인하세요.</p>
+          </div>
+        </div>
+        <div class="checklist">
+          <article class="check-item">
+            <span class="idx">1</span>
+            <div>
+              <h3>퇴직금 = 평균임금 30일분 × 재직일수 ÷ 365</h3>
+              <p>계속근로 1년 이상이면 받습니다. 평균임금은 퇴직 전 3개월 임금총액 ÷ 총일수이고, 통상임금보다 적으면 통상임금을 씁니다. 지급기한은 퇴직일부터 14일입니다.</p>
+            </div>
+          </article>
+          <article class="check-item">
+            <span class="idx">2</span>
+            <div>
+              <h3>퇴직소득세는 근속연수로 나눠 계산</h3>
+              <p>근속연수공제(5년 이하 연 100만원, 20년 초과 연 300만원) → 12배 환산 → 환산급여공제 → 기본세율 → 다시 근속연수로 곱하기. 지방소득세 10%가 더 붙습니다.</p>
+            </div>
+          </article>
+          <article class="check-item">
+            <span class="idx">3</span>
+            <div>
+              <h3>구직급여 1일 68,100원 / 66,048원</h3>
+              <p>2026년 1월 1일 이후 이직자 기준입니다. 최저임금 10,320원의 80%가 하한(8시간), 기초일액 상한 113,500원의 60%가 상한입니다.</p>
+            </div>
+          </article>
+          <article class="check-item">
+            <span class="idx">4</span>
+            <div>
+              <h3>연차 15일 + 2년마다 1일, 최대 25일</h3>
+              <p>1년 미만은 1개월 개근에 1일(최대 11일). 3년 이상부터 최초 1년을 넘는 2년마다 1일이 붙습니다. 연차수당은 1일 통상임금 × 미사용 일수입니다.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>자주 묻는 질문</h2>
+            <p>퇴직금·실업급여·연차수당에서 가장 많이 헷갈리는 부분.</p>
+          </div>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>2026년 실업급여 하루 상한액과 하한액은 얼마인가요?</summary>
+            <div class="answer"><p>2026년 1월 1일 이후 이직자 기준으로 1일 상한액 68,100원, 하한액 66,048원(1일 8시간)입니다. 최저임금 10,320원의 80%가 기존 상한액 66,000원을 넘어서면서 상한액이 인상됐습니다. 8시간 미만 근무자는 하한액도 시간에 비례해 낮아집니다.</p></div>
+          </details>
+          <details>
+            <summary>퇴직금은 어떻게 계산하나요?</summary>
+            <div class="answer"><p>퇴직금 = 평균임금(1일) × 30 × 재직일수 ÷ 365입니다. 평균임금은 퇴직 전 3개월 임금총액을 그 기간 총일수로 나눈 금액이고, 상여금과 연차수당도 그 기간에 지급된 몫은 포함됩니다. 평균임금이 통상임금보다 적으면 통상임금을 사용합니다.</p></div>
+          </details>
+          <details>
+            <summary>퇴직금에 세금은 얼마나 떼나요?</summary>
+            <div class="answer"><p>퇴직소득은 다른 소득과 합산하지 않고 따로 계산합니다. 근속연수공제 → 12배 환산 → 환산급여공제 → 기본세율 → 근속연수로 되돌리기 순서입니다. 퇴직금 1억원·근속 20년이면 퇴직소득세 112만원, 지방소득세를 더해 123만 2천원입니다. IRP로 이전하면 55세 이후 연금으로 받을 때까지 과세가 미뤄집니다.</p></div>
+          </details>
+          <details>
+            <summary>연차수당은 어떻게 계산하나요?</summary>
+            <div class="answer"><p>연차수당 = 1일 통상임금 × 미사용 연차일수입니다. 월급제는 월 통상임금 ÷ 209시간으로 통상시급을 구한 뒤 1일 소정근로시간을 곱합니다. 월 통상임금 320만원·8시간이면 1일 122,488원입니다.</p></div>
+          </details>
+          <details>
+            <summary>1년 미만 근무자는 퇴직금을 못 받나요?</summary>
+            <div class="answer"><p>네. 계속근로기간 1년 미만이거나 4주 평균 주 소정근로시간이 15시간 미만이면 퇴직급여제도 설정 의무에서 제외됩니다. 1년을 채우면 그 전 기간을 모두 합쳐 계산하므로, 1년 직전에 그만두면 퇴직금이 0이 됩니다.</p></div>
+          </details>
+          <details>
+            <summary>실업급여를 받으려면 어떤 조건이 필요한가요?</summary>
+            <div class="answer"><p>이직 전 18개월 동안 피보험 단위기간이 합산 180일 이상이어야 하고, 권고사직·계약만료·정리해고처럼 비자발적 이직이어야 합니다. 자발적 퇴사는 원칙적으로 받을 수 없고, 임금체불·괴롭힘 등 정당한 사유가 있으면 인정될 수 있습니다. 실업 신고 후 7일은 대기기간입니다.</p></div>
+          </details>
+          <details>
+            <summary>소정급여일수는 어떻게 정해지나요?</summary>
+            <div class="answer"><p>이직일 현재 나이와 피보험기간으로 정해집니다. 50세 미만은 120·150·180·210·240일, 50세 이상이나 장애인은 120·180·210·240·270일입니다. 수급기간은 이직일 다음 날부터 12개월 안에 그 일수만큼입니다.</p></div>
+          </details>
+          <details>
+            <summary>5인 미만 사업장에서도 받을 수 있나요?</summary>
+            <div class="answer"><p>퇴직금은 받을 수 있습니다. 근로자퇴직급여 보장법은 모든 사업장에 적용됩니다. 반면 연차 유급휴가는 근로기준법 제60조라서 상시 5명 이상 사업장에 적용되고, 5인 미만은 원칙적으로 적용되지 않습니다.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>출처와 기준일</h2>
+            <p>2026년 12월 3일 확인.</p>
+          </div>
+        </div>
+        <ul class="src-list">
+          <li>근로자퇴직급여 보장법 제4조·제8조·제9조 (법률 제21475호, 시행 2026. 9. 18.) — <a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" target="_blank" rel="noopener">국가법령정보센터</a></li>
+          <li>근로기준법 제2조·제60조 (법률 제21533호, 시행 2026. 10. 8.) — 연차 15일, 2년마다 1일 가산, 25일 한도</li>
+          <li>근로기준법 시행령 제6조 — 통상임금과 월 209시간 기준</li>
+          <li>고용보험법 제45조·제46조·제50조, 시행령 제68조 (2025. 12. 23. 개정) — 상한 68,100원, 하한 66,048원</li>
+          <li>고용노동부 고시 제2025-47호 — 2026년 최저임금 시간당 10,320원</li>
+          <li>고용노동부 보도자료 2025. 10. 10. — 구직급여 상한액 68,100원 인상</li>
+          <li>국세청 「퇴직소득세 계산방법 및 계산사례」 — 근속연수공제·환산급여공제·기본세율 (소득세법 제48조·제55조)</li>
+        </ul>
+        <p class="disclosure" style="margin-top:10px">이 계산기는 참고용입니다. 실제 퇴직금·구직급여·연차수당은 회사 규정, 취업규칙, 이직 사유, 관할 고용센터의 판단에 따라 달라질 수 있습니다. 법적 판단은 노무사·고용노동부(1350)에 확인하세요.</p>
+      </section>
+
+      <footer class="page-foot">
+        <div class="foot-links">
+          <a href="index.html">연말정산 계산기</a>
+          <a href="yearend-card-golden-ratio.html">12월 카드 비율</a>
+          <a href="severance-unemployment-calculator.html">퇴직금·실업급여</a>
+          <a href="yearend-tax-credit-guide.html">월세·카드 공제</a>
+          <a href="33-percent-refund-calculator.html">3.3% 프리랜서 환급</a>
+          <a href="side-job.html">N잡·사업자 세금</a>
+          <a href="creator.html">크리에이터 실수령</a>
+          <a href="margin.html">셀러 마진</a>
+          <a href="privacy.html">개인정보처리방침</a>
+          <a href="about.html">사이트 소개</a>
+          <a href="https://jwrkh0943-ctrl.github.io/">Tools Lab</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/common.js?v=20261203"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ==== ENGINE (pure) ==== */
+  var MIN_WAGE = 10320;          /* 2026 최저임금 시간급 */
+  var BENEFIT_UPPER = 68100;     /* 2026 구직급여 1일 상한 */
+  var BENEFIT_BASE_CAP = 113500; /* 기초일액 상한 */
+  var LOCAL_RATE = 0.1;
+
+  var BRACKETS = [
+    { limit: 14000000, rate: 0.06, prog: 0 },
+    { limit: 50000000, rate: 0.15, prog: 1260000 },
+    { limit: 88000000, rate: 0.24, prog: 5760000 },
+    { limit: 150000000, rate: 0.35, prog: 15440000 },
+    { limit: 300000000, rate: 0.38, prog: 19940000 },
+    { limit: 500000000, rate: 0.40, prog: 25940000 },
+    { limit: 1000000000, rate: 0.42, prog: 35940000 },
+    { limit: Infinity, rate: 0.45, prog: 65940000 }
+  ];
+
+  function dayDiff(a, b) {
+    function p(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; }
+    var x = p(a), y = p(b);
+    if (x === null || y === null) { return 0; }
+    return Math.floor((y - x) / 86400000) + 1; /* 입사일·퇴사일 모두 포함 */
+  }
+  function baseTax(base) {
+    var b = Math.max(0, base);
+    for (var i = 0; i < BRACKETS.length; i++) {
+      if (b <= BRACKETS[i].limit) {
+        return Math.max(0, b * BRACKETS[i].rate - BRACKETS[i].prog);
+      }
+    }
+    return 0;
+  }
+
+  /* 퇴직금: 평균임금과 통상임금 중 큰 금액 */
+  function severance(o) {
+    var days = Math.max(0, o.days);
+    var avg = o.days3 > 0 ? o.wage3 / o.days3 : 0;
+    var usualDaily = o.usualMonthly > 0 ? (o.usualMonthly / 209) * o.hours : 0;
+    var used = Math.max(avg, usualDaily);
+    var pay = (days >= 365) ? Math.floor(used * 30 * days / 365) : 0;
+    return { days: days, avg: avg, usualDaily: usualDaily, used: used, pay: pay, avgApplied: avg >= usualDaily };
+  }
+
+  /* 퇴직소득세: 근속연수공제 → 12배 환산 → 환산급여공제 → 기본세율 → 근속연수 */
+  function retirementTax(pay, days) {
+    var years = Math.max(1, Math.ceil(Math.max(0, days) / 365));
+    var ded;
+    if (years <= 5) { ded = 1000000 * years; }
+    else if (years <= 10) { ded = 5000000 + 2000000 * (years - 5); }
+    else if (years <= 20) { ded = 15000000 + 2500000 * (years - 10); }
+    else { ded = 40000000 + 3000000 * (years - 20); }
+    var afterDed = Math.max(0, pay - ded);
+    var conv = afterDed * 12 / years;
+    var convDed;
+    if (conv <= 8000000) { convDed = conv; }
+    else if (conv <= 70000000) { convDed = 8000000 + (conv - 8000000) * 0.6; }
+    else if (conv <= 100000000) { convDed = 45200000 + (conv - 70000000) * 0.55; }
+    else if (conv <= 300000000) { convDed = 61700000 + (conv - 100000000) * 0.45; }
+    else { convDed = 151700000 + (conv - 300000000) * 0.35; }
+    var taxBase = Math.max(0, conv - convDed);
+    var convTax = baseTax(taxBase);
+    var raw = convTax * years / 12;
+    var incomeTax = Math.floor(raw / 10) * 10;
+    var localTax = Math.floor(incomeTax * LOCAL_RATE / 10) * 10;
+    return {
+      years: years, ded: Math.floor(ded), afterDed: Math.floor(afterDed), conv: Math.floor(conv),
+      convDed: Math.floor(convDed), taxBase: Math.floor(taxBase), convTax: Math.floor(convTax),
+      incomeTax: incomeTax, localTax: localTax, total: incomeTax + localTax
+    };
+  }
+
+  /* 구직급여: 60%를 상·하한 사이로 */
+  function benefit(o) {
+    var avg = o.days3 > 0 ? o.wage3 / o.days3 : 0;
+    var base = Math.min(avg, BENEFIT_BASE_CAP);
+    var sixty = Math.floor(base * 0.6);
+    var lower = Math.floor(MIN_WAGE * o.hours * 0.8);
+    var daily = Math.max(lower, Math.min(sixty, BENEFIT_UPPER));
+    var days = benefitDays(o.age, o.insuredMonths, o.disabled);
+    return {
+      avg: avg, base: base, sixty: sixty, lower: lower, upper: BENEFIT_UPPER,
+      daily: daily, days: days, total: daily * days,
+      capped: daily === BENEFIT_UPPER, floored: daily === lower
+    };
+  }
+  function benefitDays(age, months, disabled) {
+    var senior = (age >= 50) || disabled;
+    if (months < 12) { return 120; }
+    if (months < 36) { return senior ? 180 : 150; }
+    if (months < 60) { return senior ? 210 : 180; }
+    if (months < 120) { return senior ? 240 : 210; }
+    return senior ? 270 : 240;
+  }
+
+  /* 연차: 1년 미만 월 1일(최대 11일), 1년 이상 15일 + 2년마다 1일(최대 25일) */
+  function leaveEntitlement(days) {
+    var y = Math.floor(Math.max(0, days) / 365);
+    if (y < 1) { return Math.min(11, Math.floor(Math.max(0, days) / 30)); }
+    return Math.min(25, 15 + Math.floor((y - 1) / 2));
+  }
+  function hourlyFromMonthly(monthly) { return monthly > 0 ? monthly / 209 : 0; }
+  /* ==== END ENGINE ==== */
+
+  function fmt(n) { return UI.fmt(n); }
+  function won(n) { return fmt(n) + '원'; }
+  function readMoney(id) { return UI.readMoney(id); }
+  function numVal(id) { return Number($(id).value) || 0; }
+
+  /* ---------- 1. 퇴직금 ---------- */
+  function renderSeverance() {
+    var days = dayDiff($('svStart').value, $('svEnd').value);
+    var sv = severance({
+      days: days,
+      wage3: readMoney('svWage3'),
+      days3: numVal('svDays3'),
+      usualMonthly: readMoney('svUsual'),
+      hours: 8
+    });
+    var tx = retirementTax(sv.pay, days);
+    var net = Math.max(0, sv.pay - tx.total);
+    var irp = $('svIrp').checked;
+
+    $('svDays').textContent = fmt(sv.days) + '일';
+    $('svYears').textContent = (sv.days / 365).toFixed(1) + '년';
+    $('svAvg').textContent = won(sv.used);
+    $('svPay').textContent = won(sv.pay);
+    $('svTax').textContent = '-' + won(tx.incomeTax);
+    $('svLocal').textContent = '-' + won(tx.localTax);
+    $('svNet').innerHTML = fmt(net) + '<span class="won">원</span>';
+    $('svNet2').textContent = won(net);
+    $('svSub').textContent = '퇴직금 ' + UI.manUnit(sv.pay) + ' · 퇴직소득세 ' + UI.manUnit(tx.total);
+
+    $('svSteps').innerHTML =
+      '<li><span>근속연수 (1년 미만 올림)</span><b>' + tx.years + '년</b></li>' +
+      '<li><span>근속연수공제</span><b>' + won(tx.ded) + '</b></li>' +
+      '<li><span>과세대상 퇴직소득</span><b>' + won(tx.afterDed) + '</b></li>' +
+      '<li><span>환산급여 (×12 ÷ 근속연수)</span><b>' + won(tx.conv) + '</b></li>' +
+      '<li><span>환산급여공제</span><b>' + won(tx.convDed) + '</b></li>' +
+      '<li><span>과세표준</span><b>' + won(tx.taxBase) + '</b></li>' +
+      '<li><span>환산산출세액 (기본세율)</span><b>' + won(tx.convTax) + '</b></li>' +
+      '<li><span>퇴직소득세 (10원 미만 절사)</span><b>' + won(tx.incomeTax) + '</b></li>' +
+      '<li><span>지방소득세 10%</span><b>' + won(tx.localTax) + '</b></li>';
+
+    $('svNote').textContent = irp
+      ? 'IRP로 이전하면 지금은 세금을 떼지 않고, 55세 이후 연금으로 받을 때 나눠 냅니다. 지금 받는 일시금은 위 세액이 원천징수됩니다.'
+      : '일시금으로 받으면 위 퇴직소득세와 지방소득세가 원천징수됩니다.';
+
+    var tip = $('svTip');
+    if (sv.days > 0 && sv.days < 365) {
+      tip.hidden = false;
+      tip.innerHTML = '<b>1년 미만이라 퇴직금이 0원입니다.</b> 계속근로 1년을 채우지 못하면 법정 퇴직금이 발생하지 않습니다(근로자퇴직급여 보장법 제4조).';
+    } else if (!sv.avgApplied) {
+      tip.hidden = false;
+      tip.innerHTML = '<b>통상임금이 평균임금보다 커서 통상임금으로 계산했습니다.</b> 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 봅니다(근로기준법 제2조).';
+    } else {
+      tip.hidden = true;
+    }
+    return { net: net, pay: sv.pay, tax: tx.total };
+  }
+
+  /* ---------- 2. 실업급여 ---------- */
+  function renderBenefit() {
+    var age = numVal('ubAge');
+    var insuredMonths = Math.round(numVal('ubInsured') * 12);
+    var ub = benefit({
+      wage3: readMoney('ubWage3'),
+      days3: numVal('ubDays3'),
+      hours: numVal('ubHours') || 8,
+      age: age,
+      insuredMonths: insuredMonths,
+      disabled: $('ubDisabled').checked
+    });
+
+    $('ubDaily').innerHTML = fmt(ub.daily) + '<span class="won">원</span>';
+    $('ubAvg').textContent = won(ub.avg);
+    $('ubBase').textContent = won(ub.base);
+    $('ubSixty').textContent = won(ub.sixty);
+    $('ubRange').textContent = fmt(ub.lower) + ' / ' + fmt(ub.upper) + '원';
+    $('ubDays').textContent = ub.days + '일';
+    $('ubTotal').textContent = won(ub.total);
+    $('ubSub').textContent = '평균임금 ' + fmt(Math.round(ub.avg)) + '원 × 60% → ' +
+      (ub.capped ? '상한 ' + fmt(ub.upper) + '원 적용' : (ub.floored ? '하한 ' + fmt(ub.lower) + '원 적용' : '상·하한 안에서 결정'));
+
+    var reason = $('ubReason').value;
+    var eligible = reason === 'invol' && $('ub180').checked;
+    var tip = $('ubTip');
+    if (!eligible) {
+      tip.hidden = false;
+      tip.innerHTML = '<b>수급 요건을 확인하세요.</b> ' + (reason === 'vol' ? '자발적 퇴사는 원칙적으로 구직급여를 받을 수 없습니다. ' : '') +
+        (!$('ub180').checked ? '이직 전 18개월 중 피보험 단위기간 180일을 채워야 합니다. ' : '') +
+        '요건을 못 채우면 실제 수령액은 0원입니다.';
+    } else {
+      tip.hidden = true;
+    }
+    if (!eligible) {
+      $('ubTotal').textContent = '0원';
+      $('ubDaily').innerHTML = '0<span class="won">원</span>';
+    }
+
+    $('ubNote').textContent = '신고 후 7일은 대기기간으로 지급되지 않고, 이직일 다음 날부터 12개월 안에 ' + ub.days + '일분을 받습니다.';
+    $('ubRowYoung').classList.remove('hi');
+    $('ubRowSenior').classList.remove('hi');
+    if (age >= 50 || $('ubDisabled').checked) { $('ubRowSenior').classList.add('hi'); }
+    else { $('ubRowYoung').classList.add('hi'); }
+
+    return { total: eligible ? ub.total : 0, daily: ub.daily, days: ub.days };
+  }
+
+  /* ---------- 3. 연차수당 ---------- */
+  function renderLeave() {
+    var days = dayDiff($('lvStart').value, $('lvEnd').value);
+    var ent = leaveEntitlement(days);
+    var used = numVal('lvUsed');
+    var manualEnt = Number($('lvEnt').value);
+    if ($('lvEnt').dataset.auto !== '0' && manualEnt !== ent) { $('lvEnt').value = ent; }
+    var entVal = Number($('lvEnt').value) || 0;
+    var left = Math.max(0, entVal - used);
+    var hourly = hourlyFromMonthly(readMoney('lvMonthly'));
+    var hours = numVal('lvHours') || 8;
+    var dayWage = Math.floor(hourly * hours);
+    var pay = Math.floor(dayWage * left);
+
+    $('lvYears').textContent = Math.floor(days / 365) + '년';
+    $('lvEntOut').textContent = entVal + '일';
+    $('lvUsedOut').textContent = used + '일';
+    $('lvLeft').textContent = left + '일';
+    $('lvHourly').textContent = won(Math.floor(hourly));
+    $('lvDay').textContent = won(dayWage);
+    $('lvPay').innerHTML = fmt(pay) + '<span class="won">원</span>';
+    $('lvSub').textContent = '1일 통상임금 ' + fmt(dayWage) + '원 × 미사용 ' + left + '일';
+    if (days < 365) {
+      $('lvNote').textContent = '입사 1년 미만은 1개월 개근에 1일, 최대 11일입니다. 1년을 채우면 15일이 새로 생깁니다.';
+    } else {
+      $('lvNote').textContent = '입사 1년 미만은 1개월 개근에 1일(최대 11일), 1년 이상은 15일, 3년 이상은 2년마다 1일씩 늘어 최대 25일입니다.';
+    }
+    return { pay: pay, ent: entVal, left: left };
+  }
+
+  function renderAll() {
+    var sv = renderSeverance();
+    var ub = renderBenefit();
+    var lv = renderLeave();
+    $('pkSeverance').textContent = won(sv.net);
+    $('pkLeave').textContent = won(lv.pay);
+    $('pkBenefit').textContent = won(ub.total);
+    $('pkNow').textContent = won(sv.net + lv.pay);
+    $('pkAll').textContent = won(sv.net + lv.pay + ub.total);
+  }
+
+  /* 이벤트 */
+  ['svStart', 'svEnd', 'svWage3', 'svDays3', 'svUsual', 'svIrp'].forEach(function (id) {
+    var el = $(id); if (!el) { return; }
+    el.addEventListener('input', renderAll); el.addEventListener('change', renderAll);
+    el.addEventListener('moneychange', renderAll);
+  });
+  ['ubAge', 'ubInsured', 'ubWage3', 'ubDays3', 'ubHours', 'ubReason', 'ub180', 'ubDisabled'].forEach(function (id) {
+    var el = $(id); if (!el) { return; }
+    el.addEventListener('input', renderAll); el.addEventListener('change', renderAll);
+    el.addEventListener('moneychange', renderAll);
+  });
+  ['lvStart', 'lvEnd', 'lvMonthly', 'lvHours', 'lvEnt', 'lvUsed'].forEach(function (id) {
+    var el = $(id); if (!el) { return; }
+    el.addEventListener('input', function () { if (id === 'lvEnt') { el.dataset.auto = '0'; } renderAll(); });
+    el.addEventListener('change', renderAll);
+    el.addEventListener('moneychange', renderAll);
+  });
+
+  $('svFill').addEventListener('click', function () {
+    var m = readMoney('svUsual') || 3200000;
+    UI.setMoney('svWage3', m * 3);
+    $('svDays3').value = 92;
+    renderAll();
+  });
+  $('ubFill').addEventListener('click', function () {
+    var m = readMoney('svUsual') || 3200000;
+    UI.setMoney('ubWage3', m * 3);
+    $('ubDays3').value = 92;
+    renderAll();
+  });
+  $('lvAuto').addEventListener('click', function () {
+    var days = dayDiff($('lvStart').value, $('lvEnd').value);
+    $('lvEnt').value = leaveEntitlement(days);
+    $('lvEnt').dataset.auto = '1';
+    renderAll();
+  });
+
+  /* URL 파라미터 공유 */
+  (function readParams() {
+    var q = new URLSearchParams(location.search);
+    function setDate(id, key) { if (q.get(key)) { $(id).value = q.get(key); } }
+    function setMoney(id, key) { if (q.get(key)) { UI.setMoney(id, Number(q.get(key))); } }
+    setDate('svStart', 'start'); setDate('svEnd', 'end');
+    setMoney('svWage3', 'wage3'); setMoney('svUsual', 'usual');
+    if (q.get('days3')) { $('svDays3').value = q.get('days3'); }
+    setMoney('ubWage3', 'uwage3');
+    if (q.get('age')) { $('ubAge').value = q.get('age'); }
+    if (q.get('insured')) { $('ubInsured').value = q.get('insured'); }
+    if (q.get('hours')) { $('ubHours').value = q.get('hours'); }
+    if (q.get('reason') === 'vol') { $('ubReason').value = 'vol'; }
+    setDate('lvStart', 'lstart'); setDate('lvEnd', 'lend');
+    setMoney('lvMonthly', 'lmonthly');
+    if (q.get('used')) { $('lvUsed').value = q.get('used'); }
+  })();
+
+  window.__exit = {
+    severance: severance, retirementTax: retirementTax, benefit: benefit,
+    benefitDays: benefitDays, leaveEntitlement: leaveEntitlement, dayDiff: dayDiff
+  };
+
+  UI.onReady(function () { UI.initMoneyInputs(document); renderAll(); });
+  renderAll();
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="ko" data-report-target="#sec-package" data-report-title="퇴직금·실업급여·연차수당 계산 결과" data-cta-href="https://jwrkh0943-ctrl.github.io/taxcheck-kr/yearend-tax-credit-guide.html" data-cta-label="월세·카드 공제 계산기" data-cta-note="무료 계산기"></script>
+</body>
+</html>
