@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 연봉 실수령액 계산기 · 4대보험·소득세 떼고 월급 얼마? | 세금체크 KR</title>
+<meta name="description" content="2026년 요율(국민연금 4.75%·건강보험 3.595%·장기요양 0.9448%·고용보험 0.9%)과 2026년 근로소득 간이세액표로 연봉별 월 실수령액을 계산합니다. 비과세 식대 20만원과 부양가족 수를 넣으면 2,400만~2억 원 연봉 구간별 실수령액 비교표가 바로 나옵니다.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/taxcheck-kr/annual-salary-net-pay-calculator.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2c5cff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="세금체크 KR">
+<meta property="og:title" content="2026 연봉 실수령액 계산기 | 세금체크 KR">
+<meta property="og:description" content="연봉·비과세 식대·부양가족 수만 넣으면 2026년 4대보험과 간이세액표로 월 실수령액을 계산합니다. 연봉 3,000만·4,000만·5,000만·6,000만·7,000만·8,000만·9,000만·1억 비교표 포함.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/taxcheck-kr/annual-salary-net-pay-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jwrkh0943-ctrl.github.io/taxcheck-kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@media (max-width: 560px) {
+  .header-inner { flex-wrap: wrap; }
+  .nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .nav a { flex: 0 0 auto; }
+}
+.rate-table td, .rate-table th { white-space: nowrap; }
+.rate-table td:first-child { white-space: normal; }
+.stat-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 4px; }
+.stat { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; }
+.stat .k { font-size: 11.5px; color: var(--muted); font-weight: 650; }
+.stat .v { font-size: 15px; font-weight: 780; margin-top: 3px; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .stat-row { grid-template-columns: 1fr; } }
+.schedule { display: grid; gap: 10px; }
+.schedule .step-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; }
+.schedule .no { flex: 0 0 26px; height: 26px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; font-weight: 800; font-size: 12.5px; }
+.schedule b { display: block; font-size: 14px; }
+.schedule p { margin: 2px 0 0; font-size: 13px; color: var(--text-2); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 연봉 실수령액 계산기",
+  "url": "https://jwrkh0943-ctrl.github.io/taxcheck-kr/annual-salary-net-pay-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any browser",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "연봉과 비과세 식대, 부양가족 수를 넣으면 2026년 4대보험 요율(국민연금 4.75%·건강보험 3.595%·장기요양 0.9448%·고용보험 0.9%)과 2026년 근로소득 간이세액표로 월·연 실수령액을 계산합니다.",
+  "featureList": ["2026년 4대보험 요율 반영", "2026년 근로소득 간이세액표 원표 조회", "비과세 식대 20만원 반영", "부양가족 수·자녀 수별 소득세", "연봉 구간별 실수령액 비교표"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "세금체크 KR", "item": "https://jwrkh0943-ctrl.github.io/taxcheck-kr/" },
+    { "@type": "ListItem", "position": 2, "name": "연봉 실수령액 계산기", "item": "https://jwrkh0943-ctrl.github.io/taxcheck-kr/annual-salary-net-pay-calculator.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "연봉 5,000만원이면 월 실수령액이 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "비과세 식대 20만원, 부양가족 1명(본인) 기준으로 2026년 요율을 적용하면 월 실수령액은 약 357만원, 연 실수령액은 약 4,286만원입니다. 4대보험과 소득세·지방소득세를 합쳐 월 59만 5천원 안팎이 공제됩니다. 식대를 넣지 않거나 부양가족이 늘면 금액이 달라지므로 위 계산기에서 직접 확인하세요." } },
+    { "@type": "Question", "name": "2026년에 실수령액이 왜 줄었나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "국민연금 보험료율이 2025년 9%에서 2026년 9.5%로 올라 근로자 부담이 4.5%에서 4.75%가 됐고, 건강보험료율도 7.09%에서 7.19%로 인상됐습니다. 장기요양보험료율도 0.9182%에서 0.9448%로 올랐습니다. 고용보험료율은 1.8%(근로자 0.9%)로 그대로입니다." } },
+    { "@type": "Question", "name": "비과세 식대 20만원은 어떻게 반영되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "식대는 월 20만원까지 비과세라 4대보험료와 소득세를 매기는 기준 금액에서 빠집니다. 연봉에 식대가 포함돼 있다면 계산기의 비과세액에 20만원을 넣어야 실제 급여명세서와 가까워집니다. 다만 회사가 급여 항목을 어떻게 나누는지에 따라 과세 기준이 달라질 수 있습니다." } },
+    { "@type": "Question", "name": "부양가족 수는 어떻게 세나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "본인과 배우자를 각각 1명으로 세고, 소득 요건을 채우는 부모·자녀를 더합니다. 간이세액표는 이 수에 따라 기본공제 1명당 150만원을 반영합니다. 8세 이상 20세 이하 자녀가 있으면 자녀 수에 따라 월 20,830원(1명)~45,830원(2명)이 추가로 빠집니다." } },
+    { "@type": "Question", "name": "계산 결과가 실제 급여명세서와 다른 이유는?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 2026년 4대보험 요율과 2026년 근로소득 간이세액표를 그대로 쓰지만, 국민연금 기준소득월액은 전년도 소득으로 정해지고 회사마다 상여·수당·비과세 항목 구성이 다릅니다. 또 연말정산에서 의료비·교육비·기부금·주택자금 공제를 받으면 최종 세금은 더 낮아집니다. 월 단위 원천징수액을 보는 용도로 쓰고, 확정 금액은 급여명세서와 연말정산으로 확인하세요." } },
+    { "@type": "Question", "name": "연봉이 2배가 되면 실수령액도 2배가 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 4대보험 가운데 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만원)이 있어 고연봉 구간에서는 보험료가 더 늘지 않고, 소득세는 누진세율이라 연봉이 높을수록 더 높은 세율이 붙습니다. 연봉 3,000만원과 6,000만원의 실수령액은 2배가 아니라 약 1.8배 수준입니다." } }
+  ]
+}
+</script>
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<a class="sr-only" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="세금체크 KR 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-name">세금체크 <span>KR</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">연말정산</a>
+      <a href="annual-salary-net-pay-calculator.html" aria-current="page">연봉 실수령</a>
+      <a href="severance-unemployment-calculator.html">퇴직금·실업급여</a>
+      <a href="side-job.html">N잡·사업자</a>
+      <a href="creator.html">크리에이터</a>
+      <a href="margin.html">셀러 마진</a>
+      <a href="real-estate-tax-calculator.html">부동산 세금</a>
+      <a href="inheritance-gift-tax-calculator.html">상속·증여세</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main class="page" id="calc">
+  <section class="hero">
+    <span class="hero-badge"><span class="dot"></span>2026년 요율 · 2026년 간이세액표 기준</span>
+    <h1>연봉 5,000만, <em>월급으로 얼마 받나</em></h1>
+    <p class="lead">2026년은 국민연금 보험료율이 9.5%로 오른 첫해입니다. 같은 연봉이라도 작년보다 4대보험이 더 빠지고, 여기에 소득세·지방소득세까지 빠지면 통장에 들어오는 돈은 연봉의 80% 안팎입니다. 연봉과 비과세 식대, 부양가족 수만 넣으면 2026년 요율과 간이세액표 원표로 월 실수령액을 계산하고, 연봉 구간별로 한눈에 비교할 수 있습니다.</p>
+    <div class="hero-meta">
+      <span class="pill">국민연금 4.75% 반영</span>
+      <span class="pill">간이세액표 원표 조회</span>
+      <span class="pill">연봉 2,400만~2억</span>
+      <span class="pill">연봉별 비교표</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <form class="card" id="salForm" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>내 연봉 넣기</h2>
+          <p>계약서의 연봉과 급여명세서의 비과세 항목을 그대로 넣으면 가장 정확합니다.</p>
+          <div class="chips" style="margin-top:12px">
+            <button class="chip" type="button" data-sal="36000000">3,600만</button>
+            <button class="chip" type="button" data-sal="50000000">5,000만</button>
+            <button class="chip" type="button" data-sal="70000000">7,000만</button>
+            <button class="chip" type="button" data-sal="100000000">1억</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="group">
+            <div class="grid-2">
+              <div class="field">
+                <label for="fSalary">연봉 <span class="opt">비과세 포함</span></label>
+                <div class="input-wrap"><input id="fSalary" data-money type="text" value="50,000,000" inputmode="numeric"><span class="unit">원</span></div>
+                <p class="group-hint">상여·수당을 포함한 연간 총액입니다. 2,400만원~2억원까지 넣어 보세요.</p>
+              </div>
+              <div class="field">
+                <label for="fNonTax">월 비과세액 <span class="opt">식대 등</span></label>
+                <div class="input-wrap"><input id="fNonTax" data-money type="text" value="200,000" inputmode="numeric"><span class="unit">원</span></div>
+                <p class="group-hint">식대는 월 20만원까지 비과세입니다. 없으면 0을 넣으세요.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="grid-2">
+              <div class="field">
+                <label for="fFamily">공제대상가족 수 <span class="opt">본인 포함</span></label>
+                <div class="input-wrap select-wrap">
+                  <select id="fFamily">
+                    <option value="1" selected>1명 (본인만)</option>
+                    <option value="2">2명 (본인 + 배우자)</option>
+                    <option value="3">3명</option>
+                    <option value="4">4명</option>
+                    <option value="5">5명</option>
+                    <option value="6">6명</option>
+                  </select>
+                </div>
+                <p class="group-hint">본인과 배우자를 각각 1명으로 셉니다.</p>
+              </div>
+              <div class="field">
+                <label for="fChild">8~20세 자녀 수 <span class="opt">선택</span></label>
+                <div class="input-wrap select-wrap">
+                  <select id="fChild">
+                    <option value="0" selected>없음</option>
+                    <option value="1">1명</option>
+                    <option value="2">2명</option>
+                    <option value="3">3명 이상</option>
+                  </select>
+                </div>
+                <p class="group-hint">간이세액표의 자녀 공제(월 20,830~45,830원)에 반영됩니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip" style="margin-top:14px">
+            <b>이렇게 계산합니다</b> 4대보험은 2026년 요율(국민연금 4.75%·건강보험 3.595%·장기요양 0.4724%·고용보험 0.9%)을 과세 월급에 곱하고, 소득세는 2026년 근로소득 간이세액표(소득세법 시행령 별표2, 2026.2.27. 개정)에서 월급여액과 가족 수로 찾습니다. 지방소득세는 소득세의 10%입니다.
+          </div>
+
+          <div class="calc-actions" style="margin-top:16px">
+            <button type="button" class="btn btn-ghost btn-sm" id="fReset">초기화</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="card" style="margin-top:18px">
+        <div class="card-head">
+          <h2>연봉 구간별 실수령액 비교표</h2>
+          <p>위에서 고른 비과세액·부양가족 수를 그대로 적용해 연봉만 바꿔 본 표입니다. 내 연봉과 가장 가까운 줄을 찾아보세요.</p>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table class="data" id="salTable">
+              <caption class="sr-only">연봉 2,400만원부터 2억원까지 월 실수령액과 공제 내역 비교</caption>
+              <thead>
+                <tr><th scope="col">연봉</th><th scope="col">월 실수령</th><th scope="col">연 실수령</th><th scope="col">4대보험(월)</th><th scope="col">소득세+지방세(월)</th><th scope="col">공제율</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="group-hint" style="margin-top:10px">공제율은 (4대보험 + 소득세 + 지방소득세) ÷ 연봉입니다. 국민연금은 2026년 7월~2027년 6월 기준소득월액 상한 659만원이 적용됩니다.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <div class="card-head">
+          <h2>공제 내역 자세히</h2>
+          <p>급여명세서와 같은 순서로 월 공제액을 나눠 봤습니다.</p>
+        </div>
+        <div class="card-body">
+          <dl class="breakdown" id="salBreakdown">
+            <div class="brow"><dt>월 급여 (세전)</dt><dd class="v" id="bGross">0</dd></div>
+            <div class="brow"><dt>과세 월급 <span class="opt">비과세 제외</span></dt><dd class="v" id="bTaxable">0</dd></div>
+            <div class="brow"><dt>국민연금 4.75%</dt><dd class="v minus" id="bNp">-</dd></div>
+            <div class="brow"><dt>건강보험 3.595%</dt><dd class="v minus" id="bHi">-</dd></div>
+            <div class="brow"><dt>장기요양 0.4724%</dt><dd class="v minus" id="bLtc">-</dd></div>
+            <div class="brow"><dt>고용보험 0.9%</dt><dd class="v minus" id="bEi">-</dd></div>
+            <div class="brow"><dt>소득세 <span class="opt">간이세액표</span></dt><dd class="v minus" id="bTax">-</dd></div>
+            <div class="brow"><dt>지방소득세 10%</dt><dd class="v minus" id="bLocal">-</dd></div>
+            <div class="brow total"><dt>월 공제 합계</dt><dd class="v" id="bTotal">0</dd></div>
+            <div class="brow"><dt>연 실수령액</dt><dd class="v" id="bAnnual">0</dd></div>
+          </dl>
+          <div class="stat-row" id="statRow">
+            <div class="stat"><div class="k">월 실수령액</div><div class="v" id="sNet">0원</div></div>
+            <div class="stat"><div class="k">연 실수령액</div><div class="v" id="sYear">0원</div></div>
+            <div class="stat"><div class="k">총 공제율</div><div class="v" id="sRate">0%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="result" aria-label="계산 결과">
+      <div class="result-card" id="salCard">
+        <div class="result-top">
+          <div class="result-label" id="salLabel">월 실수령액</div>
+          <div class="result-amount num" id="salAmount">0<span class="won-sign">원</span></div>
+          <div class="result-sub" id="salSub">4대보험·소득세·지방소득세 공제 후</div>
+          <div class="result-note" id="salNote">연봉과 비과세액을 바꾸면 바로 다시 계산됩니다.</div>
+        </div>
+        <div class="result-body">
+          <dl class="breakdown">
+            <div class="brow"><dt>연봉</dt><dd class="v" id="rSalary">0</dd></div>
+            <div class="brow"><dt>월 급여 (세전)</dt><dd class="v" id="rGross">0</dd></div>
+            <div class="brow"><dt>4대보험 (월)</dt><dd class="v minus" id="rInsurance">-</dd></div>
+            <div class="brow"><dt>소득세 + 지방소득세</dt><dd class="v minus" id="rTax">-</dd></div>
+            <div class="brow total"><dt>월 공제 합계</dt><dd class="v" id="rTotal">0</dd></div>
+            <div class="brow"><dt>연 실수령액</dt><dd class="v" id="rAnnual">0</dd></div>
+            <div class="brow"><dt>월 실수령액</dt><dd class="v" id="rNet">0</dd></div>
+          </dl>
+          <div class="tip" id="salTip">2026년 근로소득 간이세액표와 2026년 4대보험 요율을 적용한 모의 계산입니다.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>2026년 4대보험 요율, 작년과 무엇이 달라졌나</h2>
+        <p>2026년 실수령액이 줄어든 이유는 고용보험이 아니라 국민연금과 건강보험입니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <div class="table-wrap">
+        <table class="data rate-table">
+          <caption class="sr-only">2025년과 2026년 4대보험 요율 및 근로자 부담 비교</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">2025년</th><th scope="col">2026년</th><th scope="col">근로자 부담</th><th scope="col">월 300만원 기준</th></tr></thead>
+          <tbody>
+            <tr><td class="k">국민연금</td><td>9.0%</td><td>9.5%</td><td>4.75%</td><td>142,500원</td></tr>
+            <tr><td class="k">건강보험</td><td>7.09%</td><td>7.19%</td><td>3.595%</td><td>107,850원</td></tr>
+            <tr><td class="k">장기요양보험</td><td>0.9182%</td><td>0.9448%</td><td>0.4724%</td><td>14,170원</td></tr>
+            <tr><td class="k">고용보험 (실업급여)</td><td>1.8%</td><td>1.8%</td><td>0.9%</td><td>27,000원</td></tr>
+            <tr><td class="k">합계</td><td>18.8082%</td><td>19.4348%</td><td>9.7174%</td><td>291,520원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px;font-size:13.5px;color:var(--text-2)">국민연금은 2025년 4월 국민연금법 개정으로 2026년부터 2033년까지 매년 근로자·사업자 각각 0.25%p씩 오릅니다. 2026년 9.5%를 시작으로 2033년 13%가 됩니다. 건강보험료율은 2025년 8월 건강보험정책심의위원회에서 7.19%로 의결됐고, 장기요양보험료율은 0.9448%입니다. 고용보험 실업급여 1.8%는 2022년 7월 이후 그대로이며, 2027년 2.0% 인상안은 입법예고 단계입니다.</p>
+    </div></div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>실수령액은 이 순서로 계산됩니다</h2>
+        <p>급여명세서에서 빠지는 순서 그대로 따라가면 이해가 쉽습니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <div class="schedule">
+        <div class="step-row"><span class="no">1</span><div><b>연봉에서 비과세를 뺀다</b><p>식대 월 20만원처럼 비과세로 정해진 금액은 4대보험료와 소득세를 매기는 기준에서 빠집니다. 연봉 5,000만원에 식대 240만원이 포함돼 있으면 과세 대상은 4,760만원입니다.</p></div></div>
+        <div class="step-row"><span class="no">2</span><div><b>4대보험료를 뗀다</b><p>국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%를 과세 월급에 곱합니다. 국민연금만 기준소득월액 상한(659만원)이 있어 월급이 그보다 높으면 보험료가 더 늘지 않습니다.</p></div></div>
+        <div class="step-row"><span class="no">3</span><div><b>간이세액표에서 소득세를 찾는다</b><p>회사는 근로소득공제·기본공제·연금보험료공제·특별소득공제 일부를 미리 반영한 2026년 간이세액표에서 월급여액과 공제대상가족 수로 소득세를 정합니다. 자녀가 8~20세면 자녀 수만큼 더 빠집니다.</p></div></div>
+        <div class="step-row"><span class="no">4</span><div><b>지방소득세 10%를 더한다</b><p>소득세의 10%가 지방소득세로 함께 원천징수됩니다. 소득세 8만원이면 지방소득세 8,000원이 붙어 월 공제액이 8만 8,000원이 됩니다.</p></div></div>
+        <div class="step-row"><span class="no">5</span><div><b>남은 금액이 통장에 들어온다</b><p>여기까지 뺀 금액이 월 실수령액입니다. 연말정산에서 의료비·교육비·기부금·주택자금 공제를 받으면 다음 해 2월에 일부를 돌려받을 수 있습니다.</p></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>연봉별 실수령액, 숫자로 비교하면</h2>
+        <p>같은 조건(비과세 식대 20만원·부양가족 1명)에서 연봉만 바꾼 값입니다.</p>
+      </div>
+    </div>
+    <div class="promo-grid">
+      <div class="promo">
+        <span class="promo-tag">연봉 3,000만</span>
+        <h3>월 실수령 약 224만원</h3>
+        <p>4대보험이 월 22만원, 소득세·지방세가 월 3만원 안팎입니다. 공제율이 10%대라 연봉의 90%가 통장에 들어옵니다.</p>
+      </div>
+      <div class="promo">
+        <span class="promo-tag">연봉 5,000만</span>
+        <h3>월 실수령 약 357만원</h3>
+        <p>4대보험이 월 38만원, 소득세·지방세가 월 21만원으로 올라갑니다. 공제율은 14%대입니다.</p>
+      </div>
+      <div class="promo">
+        <span class="promo-tag">연봉 1억</span>
+        <h3>월 실수령 약 653만원</h3>
+        <p>국민연금이 상한(659만원)에 걸려 월 31만원에서 멈추지만, 건강보험과 소득세가 계속 올라 4대보험 72만원·소득세 109만원이 빠집니다.</p>
+      </div>
+      <div class="promo" style="justify-content:center">
+        <span class="promo-tag">TIP</span>
+        <h3>연봉 2배 ≠ 실수령 2배</h3>
+        <p>소득세가 누진세율이고 국민연금에 상한이 있어, 연봉이 2배가 되어도 실수령액은 1.7~1.9배 수준에 그칩니다. 위 비교표에서 직접 확인해 보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>실수령액을 조금이라도 늘리는 방법</h2>
+        <p>연봉 협상만큼 효과가 큰, 놓치기 쉬운 항목들입니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <p><b>1. 식대 20만원을 비과세로 받기.</b> 월 20만원, 연 240만원이 비과세면 4대보험료와 소득세 기준이 함께 낮아져 월 7만~9만원가량 차이가 납니다. 연봉에 식대가 포함돼 있는데 과세로 처리되고 있지 않은지 급여명세서를 확인하세요.</p>
+      <p><b>2. 부양가족을 빠짐없이 등록하기.</b> 소득 요건(연 소득금액 100만원 이하)을 채우는 배우자·부모·자녀는 1명당 기본공제 150만원입니다. 회사에 제출한 부양가족 신고서가 오래됐다면 올해 기준으로 다시 내는 것이 좋습니다.</p>
+      <p><b>3. 연금저축·IRP로 세액공제 받기.</b> 연 900만원까지 납입액의 15%(총급여 5,500만원 초과 12%)를 세액에서 직접 뺍니다. 다만 이 계산기의 간이세액표에는 반영되지 않는 항목이라, 연말정산에서 돌려받는 금액이 됩니다.</p>
+      <p><b>4. 건강보험 피부양자 요건 확인하기.</b> 배우자나 부모를 피부양자로 등록하면 별도 건강보험료가 붙지 않습니다. 소득·재산 요건이 매년 바뀌므로 국민건강보험공단에서 확인하세요.</p>
+      <p><b>5. 연말정산 미리보기.</b> 11~12월에 홈택스 연말정산 미리보기로 예상 환급액을 확인하고, 남은 기간 카드·연금 납입을 조정하면 실제 환급액이 달라집니다.</p>
+    </div></div>
+  </section>
+
+  <section class="section-block" id="faq">
+    <div class="section-head"><div><h2>자주 묻는 질문</h2><p>연봉 실수령액에서 가장 많이 헷갈리는 것들.</p></div></div>
+    <div class="faq">
+      <details open>
+        <summary>연봉 5,000만원이면 월 실수령액이 얼마인가요?</summary>
+        <div class="answer"><p>비과세 식대 20만원, 부양가족 1명 기준으로 2026년 요율을 적용하면 월 실수령액은 약 357만원, 연 4,286만원 안팎입니다. 4대보험과 소득세·지방소득세를 합쳐 월 59만 5천원 정도가 빠집니다. 식대가 없거나 부양가족이 늘면 달라지므로 위 계산기에 조건을 넣어 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>2026년에 실수령액이 왜 줄었나요?</summary>
+        <div class="answer"><p>국민연금 보험료율이 9%에서 9.5%로 올라 근로자 부담이 4.5%에서 4.75%가 됐고, 건강보험료율도 7.09%에서 7.19%로 인상됐습니다. 장기요양보험료율도 0.9182%에서 0.9448%로 올랐습니다. 고용보험은 1.8%(근로자 0.9%)로 동결이지만, 연봉 5,000만원 기준으로 국민연금만 월 1만원 안팎 늘어납니다.</p></div>
+      </details>
+      <details>
+        <summary>비과세 식대 20만원은 어떻게 반영되나요?</summary>
+        <div class="answer"><p>식대는 근로소득에서 월 20만원까지 비과세라 4대보험료와 소득세 기준 금액에서 빠집니다. 연봉에 식대가 포함돼 있다면 위 입력란의 월 비과세액에 20만원을 넣으세요. 회사가 식대를 별도로 지급하는 경우에는 연봉에서 빼고 넣어야 실제와 맞습니다.</p></div>
+      </details>
+      <details>
+        <summary>부양가족 수는 어떻게 세나요?</summary>
+        <div class="answer"><p>본인과 배우자를 각각 1명으로 세고, 소득 요건을 채우는 부모·자녀를 더합니다. 간이세액표는 이 수에 따라 기본공제 1명당 150만원을 반영하고, 8세 이상 20세 이하 자녀가 있으면 1명 20,830원, 2명 45,830원, 3명 이상은 45,830원에 2명 초과 1명당 33,330원을 더한 금액을 매월 세액에서 뺍니다.</p></div>
+      </details>
+      <details>
+        <summary>계산 결과가 실제 급여명세서와 다른 이유는?</summary>
+        <div class="answer"><p>국민연금 기준소득월액은 전년도 소득으로 정해지고, 회사마다 상여·수당·비과세 항목 구성이 다릅니다. 또 이 계산기는 간이세액표를 그대로 쓰므로 의료비·교육비·기부금·주택자금 같은 연말정산 공제는 반영되지 않습니다. 월 원천징수액을 가늠하는 용도로 쓰고, 확정 금액은 급여명세서와 연말정산으로 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>연봉이 2배가 되면 실수령액도 2배가 되나요?</summary>
+        <div class="answer"><p>아닙니다. 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만원)이 있어 고연봉 구간에서는 보험료가 더 늘지 않고, 소득세는 누진세율이라 연봉이 높을수록 높은 세율이 붙습니다. 연봉 3,000만원과 6,000만원의 실수령액은 2배가 아니라 약 1.8배 수준입니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head"><div><h2>함께 보면 좋은 계산기</h2></div></div>
+    <div class="promo-grid">
+      <a class="promo" href="index.html">
+        <span class="promo-tag">연말정산 · 직장인</span>
+        <h3>연말정산 환급액 미리보기</h3>
+        <p>총급여·카드·월세·연금 납입액으로 2026년 귀속 환급액을 계산합니다.</p>
+        <span class="go">환급액 계산 →</span>
+      </a>
+      <a class="promo" href="severance-unemployment-calculator.html">
+        <span class="promo-tag">퇴사 · 실업급여</span>
+        <h3>퇴직금·실업급여 세후 실수령</h3>
+        <p>퇴직금과 2026년 구직급여 상한, 연차수당을 한 화면에서 계산합니다.</p>
+        <span class="go">퇴직금 계산 →</span>
+      </a>
+      <a class="promo" href="yearend-card-golden-ratio.html">
+        <span class="promo-tag">12월 · 카드 비율</span>
+        <h3>12월 카드 황금비율</h3>
+        <p>남은 4주 동안 신용·체크·전통시장 비율을 정해 환급을 최대로.</p>
+        <span class="go">황금비율 계산 →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <div class="foot-links">
+      <a href="index.html">연말정산 계산기</a>
+      <a href="annual-salary-net-pay-calculator.html">연봉 실수령액</a>
+      <a href="severance-unemployment-calculator.html">퇴직금·실업급여</a>
+      <a href="side-job.html">N잡·사업자 세금</a>
+      <a href="creator.html">크리에이터 실수령</a>
+      <a href="margin.html">셀러 마진</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="https://jwrkh0943-ctrl.github.io/" target="_blank" rel="noopener">전체 무료 도구</a>
+    </div>
+    <div class="disclaimer">
+      <b>면책 안내</b> · 모의 계산용 참고 자료입니다. 2026년 4대보험 요율(국민연금 9.5%·건강보험 7.19%·장기요양 0.9448%·고용보험 1.8%)과 2026년 근로소득 간이세액표(소득세법 시행령 별표2, 2026.2.27. 개정)를 반영했지만, 실제 공제액은 회사의 급여 구성·국민연금 기준소득월액·연말정산 공제에 따라 달라질 수 있습니다.
+    </div>
+    <p style="margin-top:14px">© 2026 세금체크 KR · 요율 확인 2026년 12월 · 100% 브라우저 로컬 계산</p>
+  </footer>
+</main>
+
+<div class="mobile-summary" role="status">
+  <div>
+    <div class="ms-label" id="msLabel">월 실수령액</div>
+    <div class="ms-value" id="msValue">0원</div>
+  </div>
+  <button class="ms-btn" type="button" onclick="document.querySelector('.result').scrollIntoView({behavior:'smooth',block:'start'})">내역 보기</button>
+</div>
+<div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+<script src="assets/js/common.js?v=20261203"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var UI = window.UI;
+
+  /* ── 2026년 근로소득 간이세액표 (소득세법 시행령 별표2, 2026.2.27. 개정) ──
+     월급여액 770천원~10,000천원, 공제대상가족 1~11명. 값은 원 단위 소득세. */
+  var RAW = "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,sw,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1o,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,1y,28,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,4g,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,6y,8w,8w,96,8w,8w,8w,8w,8w,8w,8w,96,8w,8w,8w,8w,8w,8w,8w,96,8w,8w,8w,8w,8w,8w,96,8w,8w,8w,8w,8w,8w,8w,96,8w,8w,8w,8w,8w,8w,8w,96,8w,8w,8w,8w,8w,8w,96,8w,8w,96,9g,9g,9q,9g,9g,9g,9q,9g,dm,nw,nm,nw,nw,nm,nw,nm,nw,nw,nm,nw,nm,nw,nm,nw,nw,nm,nw,nm,nw,nm,nw,nw,nm,nw,nm,nw,nm,nw,nw,nm,nw,nm,nw,nm,nw,nw,nm,nw,nm,zu,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1qs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,5og,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,25s,262,25s,262,438,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,262,25s,fd2,44c,2ai,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3i4,3hu,3i4,3hu,3i4,3lg,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,3m0,550,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g,59q,59g|0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,tg,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,32,2s,2s,4g,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,5k,5u,5u,5k,5u,5u,5k,5u,5u,5k,5u,7s,8w,8w,8w,96,8w,8w,8w,8w,8w,8w,8w,96,8w,8w,8w,8w,8w,8w,8w,96,8w,8w,8w,8w,8w,8w,96,8w,8w,96,9g,9g,9q,9g,9g,9g,9q,9g,9g,9g,9g,9q,9g,9g,9g,9q,9g,9g,9g,9q,9g,9g,9g,9g,9q,9g,9g,9g,9q,le,nw,nw,nm,nw,nm,nw,nm,nw,nw,nm,nw,nm,nw,nm,nw,nw,nm,nw,nm,zu,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1m2,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,3hu,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,21m,21w,25i,25i,25i,25i,42y,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,25i,fcs,43s,26c,26c,26c,26c,26c,26c,26c,26c,26c,26c,26c,30m,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3hk,3ha,3ha,3ha,3ha,3kw,3l6,3lg,3l6,3lg,3lg,3l6,3lg,3l6,3lg,3lg,3l6,3lg,3l6,3lg,3lg,3l6,3lg,3l6,3lg,3lg,3l6,3lg,3l6,3lg,3lg,3l6,3lg,3l6,3lg,3lg,3l6,3lg,3l6,3lg,3lg,3l6,3lg,3l6,3lg,3lg,3l6,3lg,3l6,3lg,3lg,3l6,3lg,3l6,3lg,3lg,3l6,3lg,3l6,3lg,564,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m,58m|0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,sw,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5u,5u,5u,5u,5u,64,5u,5u,5u,5u,64,7i,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,8w,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,dm,ic,ic,ic,ic,ic,ic,ic,ic,ic,ic,17w,19u,19u,19u,19u,19u,17m,17m,17c,17m,17c,17m,17c,17m,17c,17m,17c,17c,17m,17c,17m,17c,17m,17c,17m,17c,17c,2c6,1bi,1bi,1bi,1bi,1bs,1mc,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1zo,1zo,1zo,1zo,3x4,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,lyu,3ys,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,2wg,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,3cu,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de|0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,sw,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5u,64,5u,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,82,8w,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,dm,ic,ic,ic,ic,ic,ic,ic,ic,ic,ic,ic,ic,ic,i2,ic,ic,hi,hi,14a,17c,17m,17c,17m,17c,17m,17c,17c,17m,17c,17m,17c,17m,17c,17m,17c,17m,17c,2bw,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1ta,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1zo,1zo,1zo,1zo,3x4,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,lyu,3ys,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,2rq,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,3cu,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de|0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,sw,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5u,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,82,96,96,96,96,96,96,dm,ic,ic,ic,ic,ic,ic,ic,ic,ic,ic,ic,ic,ic,i2,ic,ic,hi,hi,hi,h8,hi,h8,hi,hi,h8,hi,u0,17c,17m,17c,17m,17c,17m,17c,17m,17c,17c,2c6,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1fo,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1zo,1zo,1zo,1zo,3x4,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,lyu,3ys,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,2na,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,3cu,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de|0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,sw,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5a,5k,5k,5k,5k,5k,5k,5u,64,5u,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,5u,64,5u,5u,5u,5u,64,8m,by,bo,by,ci,ic,ic,ic,ic,ic,ic,ic,ic,ic,i2,ic,ic,hi,hi,hi,h8,hi,h8,hi,hi,h8,hi,h8,hi,h8,hi,hi,h8,hi,h8,k0,17m,17c,2bw,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1mc,1vs,1w2,1vs,1w2,1vs,1w2,1vs,1zo,1zo,1zo,1zo,3x4,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,lyu,3ys,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,2iu,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,3cu,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de|0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,sm,5k,5k,5k,5k,5k,5k,5a,5k,5k,5u,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,8w,bo,by,bo,by,bo,bo,by,bo,bo,by,bo,d2,ic,i2,ic,ic,hi,hi,hi,h8,hi,h8,hi,hi,h8,hi,h8,hi,h8,hi,hi,h8,hi,h8,hi,hi,h8,xm,j6,iw,iw,jg,1bs,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1ww,1zo,1zo,1zo,3x4,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,lyu,3ys,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,2ee,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,3cu,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de|0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,ve,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,5u,64,5u,5u,5u,5u,64,8m,by,bo,by,bo,bo,by,bo,by,bo,bo,by,bo,by,bo,bo,by,b4,be,b4,b4,hi,h8,hi,hi,h8,hi,h8,hi,h8,hi,hi,h8,hi,h8,hi,hi,h8,xm,j6,iw,iw,j6,iw,j6,iw,j6,iw,j6,iw,sw,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1e0,1ea,1ea,1e0,1w2,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,lyu,3ys,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,29y,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,3cu,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de|0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,vy,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,5u,64,5u,5u,5u,8w,bo,by,bo,by,bo,bo,by,bo,bo,by,bo,by,bo,bo,by,bo,be,b4,b4,b4,be,b4,b4,b4,be,b4,b4,b4,f0,hi,hi,h8,hi,h8,hi,hi,h8,xm,j6,iw,iw,j6,iw,j6,iw,j6,iw,j6,iw,j6,iw,iw,j6,iw,j6,iw,j6,12c,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1bi,1bi,1bi,1bi,1ea,1e0,1ea,1ea,1e0,1ea,1e0,1ea,1ea,1e0,1ea,1q8,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,lyu,3ys,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,258,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,3cu,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de|0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,wi,5u,5u,5u,5u,64,5u,5u,5u,5u,64,8m,by,bo,by,bo,bo,by,bo,by,bo,bo,by,bo,by,bo,bo,by,b4,be,b4,b4,b4,b4,be,b4,b4,b4,be,b4,b4,b4,b4,be,b4,b4,b4,be,ci,xm,j6,iw,iw,j6,iw,j6,iw,j6,iw,j6,iw,j6,iw,iw,j6,iw,j6,iw,j6,iw,j6,iw,j6,iw,j6,iw,j6,1bs,1bi,1bi,1bi,1bi,1bi,1bi,1bs,1bi,1e0,1ea,1ea,1e0,1ea,1e0,1ea,1ea,1e0,1ea,1e0,1ea,1ea,1e0,1ea,1e0,1ea,1ea,1ke,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,lyu,3ys,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,38y,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,3cu,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de|0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,u0,bo,by,bo,bo,by,bo,bo,by,bo,by,bo,bo,by,bo,be,b4,b4,b4,be,b4,b4,b4,be,b4,b4,b4,be,b4,b4,b4,b4,be,b4,b4,b4,lo,c8,c8,c8,c8,c8,eg,iw,j6,iw,j6,iw,j6,iw,iw,j6,iw,j6,iw,j6,iw,j6,iw,j6,iw,j6,iw,iw,j6,iw,j6,iw,j6,iw,j6,sm,1bi,1ea,1e0,1ea,1ea,1e0,1ea,1e0,1ea,1ea,1e0,1ea,1e0,1ea,1ea,1e0,1ea,1e0,1ea,1ea,1e0,1ea,1e0,1ea,1ea,1e0,1eu,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,1zo,lyu,3ys,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,21c,348,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,39i,398,398,39i,398,3cu,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de,3de,3de,3de,3d4,3de";
+  var DEC = '0123456789abcdefghijklmnopqrstuvwxyz';
+  var T = (function () {
+    var cols = RAW.split('|'), out = [];
+    for (var c = 0; c < cols.length; c++) {
+      var toks = cols[c].split(','), prev = 0, arr = [];
+      for (var i = 0; i < toks.length; i++) {
+        var tk = toks[i], neg = tk.charAt(0) === '-', n = 0, s = neg ? tk.slice(1) : tk;
+        for (var k = 0; k < s.length; k++) { n = n * 36 + DEC.indexOf(s.charAt(k)); }
+        prev += neg ? -n : n;
+        arr.push(prev);
+      }
+      out.push(arr);
+    }
+    return out;
+  })();
+
+  function rowIndex(s) {           // s = 과세 월급여(천원)
+    if (s < 770) return 0;
+    if (s < 1505) return Math.min(146, Math.floor((s - 770) / 5));
+    if (s < 3010) return 147 + Math.min(149, Math.floor((s - 1510) / 10));
+    return 297 + Math.min(348, Math.floor((s - 3020) / 20));
+  }
+  function tableValue(monthlyTaxable, family) {   // 원
+    var s = monthlyTaxable / 1000;
+    var fi = Math.min(11, Math.max(1, family | 0)) - 1;
+    if (monthlyTaxable <= 0) return 0;
+    if (s < 10000) return T[fi][rowIndex(s)];
+    var base = T[fi][645], x = s, t;
+    if (x <= 14000) t = base + (x - 10000) * 1000 * 0.98 * 0.35 + 25000;
+    else if (x <= 28000) t = base + 1397000 + (x - 14000) * 1000 * 0.98 * 0.38;
+    else if (x <= 30000) t = base + 6610600 + (x - 28000) * 1000 * 0.98 * 0.40;
+    else if (x <= 45000) t = base + 7394600 + (x - 30000) * 1000 * 0.40;
+    else if (x <= 87000) t = base + 13394600 + (x - 45000) * 1000 * 0.42;
+    else t = base + 31034600 + (x - 87000) * 1000 * 0.45;
+    return Math.floor(t);
+  }
+  function incomeTax(monthlyTaxable, family, children) {
+    var t = tableValue(monthlyTaxable, family);
+    var c = children | 0;
+    if (c >= 1) {
+      var adj = c === 1 ? 20830 : c === 2 ? 45830 : 45830 + (c - 2) * 33330;
+      t = Math.max(0, t - adj);
+    }
+    return Math.floor(t / 10) * 10;
+  }
+
+  /* ── 2026년 4대보험 (근로자 부담) ── */
+  var RATE = { np: 0.0475, hi: 0.03595, ltcRatio: 0.1314, ei: 0.009 };
+  var NP_MIN = 410000, NP_MAX = 6590000;   // 2026.7.1~2027.6.30 기준소득월액
+
+  function calc(annual, nonTaxMonthly, family, children) {
+    var monthlyGross = annual / 12;
+    var taxable = Math.max(0, monthlyGross - nonTaxMonthly);
+    var npBase = Math.floor(taxable / 1000) * 1000;
+    if (taxable > 0) { if (npBase < NP_MIN) npBase = NP_MIN; if (npBase > NP_MAX) npBase = NP_MAX; }
+    var np = taxable > 0 ? Math.floor(npBase * RATE.np) : 0;
+    var hi = Math.floor(taxable * RATE.hi);
+    var ltc = Math.floor(hi * RATE.ltcRatio);
+    var ei = Math.floor(taxable * RATE.ei);
+    var tax = incomeTax(taxable, family, children);
+    var local = Math.floor((tax * 0.1) / 10) * 10;
+    var ins = np + hi + ltc + ei;
+    var total = ins + tax + local;
+    return {
+      annual: annual, monthlyGross: monthlyGross, taxable: taxable,
+      np: np, hi: hi, ltc: ltc, ei: ei, ins: ins, tax: tax, local: local,
+      total: total, net: monthlyGross - total,
+      annualNet: (monthlyGross - total) * 12,
+      rate: monthlyGross > 0 ? total / monthlyGross : 0
+    };
+  }
+
+  function won(n) { return UI.comma(Math.round(n)) + '원'; }
+  function manwon(n) {
+    var v = Math.round(n / 10000);
+    return UI.comma(v) + '만원';
+  }
+
+  var SALARIES = [24000000, 30000000, 40000000, 50000000, 60000000, 70000000, 80000000, 90000000, 100000000, 120000000, 150000000, 200000000];
+
+  function currentInputs() {
+    var annual = Math.max(0, Math.min(200000000, UI.readMoney('fSalary')));
+    var nonTax = Math.max(0, Math.min(1000000, UI.readMoney('fNonTax')));
+    if (nonTax * 12 > annual) nonTax = Math.floor(annual / 12);
+    return {
+      annual: annual, nonTax: nonTax,
+      family: Number($('fFamily').value) || 1,
+      children: Number($('fChild').value) || 0
+    };
+  }
+
+  function renderTable(inp) {
+    var tb = $('salTable').querySelector('tbody');
+    var rows = '', nearest = null, best = Infinity;
+    for (var i = 0; i < SALARIES.length; i++) {
+      var a = SALARIES[i], r = calc(a, inp.nonTax, inp.family, inp.children);
+      var d = Math.abs(a - inp.annual);
+      if (d < best) { best = d; nearest = a; }
+      rows += '<tr data-sal="' + a + '"><td class="k">' + (a / 10000).toLocaleString('ko-KR') + '만원</td>'
+        + '<td>' + won(r.net) + '</td>'
+        + '<td>' + won(r.annualNet) + '</td>'
+        + '<td>' + won(r.ins) + '</td>'
+        + '<td>' + won(r.tax + r.local) + '</td>'
+        + '<td>' + (r.rate * 100).toFixed(1) + '%</td></tr>';
+    }
+    tb.innerHTML = rows;
+    var trs = tb.querySelectorAll('tr');
+    for (var j = 0; j < trs.length; j++) {
+      if (Number(trs[j].getAttribute('data-sal')) === nearest) trs[j].className = 'hi';
+    }
+  }
+
+  function render() {
+    var inp = currentInputs();
+    var r = calc(inp.annual, inp.nonTax, inp.family, inp.children);
+
+    $('salAmount').innerHTML = UI.comma(Math.round(r.net)) + '<span class="won-sign">원</span>';
+    $('salSub').textContent = '연봉 ' + manwon(inp.annual) + ' · 월 급여 ' + won(r.monthlyGross);
+    $('salNote').textContent = '4대보험 ' + won(r.ins) + ' + 소득세·지방세 ' + won(r.tax + r.local) + ' 공제 후';
+
+    $('rSalary').textContent = won(inp.annual);
+    $('rGross').textContent = won(r.monthlyGross);
+    $('rInsurance').textContent = '-' + won(r.ins);
+    $('rTax').textContent = '-' + won(r.tax + r.local);
+    $('rTotal').textContent = '-' + won(r.total);
+    $('rAnnual').textContent = won(r.annualNet);
+    $('rNet').textContent = won(r.net);
+
+    $('bGross').textContent = won(r.monthlyGross);
+    $('bTaxable').textContent = won(r.taxable);
+    $('bNp').textContent = '-' + won(r.np);
+    $('bHi').textContent = '-' + won(r.hi);
+    $('bLtc').textContent = '-' + won(r.ltc);
+    $('bEi').textContent = '-' + won(r.ei);
+    $('bTax').textContent = '-' + won(r.tax);
+    $('bLocal').textContent = '-' + won(r.local);
+    $('bTotal').textContent = '-' + won(r.total);
+    $('bAnnual').textContent = won(r.annualNet);
+
+    $('sNet').textContent = won(r.net);
+    $('sYear').textContent = won(r.annualNet);
+    $('sRate').textContent = (r.rate * 100).toFixed(1) + '%';
+
+    var card = $('salCard');
+    card.className = 'result-card' + (r.rate > 0.22 ? ' is-plus' : '');
+
+    UI.setMobileSummary('월 실수령액', won(r.net));
+    renderTable(inp);
+  }
+
+  function bind() {
+    ['fSalary', 'fNonTax'].forEach(function (id) {
+      var el = $(id);
+      var handler = function () { render(); };
+      el.addEventListener('input', handler);
+      el.addEventListener('moneychange', handler);
+      el.addEventListener('blur', function () {
+        var v = UI.readMoney(el);
+        if (id === 'fSalary') v = Math.max(0, Math.min(200000000, v));
+        if (id === 'fNonTax') v = Math.max(0, Math.min(1000000, v));
+        UI.setMoney(el, v);
+        render();
+      });
+    });
+    $('fFamily').addEventListener('change', render);
+    $('fChild').addEventListener('change', render);
+    var chips = document.querySelectorAll('[data-sal]');
+    Array.prototype.forEach.call(chips, function (b) {
+      b.addEventListener('click', function () {
+        UI.setMoney('fSalary', Number(b.getAttribute('data-sal')));
+        render();
+      });
+    });
+    $('fReset').addEventListener('click', function () {
+      UI.setMoney('fSalary', 50000000);
+      UI.setMoney('fNonTax', 200000);
+      $('fFamily').value = '1';
+      $('fChild').value = '0';
+      render();
+    });
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { bind(); });
+  else bind();
+
+  window.SalaryKR = { calc: calc, incomeTax: incomeTax, tableValue: tableValue };
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="ko" data-cta-href="https://jwrkh0943-ctrl.github.io/taxcheck-kr/" data-cta-label="연말정산 환급액 계산" data-cta-note="무료 계산기"></script>
+</body>
+</html>
