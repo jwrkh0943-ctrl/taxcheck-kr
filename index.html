@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jwrkh0943-ctrl.github.io/taxcheck-kr/assets/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261201">
+<link rel="stylesheet" href="assets/css/style.css?v=20261205">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {
@@ -104,6 +104,7 @@
             <button class="chip" type="button" data-example="high">예시: 총급여 7,200만</button>
             <button class="chip" type="button" data-example="reset">입력 초기화</button>
           </div>
+          <p class="group-hint" style="margin:8px 0 0">처음 열면 예시 값(총급여 4,800만·카드·월세·연금)이 채워져 있어 결과가 바로 나옵니다. 내 숫자로 바꾸면 그때부터 다시 계산됩니다.</p>
         </div>
         <div class="card-body">
 
@@ -226,8 +227,9 @@
         <div class="result-top">
           <div class="result-label" id="resultLabel">예상 환급액</div>
           <div class="result-amount num" id="resultAmount" aria-live="polite">0<span class="won-sign">원</span></div>
+          <div class="result-reason" id="resultReason" hidden></div>
           <div class="result-sub" id="resultSub">소득세 + 지방소득세 합계</div>
-          <div class="result-note" id="resultNote">기납부세액을 넣으면 실제 환급·추가납부액이 나옵니다.</div>
+          <div class="result-note" id="resultNote">예시 값으로 계산한 결과입니다. 내 숫자를 넣으면 바로 바뀝니다.</div>
         </div>
         <div class="result-body">
           <dl class="breakdown">
@@ -503,7 +505,7 @@
 
 <script src="assets/js/tax-engine.js?v=20261201"></script>
 <script src="assets/js/common.js?v=20261201"></script>
-<script src="assets/js/yearend.js?v=20261201"></script>
+<script src="assets/js/yearend.js?v=20261205"></script>
 <script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="ko" data-cta-href="https://link.coupang.com/a/i4QQfktvSC" data-cta-label="세금공부 책 보기" data-cta-note="쿠팡 파트너스"></script>
 </body>
 </html>
