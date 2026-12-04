@@ -677,18 +677,22 @@ table.data td.na { color: var(--muted); }
     var tip;
     if (pen > 0) {
       tip = '<b>가산세 주의</b> 직전 연도 수입이 ' + (r.flags.obligation ? '7,500만원 이상이라 복식부기 의무자입니다. 추계로 신고하면 무신고로 보아 ' : '4,800만원 이상이라 추계로 신고하면 ') +
-        '가산세 ' + man(pen) + '가 붙습니다. ' + (r.flags.obligation ? '장부 기장이 사실상 유일한 선택지입니다.' : '장부로 신고하면 이 가산세를 피할 수 있습니다.');
+        '가산세 ' + man(pen) + '이 붙습니다. ' + (r.flags.obligation ? '장부 기장이 사실상 유일한 선택지입니다.' : '장부로 신고하면 이 가산세를 피할 수 있습니다.');
     } else if (r.flags.simpleEligible) {
       tip = '<b>직전 연도 3,600만원 미만</b>이라 단순경비율을 쓸 수 있습니다. 인정 경비 ' + man(r.simple.expense) + '보다 증빙이 많아야 장부가 유리합니다.';
     } else {
-      tip = '<b>직전 연도 수입 때문에</b> 단순경비율을 쓸 수 없습니다. 기준경비율 소득금액에는 단순경비율 소득의 2.8배 상한(복식부기 3.4배)이 적용됩니다.';
+      tip = '<b>' + (r.priorRevenue >= r.flags.simplePriorLimit ? '직전 연도 수입' : '올해 수입') + ' 때문에</b> 단순경비율을 쓸 수 없습니다. ' +
+        (r.priorRevenue >= r.flags.simplePriorLimit ? '직전 연도 ' + units(r.priorRevenue) + '이 기준(' + units(r.flags.simplePriorLimit) + ')을 넘었습니다. ' : '올해 수입 ' + units(r.revenue) + '이 7,500만원 이상입니다. ') +
+        '기준경비율 소득금액에는 단순경비율 소득의 2.8배 상한(복식부기 3.4배)이 적용됩니다.';
     }
     $('vdTip').innerHTML = tip;
 
     /* summary */
     UI.setText('sumSimpleLimit', units(r.flags.simplePriorLimit) + ' 미만');
     UI.setText('sumRevenue', man(r.revenue));
-    UI.setText('sumSimple', r.flags.simpleEligible ? '대상 (직전 ' + units(r.priorRevenue) + ')' : '불가 (직전 ' + units(r.priorRevenue) + ')');
+    UI.setText('sumSimple', r.flags.simpleEligible
+      ? '대상 (직전 ' + units(r.priorRevenue) + ')'
+      : '불가 (' + (r.priorRevenue >= r.flags.simplePriorLimit ? '직전 ' + units(r.priorRevenue) : '올해 ' + units(r.revenue)) + ')');
     UI.setText('sumBook', r.flags.obligation ? '복식부기 의무' : '간편장부 대상');
     UI.setText('sumPenalty', pen > 0 ? man(pen) + ' (' + (r.standard.penaltyWhy || r.simple.penaltyWhy) + ')' : '없음');
 
