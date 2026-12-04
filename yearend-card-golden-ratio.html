@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://jwrkh0943-ctrl.github.io/taxcheck-kr/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261203">
+<link rel="stylesheet" href="assets/css/style.css?v=20261205">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
 @media (max-width: 560px) {
@@ -137,6 +137,7 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
             <button class="chip" type="button" data-example="capped">예시: 7,200만 · 한도 포화</button>
             <button class="chip" type="button" data-example="early">예시: 4,200만 · 문턱 미달</button>
           </div>
+          <p class="group-hint" style="margin:8px 0 0">지금 채워진 값은 예시입니다. 카드사 앱의 ‘연간 사용금액’으로 바꾸면 내 배분이 바로 나옵니다.</p>
         </div>
         <div class="card-body">
           <div class="grid-2">
@@ -162,7 +163,7 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
             <div class="grid-2">
               <div class="field">
                 <label for="gCredit">신용카드 <span class="opt">공제율 15%</span></label>
-                <div class="input-wrap"><input id="gCredit" data-money type="text" value="8,000,000"><span class="unit">원</span></div>
+                <div class="input-wrap"><input id="gCredit" data-money type="text" value="12,000,000"><span class="unit">원</span></div>
               </div>
               <div class="field">
                 <label for="gDebit">체크카드·현금영수증 <span class="opt">공제율 30%</span></label>
@@ -188,12 +189,12 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
             <div class="grid-2">
               <div class="field">
                 <label for="gBudget">12월 카드 지출 예상 <span class="opt">12/3~12/31</span></label>
-                <div class="input-wrap"><input id="gBudget" data-money type="text" value="2,000,000"><span class="unit">원</span></div>
+                <div class="input-wrap"><input id="gBudget" data-money type="text" value="3,000,000"><span class="unit">원</span></div>
                 <p class="group-hint">월세·공과금처럼 카드로 내지 않는 돈은 빼고 넣으세요.</p>
               </div>
               <div class="field">
                 <label for="gMarketBudget">그중 전통시장·대중교통 <span class="opt">선택</span></label>
-                <div class="input-wrap"><input id="gMarketBudget" data-money type="text" value="300,000"><span class="unit">원</span></div>
+                <div class="input-wrap"><input id="gMarketBudget" data-money type="text" value="500,000"><span class="unit">원</span></div>
                 <p class="group-hint">장보기·출퇴근처럼 40% 공제가 되는 지출의 예상액입니다.</p>
               </div>
             </div>
@@ -354,6 +355,7 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
         </table>
       </div>
       <p class="group-hint" style="margin-top:10px">절세액은 소득세 + 지방소득세(10%)를 합한 금액입니다. 소득공제는 과세표준을 낮추는 방식이라 한계세율만큼만 세금이 줄어듭니다.</p>
+      <p class="group-hint" style="margin-top:8px"><b>세 줄이 같게 나올 때</b> · 12월 예산이 총급여 25% 문턱 안에서만 쓰이면 어느 카드를 써도 공제가 0원이고, 이미 기본한도(300만원, 자녀 2명 400만원)를 채웠다면 어느 카드를 써도 공제가 늘지 않아 세 줄이 같아집니다. 한도·문턱을 그대로 반영한 결과이지 계산 오류가 아닙니다.</p>
     </div></div>
   </section>
 
