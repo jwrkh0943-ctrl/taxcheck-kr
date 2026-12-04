@@ -111,7 +111,9 @@
     var br = bracket(base);
     var gross = br.gross;
     var pen = rnd(Math.min(pensionPaid, PENSION_LIMIT) * (income <= 45000000 ? 0.15 : 0.12));
-    var std = pen > 0 ? 0 : STANDARD_CREDIT;
+    /* 근로소득 없는 종합소득자(성실사업자 제외)는 조특법 §122의3 의료비·교육비 세액공제를
+       신청하지 않았으면 연금계좌 세액공제와 무관하게 7만원을 공제한다(소령 §59의4⑨). */
+    var std = STANDARD_CREDIT;
     var bk = bookCredit ? Math.min(rnd(gross * BOOK_CREDIT_RATE), BOOK_CREDIT_CAP) : 0;
     var credit = Math.min(gross, pen + std + bk);
     var final = gross - credit;
