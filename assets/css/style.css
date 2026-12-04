@@ -114,6 +114,22 @@ button { font-family: inherit; }
 }
 .theme-toggle:hover { border-color: var(--line-strong); }
 
+/* 좁은 화면: 브랜드·토글은 첫 줄, 메뉴는 자기 줄 안에서만 가로 스크롤 */
+.header-inner { min-width: 0; }
+.nav { min-width: 0; }
+@media (max-width: 1100px) {
+  .header-inner { flex-wrap: wrap; row-gap: 4px; }
+  .nav {
+    order: 3; flex: 1 1 100%; width: 100%; margin-left: 0;
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: 0 0 auto; }
+  .theme-toggle { margin-left: auto; }
+}
+
 /* ---------- Page shell ---------- */
 .page { max-width: var(--max); margin: 0 auto; padding: 0 20px 72px; }
 .hero { padding: 44px 0 26px; }
@@ -285,6 +301,11 @@ details.adv .adv-body { margin-top: 14px; }
 }
 .result-amount .won-sign { font-size: .58em; font-weight: 700; margin-left: 3px; opacity: .9; }
 .result-sub { margin-top: 8px; font-size: 13px; opacity: .88; }
+.result-reason {
+  margin-top: 10px; border-radius: 10px; padding: 8px 11px;
+  background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .38);
+  font-size: 12.5px; font-weight: 650; line-height: 1.5;
+}
 .result-note {
   margin-top: 16px; background: rgba(255, 255, 255, .14); border-radius: 12px;
   padding: 10px 12px; font-size: 12.5px; line-height: 1.55;
