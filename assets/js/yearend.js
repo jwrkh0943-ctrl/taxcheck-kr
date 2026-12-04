@@ -41,6 +41,20 @@
     var r = E.yearend(input);
     var card = r.card;
 
+    /* ---- 문턱 미달 이유 ---- */
+    var reasonEl = $('resultReason');
+    if (reasonEl) {
+      if (card.reason === 'threshold') {
+        var short50 = Math.max(0, card.threshold - card.used);
+        reasonEl.textContent = '총급여 25% 기준 미달로 카드 소득공제가 적용되지 않았어요'
+          + (short50 > 0 ? ' · ' + UI.fmt(short50) + '원 더 쓰면 시작됩니다' : '');
+        reasonEl.hidden = false;
+      } else {
+        reasonEl.hidden = true;
+        reasonEl.textContent = '';
+      }
+    }
+
     /* ---- 결과 카드 ---- */
     var cardEl = $('resultCard');
     var showDecisionOnly = input.paidTax <= 0;
@@ -51,21 +65,21 @@
       UI.setText('resultLabel', '예상 결정세액 (소득세 + 지방세)');
       $('resultAmount').innerHTML = UI.fmt(r.finalTax + r.localTax) + '<span class="won-sign">원</span>';
       UI.setText('resultSub', '1년 동안 낼 소득세 합계 · 총급여의 ' + pct(r.burdenRate, 1));
-      UI.setText('resultNote', '기납부세액(원천징수영수증)을 넣으면 환급액 또는 추가납부액으로 바뀝니다.');
+      UI.setText('resultNote', '기납부세액(원천징수영수증)을 넣으면 환급액 또는 추가납부액으로 바뀝니다.' + autoNote());
       UI.setMobileSummary('예상 결정세액', UI.fmt(r.finalTax + r.localTax) + '원', '');
     } else {
       if (r.totalDiff >= 0) {
         UI.setText('resultLabel', '예상 환급액');
         $('resultAmount').innerHTML = UI.fmt(r.totalDiff) + '<span class="won-sign">원</span>';
         UI.setText('resultSub', '소득세 ' + UI.fmt(r.incomeDiff) + '원 + 지방소득세 ' + UI.fmt(r.localDiff) + '원');
-        UI.setText('resultNote', '기납부 ' + UI.fmt(r.paidTax) + '원보다 결정세액(' + UI.fmt(r.finalTax) + '원)이 적어 돌려받는 금액입니다.');
+        UI.setText('resultNote', '기납부 ' + UI.fmt(r.paidTax) + '원보다 결정세액(' + UI.fmt(r.finalTax) + '원)이 적어 돌려받는 금액입니다.' + autoNote());
         UI.setMobileSummary('예상 환급액', UI.fmt(r.totalDiff) + '원', 'plus');
       } else {
         cardEl.classList.add('is-plus');
         UI.setText('resultLabel', '예상 추가납부액');
         $('resultAmount').innerHTML = UI.fmt(-r.totalDiff) + '<span class="won-sign">원</span>';
         UI.setText('resultSub', '소득세 ' + UI.fmt(-r.incomeDiff) + '원 + 지방소득세 ' + UI.fmt(-r.localDiff) + '원');
-        UI.setText('resultNote', '기납부 ' + UI.fmt(r.paidTax) + '원보다 결정세액(' + UI.fmt(r.finalTax) + '원)이 많아 더 내는 금액입니다. 회사에 공제 신고서를 늦게 낸 경우 등에 생깁니다.');
+        UI.setText('resultNote', '기납부 ' + UI.fmt(r.paidTax) + '원보다 결정세액(' + UI.fmt(r.finalTax) + '원)이 많아 더 내는 금액입니다. 회사에 공제 신고서를 늦게 낸 경우 등에 생깁니다.' + autoNote());
         UI.setMobileSummary('예상 추가납부', UI.fmt(-r.totalDiff) + '원', 'minus');
       }
     }
@@ -159,9 +173,65 @@
   }
 
   var timer = null;
+  var paidAuto = false;
   function scheduleRender() {
     clearTimeout(timer);
     timer = setTimeout(render, 120);
+  }
+  function autoNote() {
+    return paidAuto ? ' 기납부세액은 자동 추정값이에요. 원천징수영수증의 금액을 넣으면 더 정확합니다.' : '';
+  }
+  function fillPaidFromEstimate() {
+    var est = estimatePaid();
+    if (est > 0) {
+      UI.setMoney('paidTax', est);
+      paidAuto = true;
+    }
+    return est;
+  }
+
+  /* 예시 값 채우기 — 첫 화면부터 유효한 환급액이 보이도록 */
+  function applyPreset(kind) {
+    if (kind === 'reset') {
+      money.forEach(function (id) { UI.setMoney(id, 0); });
+      $('dependents').value = '0';
+      $('children').value = '0';
+      $('rentEligible').checked = true;
+      paidAuto = false;
+      UI.setMoney('gross', 48000000);
+      render();
+      return;
+    }
+    if (kind === 'high') {
+      UI.setMoney('gross', 72000000);
+      UI.setMoney('credit', 18000000);
+      UI.setMoney('debit', 8000000);
+      UI.setMoney('market', 1200000);
+      UI.setMoney('transit', 900000);
+      UI.setMoney('culture', 400000);
+      UI.setMoney('rent', 9600000);
+      UI.setMoney('pension', 6000000);
+      UI.setMoney('nationalPension', 0);
+      $('dependents').value = '2';
+      $('children').value = '1';
+    } else {
+      UI.setMoney('gross', 48000000);
+      UI.setMoney('credit', 12000000);
+      UI.setMoney('debit', 6000000);
+      UI.setMoney('market', 0);
+      UI.setMoney('transit', 600000);
+      UI.setMoney('culture', 300000);
+      UI.setMoney('rent', 6000000);
+      UI.setMoney('pension', 3000000);
+      UI.setMoney('nationalPension', 0);
+      $('dependents').value = '1';
+      $('children').value = '0';
+    }
+    $('rentEligible').checked = true;
+    $('paidTax').value = '';
+    paidAuto = false;
+    fillPaidFromEstimate();
+    render();
   }
 
   UI.onReady(function () {
@@ -175,57 +245,21 @@
       $(id).addEventListener('change', render);
     });
     $('rentEligible').addEventListener('change', render);
+    $('paidTax').addEventListener('input', function () {
+      if (UI.readMoney('paidTax') > 0) paidAuto = false;
+    });
 
     $('btnEstimate').addEventListener('click', function () {
-      var est = estimatePaid();
-      UI.setMoney('paidTax', est);
+      fillPaidFromEstimate();
       render();
     });
 
     document.querySelectorAll('[data-example]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var kind = btn.getAttribute('data-example');
-        if (kind === 'reset') {
-          money.forEach(function (id) { UI.setMoney(id, 0); });
-          $('dependents').value = '0';
-          $('children').value = '0';
-          $('rentEligible').checked = true;
-          render();
-          UI.setMoney('gross', 48000000);
-          render();
-          return;
-        }
-        if (kind === 'mid') {
-          UI.setMoney('gross', 48000000);
-          UI.setMoney('credit', 12000000);
-          UI.setMoney('debit', 6000000);
-          UI.setMoney('market', 0);
-          UI.setMoney('transit', 600000);
-          UI.setMoney('culture', 300000);
-          UI.setMoney('rent', 0);
-          UI.setMoney('pension', 3000000);
-          UI.setMoney('nationalPension', 0);
-          $('dependents').value = '1';
-          $('children').value = '0';
-          $('rentEligible').checked = true;
-        } else if (kind === 'high') {
-          UI.setMoney('gross', 72000000);
-          UI.setMoney('credit', 18000000);
-          UI.setMoney('debit', 8000000);
-          UI.setMoney('market', 1200000);
-          UI.setMoney('transit', 900000);
-          UI.setMoney('culture', 400000);
-          UI.setMoney('rent', 9600000);
-          UI.setMoney('pension', 6000000);
-          $('dependents').value = '2';
-          $('children').value = '1';
-          $('rentEligible').checked = true;
-        }
-        $('paidTax').value = '';
-        render();
+        applyPreset(btn.getAttribute('data-example'));
       });
     });
 
-    render();
+    applyPreset('mid');
   });
 })();
