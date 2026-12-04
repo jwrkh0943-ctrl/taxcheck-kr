@@ -129,9 +129,11 @@
     var bracket = taxBracket(taxBase);
     var grossTax = bracket.tax;
 
+    /* 표준세액공제 7만원(소득세법 §59의4)은 연금계좌 세액공제(§59의3)와 별개 항목이라 함께 적용된다.
+       표준세액공제를 포기해야 하는 것은 특별세액공제(보험료·의료비·교육비·기부금·월세, §59의4②)를 받을 때뿐이다. */
     var credits = {
       pension: pensionCredit,
-      standard: pensionCredit > 0 ? 0 : STANDARD_CREDIT
+      standard: STANDARD_CREDIT
     };
     var creditTotal = Math.min(grossTax, credits.pension + credits.standard);
     var finalTax = Math.max(0, grossTax - creditTotal);
