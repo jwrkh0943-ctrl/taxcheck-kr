@@ -318,7 +318,7 @@
               </select>
             </div>
           </div>
-          <p class="hint">조정대상지역은 2026년 7월 1일 공고 기준 서울 25개 구 전역과 경기 15곳입니다. 취득세는 취득일 현재 지정 여부로 판정하고, 지정 고시 전에 계약하고 계약금을 낸 사실이 증빙되면 지정 전 취득으로 봅니다.</p>
+          <p class="hint">조정대상지역은 2026년 7월 1일 공고 기준 서울 25개 구 전역과 경기 15곳입니다. 취득세는 취득일 현재 지정 여부로 판정하므로 위 1번의 <b>취득 당시 조정대상지역</b> 선택을 그대로 씁니다. 지정 고시 전에 계약하고 계약금을 낸 사실이 증빙되면 지정 전 취득으로 봅니다.</p>
         </div>
       </section>
 
@@ -668,7 +668,7 @@
         areaLarge = o.areaLarge, areaMid = o.areaMid, rural = o.rural, first = o.first, firstType = o.firstType;
     var areaTaxed = areaLarge || (areaMid && !rural);
     var judged = acqRate(homes, adj, tmp2);
-    var isFirst = !!(first && v <= 1200000000);
+    var isFirst = !!(first && v <= 1200000000 && homes <= 1);
     var rate = isFirst ? standardRate(v) : (judged.rate === null ? standardRate(v) : judged.rate);
     var main = Math.floor(v * rate / 100);
     var edu, ruralTax = 0, cut = 0, limit = 0;
@@ -723,7 +723,7 @@
         year = o.year, single = o.homes <= 1, jungwa = o.jungwa;
     if (jungwa) { return { rate: 0, amount: 0, table: '배제', cap: 0 }; }
     if (months < 36) { return { rate: 0, amount: 0, table: '없음(3년 미만)', cap: 0 }; }
-    var rate;
+    var rate, cap = year === 2028 ? 2000000000 : (year >= 2029 ? 1000000000 : 0);
     if (single && resY >= 2) {
       if (year <= 2027) {
         rate = Math.min(4 * Math.min(holdY, 10) + 4 * Math.min(resY, 10), 80);
@@ -732,13 +732,22 @@
       } else {
         rate = Math.min(8 * Math.min(resY, 10), 80);
       }
-      var cap = year === 2028 ? 2000000000 : (year >= 2029 ? 1000000000 : 0);
       var amt = mulDivFloor(o.gain, rate, 100);
       if (cap > 0 && amt > cap) { amt = cap; }
       return { rate: rate, amount: amt, table: '표2 (1세대 1주택)', cap: cap };
     }
-    rate = Math.min(2 * Math.min(holdY, 15), 30);
-    return { rate: rate, amount: mulDivFloor(o.gain, rate, 100), table: '표1 (보유 연 2%)', cap: 0 };
+    if (single) {
+      rate = Math.min(2 * Math.min(holdY, 15), 30);
+    } else if (year <= 2027) {
+      rate = Math.min(2 * Math.min(holdY, 15), 30);
+    } else if (year === 2028) {
+      rate = Math.max(Math.min(2 * Math.min(resY, 15), 30), Math.min(1 * Math.min(holdY, 15), 15));
+    } else {
+      rate = Math.min(2 * Math.min(resY, 15), 30);
+    }
+    var amt2 = mulDivFloor(o.gain, rate, 100);
+    if (cap > 0 && amt2 > cap) { amt2 = cap; }
+    return { rate: rate, amount: amt2, table: single ? '표1 (보유 연 2%)' : '다주택 (거주·보유)', cap: cap };
   }
 
   /* 양도소득세 */
@@ -825,7 +834,7 @@
     var year = Number(val('pdYear')) || 2026;
     var vat = checked('brVat');
     var acq = acquisition({
-      price: buy, homes: Number(val('acHomes')) || 1, adj: val('pdNowAdj') === 'Y',
+      price: buy, homes: Number(val('acHomes')) || 1, adj: val('pdStartAdj') === 'Y',
       tmp2: checked('acTmp2'), areaLarge: val('acArea') === 'large',
       areaMid: val('acArea') === 'mid',
       rural: val('acRegion') === 'rural', first: checked('acFirst'), firstType: val('acFirstType')
@@ -929,6 +938,7 @@
     if (a.judged.rate !== null && !a.isFirst) { note += '중과 8%·12%에는 지방교육세 0.4%가 붙고, 85㎡를 넘으면 농특세가 0.6%·1.0%로 오릅니다. '; }
     if (a.isFirst) { note += '감면 시 중과세율을 적용하지 않고 일반세율로 산출한 뒤 한도만큼 뺍니다. 지방교육세는 감면 후 취득세가 0원일 때만 함께 면제되고, 농특세는 85㎡ 초과 시 감면액의 20%가 더 붙습니다. '; }
     if (checked('acTmp2')) { note += '일시적 2주택은 종전주택을 기한(3년, 둘 다 조정대상지역이면 2026.10.1 이후 취득분부터 2년) 안에 처분해야 합니다. '; }
+    if (checked('acFirst') && (Number(val('acHomes')) || 1) > 1) { note += '생애최초 감면은 본인·배우자가 주택을 소유한 사실이 없을 때만 적용되므로, 취득 후 2주택 이상이면 감면되지 않습니다. '; }
     $('acNote').textContent = note;
 
     /* --- 양도세 상세 --- */
