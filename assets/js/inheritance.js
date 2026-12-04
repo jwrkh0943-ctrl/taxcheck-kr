@@ -104,10 +104,11 @@
     var aggregate = prior + amount;
 
     var baseDeduction = Math.min(baseCap, aggregate);
+    var isAscendant = (giver === 'parent' || giver === 'grandparent');
     var mbUsed = Math.min(MB_LIMIT, pos(i.mbUsed));
     var mbAvailable = Math.max(0, MB_LIMIT - mbUsed);
     var mbDeduction = 0;
-    if (i.mbApply) {
+    if (i.mbApply && isAscendant) {
       mbDeduction = Math.min(mbAvailable, Math.max(0, aggregate - baseDeduction));
     }
     var taxable = Math.max(0, aggregate - baseDeduction - mbDeduction);
@@ -116,7 +117,7 @@
     var priorTaxCredit = Math.min(priorTaxPaid, taxOnAggregate);
     var taxThisGift = taxOnAggregate - priorTaxCredit;
 
-    var skip = !!i.generationSkip;
+    var skip = !!i.generationSkip && giver === 'grandparent';
     var skipRate = 0;
     if (skip) {
       skipRate = (minor && aggregate > 2000000000) ? 0.40 : 0.30;
