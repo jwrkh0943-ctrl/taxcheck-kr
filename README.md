@@ -2,7 +2,7 @@
 
 한국 직장인·N잡러·셀러를 위한 서버비 0원 마이크로 웹 툴. 모든 계산은 브라우저 안에서만 실행되고 입력값은 전송·저장되지 않습니다.
 
-**라이브:** https://jwrkh0943-ctrl.github.io/taxcheck-kr/
+**라이브:** https://rulecalc.io/taxcheck-kr/
 
 ## 구성
 
