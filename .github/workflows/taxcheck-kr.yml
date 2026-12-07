@@ -1,0 +1,138 @@
+name: rulecalc adsense-policy
+
+# One-off, idempotent cleanup for the AdSense policy review:
+#  - adds a localised privacy policy (with the Google AdSense / third-party
+#    cookie notice and the two opt-out links) where the sub-site had none
+#  - points the footer privacy link at that page
+#  - corrects privacy text and on-page claims that no longer match the site
+#    (e.g. "no ads", "no affiliate links") once the AdSense loader is present
+# Re-running changes nothing. Safe to delete after it has run.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rulecalc-seo-funnel
+  cancel-in-progress: false
+
+jobs:
+  policy:
+    if: ${{ !startsWith(github.event.head_commit.message || '', 'policy:') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write runner
+        run: |
+          cat > /tmp/policy_runner.py <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          """Idempotent patcher for rulecalc.io AdSense-policy cleanup.
+
+          Runs inside the repository (GitHub Actions) or against a local clone.
+          Config (JSON, base64) describes:
+            dir          - subdirectory to process ("" for repo root)
+            newfile      - privacy page content (plain text) for <dir>privacy.html
+            rewrite      - [[old, new], ...] applied to every .html under dir
+            replace      - [[glob, old, new], ...] applied where old is present
+            insert_label - localised footer label; a footer link to privacy.html is
+                           added to pages that do not link to it yet
+          Prints one line per changed file and a SUMMARY. A second run changes nothing.
+          """
+          import base64, json, os, re, sys
+
+          SKIP = {"404.html", "dev-tests.html", "uc-test.html"}
+
+
+          def rel_files(root, sub):
+              base = os.path.join(root, sub) if sub else root
+              out = []
+              for dirpath, dirnames, filenames in os.walk(base):
+                  dirnames[:] = sorted(d for d in dirnames if d not in (".git", "node_modules", ".github", "assets", "img", "images", "data"))
+                  for fn in sorted(filenames):
+                      if fn.endswith(".html") and fn.lower() not in SKIP:
+                          out.append(os.path.join(dirpath, fn))
+              return out
+
+
+          def add_footer_link(text, label, prefix=""):
+              """Insert a footer link to privacy.html before the last </nav> inside <footer>."""
+              if re.search(r'href="%sprivacy\.html"' % re.escape(prefix), text):
+                  return text
+              f = text.rfind("</footer>")
+              if f < 0:
+                  return text
+              start = text.rfind("<footer", 0, f)
+              region = text[start:f]
+              nav = region.rfind("</nav>")
+              if nav >= 0:
+                  pos = start + nav
+                  return text[:pos] + '      <a href="privacy.html">%s</a>\n    ' % label + text[pos:]
+              pos = f
+              return text[:pos] + '<p><a href="privacy.html">%s</a></p>' % label + text[pos:]
+
+
+          def main():
+              cfg = json.loads(base64.b64decode(os.environ["RC_POLICY_CFG"]).decode("utf-8"))
+              root = os.getcwd()
+              changed = []
+              sub = cfg.get("dir", "")
+              d = os.path.join(root, sub) if sub else root
+
+              new = cfg.get("newfile")
+              if new:
+                  p = os.path.join(d, "privacy.html")
+                  old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
+                  if old != new:
+                      open(p, "w", encoding="utf-8").write(new)
+                      changed.append(os.path.relpath(p, root))
+
+              rewrites = cfg.get("rewrite") or []
+              replaces = [r for r in (cfg.get("replace") or [])]
+              label = cfg.get("insert_label")
+
+              for full in rel_files(root, sub):
+                  rel = os.path.relpath(full, root).replace(os.sep, "/")
+                  name = os.path.basename(full)
+                  text = open(full, encoding="utf-8").read()
+                  orig = text
+                  if os.path.basename(os.path.dirname(full)) or True:
+                      for a, b in rewrites:
+                          if a in text:
+                              text = text.replace(a, b)
+                  for globpat, a, b in replaces:
+                      if (globpat == "*.html" or globpat == name or globpat == rel) and a in text and b not in text:
+                          text = text.replace(a, b)
+                  if label and name != "privacy.html":
+                      text = add_footer_link(text, label)
+                  if text != orig:
+                      open(full, "w", encoding="utf-8").write(text)
+                      changed.append(rel)
+
+              for c in changed:
+                  print("  policy " + c)
+              print("SUMMARY policy changed=%d" % len(changed))
+
+
+          if __name__ == "__main__":
+              main()
+          PYEOF
+      - name: Apply taxcheck-kr
+        env:
+          RC_POLICY_CFG: "eyJyZXBsYWNlIjogW1sicHJpdmFjeS5odG1sIiwgIu2Wpe2bhCBHb29nbGUgQWRTZW5zZSDrk7Eg7KCcM+yekCDqtJHqs6Drpbwg6rKM7J6s7ZWgIOqyveyasCwg6rSR6rOgIOyCrOyXheyekOqwgCDsv6DtgqTrpbwg7IKs7Jqp7ZW0IOq0gOyLrCDquLDrsJgg6rSR6rOg66W8IO2RnOyLnO2VoCDsiJgg7J6I7Iq164uI64ukLiDqt7gg6rK97JqwIOydtCDtjpjsnbTsp4Dsl5Ag7IKs7JeF7J6Q7JmAIOy/oO2CpCDsgqzsmqkg66qp7KCBLCDqsbDrtoAg67Cp67KV7J2EIOy2lOqwgOuhnCDslYjrgrTtlanri4jri6QuIiwgIuydtCDsgqzsnbTtirjripQgR29vZ2xlIEFkU2Vuc2XroZwg6rSR6rOg66W8IOqyjOyerO2VqeuLiOuLpC4gR29vZ2xl7J2EIO2PrO2VqO2VnCDsoJwz7J6QIOq0keqzoCDsgqzsl4XsnpDripQg7L+g7YKk66W8IOyCrOyaqe2VtCDrsKnrrLjsnpDqsIAg7J20IOyCrOydtO2KuOuCmCDri6Trpbgg7IKs7J207Yq466W8IOuwqeusuO2VnCDquLDroZ3sl5Ag6riw67CY7ZWcIOq0keqzoOulvCDtkZzsi5ztlaAg7IiYIOyeiOyKteuLiOuLpC4g66ee7LakIOq0keqzoOuKlCA8YSBocmVmPVwiaHR0cHM6Ly9teWFkY2VudGVyLmdvb2dsZS5jb21cIiB0YXJnZXQ9XCJfYmxhbmtcIiByZWw9XCJub29wZW5lclwiPkdvb2dsZSDqtJHqs6Ag7ISk7KCVPC9hPuyXkOyEnCDrgYTqs6AsIOygnDPsnpAg6rSR6rOgIOy/oO2CpOuKlCA8YSBocmVmPVwiaHR0cHM6Ly93d3cuYWJvdXRhZHMuaW5mby9jaG9pY2VzL1wiIHRhcmdldD1cIl9ibGFua1wiIHJlbD1cIm5vb3BlbmVyXCI+YWJvdXRhZHMuaW5mbzwvYT7sl5DshJwg6rGw67aA7ZWgIOyImCDsnojsirXri4jri6QuIOq0keqzoOyXkCDsk7DsnbTripQg7J6F66Cl6rCS7J2AIOyXhuyKteuLiOuLpC4iXV19"
+        run: python3 /tmp/policy_runner.py
+      - name: Commit changes
+        run: |
+          git config user.name "jwrkh0943-ctrl"
+          git config user.email "jwrkh0943@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "policy: privacy page, footer link and ad/affiliate wording fixes"
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin main
+          done
+          exit 1
