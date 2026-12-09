@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Apply SEO/GEO and revenue-funnel hardening
         env:
-          RC_CFG_B64: "eyJyZXBvIjogInRheGNoZWNrLWtyIiwgImN0YSI6IHsiaHJlZiI6ICJodHRwczovL2xpbmsuY291cGFuZy5jb20vYS9pNFFRZmt0dlNDIiwgImxhYmVsIjogIuyEuOq4iOqzteu2gCDssYUg67O06riwIiwgIm5vdGUiOiAi7L+g7YyhIO2MjO2KuOuEiOyKpCJ9LCAib3ZlcnJpZGVzIjoge30sICJjYXRlZ29yeSI6ICJGaW5hbmNlQXBwbGljYXRpb24ifQ=="
+          RC_CFG_B64: "eyJyZXBvIjogInRheGNoZWNrLWtyIiwgIm92ZXJyaWRlcyI6IHt9LCAiY2F0ZWdvcnkiOiAiRmluYW5jZUFwcGxpY2F0aW9uIn0="
         run: |
           cat > /tmp/seo_funnel.py <<'PYEOF'
           #!/usr/bin/env python3
