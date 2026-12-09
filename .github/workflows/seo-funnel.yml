@@ -38,6 +38,7 @@ jobs:
             2. WebApplication JSON-LD when no WebApplication/SoftwareApplication exists
             3. FAQPage JSON-LD built from the page's own visible <details> Q&A
             4. report-share.js (inline report + mobile sticky CTA) when missing
+               (skipped on salary-*-net-pay.html: those 6 static salary pages carry no shop CTA)
             5. one footer revenue link to a real Gumroad product when no in-page shop link
           """
           import json, os, re, sys, html
@@ -57,6 +58,10 @@ jobs:
           SKIP_SCHEMA = re.compile(
               r"(^|/)(404|privacy[^/]*|terms|about|dev-tests|uc-test|"
               r"google[0-9a-f]+|naver[0-9a-f]+|yandex_[^/]*)\.html$", re.I)
+
+          # 연봉 상세 정적 페이지(salary-3000/4000/5000/6000/8000/10000-net-pay.html)에는
+          # 상점·키트 CTA(report-share.js)를 넣지 않는다. 나중에 구간이 늘어도 패턴으로 걸린다.
+          NO_REPORT_SHARE = re.compile(r"(^|/)salary-[0-9]+-net-pay\.html$", re.I)
 
           LANG_OK = set("ko en es fr ja de cs pl id it nl pt zh ar sv da no nb fi ro tr ca he".split())
 
@@ -285,8 +290,11 @@ jobs:
                   cta.setdefault("label", label)
                   if not cta.get("note"):
                       cta["note"] = note
-                  text, ch = add_report_share(text, langs, cta)
-                  stats["rs"] = int(ch)
+                  if NO_REPORT_SHARE.search(rel):
+                      print("  %-58s report-share skipped (salary page)" % rel)
+                  else:
+                      text, ch = add_report_share(text, langs, cta)
+                      stats["rs"] = int(ch)
                   text, ch = add_footer_cta(text, cta)
                   stats["cta"] = int(ch)
 
