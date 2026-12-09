@@ -111,7 +111,8 @@
     if (!place) { return; }
     var to = toolNameFromLink(a);
     if (!to || to === TOOL) { return; }
-    track('next_tool_click', { from_tool: TOOL, to_tool: to, placement: place });
+    /* 링크를 누르면 곧바로 다음 페이지로 넘어가므로, 전송이 끊기지 않도록 beacon 으로 보냅니다. */
+    track('next_tool_click', { from_tool: TOOL, to_tool: to, placement: place, transport_type: 'beacon' });
   }, true);
 
   /* 계산기 사용(calc_used) — 입력이 멎고 1.5초 뒤 한 번,
