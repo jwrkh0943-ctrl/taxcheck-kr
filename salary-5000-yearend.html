@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<title>총급여 5,000만원 연말정산 | 환급액 시뮬레이션 2026 | 세금체크 KR</title>
+<meta name="description" content="총급여 5,000만원 직장인의 2026년 귀속 연말정산을 시뮬레이션합니다. 근로소득공제 1,225만원, 과세표준, 카드·월세·연금 조합별 결정세액과 환급액 차이를 표로 비교합니다. 5,500만원 경계에서 월세 17%·연금 15%가 적용되는 이유도 정리했습니다.">
+<link rel="canonical" href="https://rulecalc.io/taxcheck-kr/salary-5000-yearend.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2c5cff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="세금체크 KR">
+<meta property="og:title" content="총급여 5,000만원 연말정산 | 환급액 시뮬레이션 2026">
+<meta property="og:description" content="카드·월세·연금 조합별로 환급액이 얼마나 달라지는지 한 표로 비교합니다.">
+<meta property="og:url" content="https://rulecalc.io/taxcheck-kr/salary-5000-yearend.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rulecalc.io/taxcheck-kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261206">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "총급여 5,000만원 연말정산 시뮬레이터",
+  "url": "https://rulecalc.io/taxcheck-kr/salary-5000-yearend.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "웹 브라우저",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "총급여 5,000만원을 기준으로 카드·월세·연금 공제를 바꿔가며 연말정산 환급액을 계산합니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "세금체크 KR", "item": "https://rulecalc.io/taxcheck-kr/" },
+    { "@type": "ListItem", "position": 2, "name": "총급여 5,000만원 연말정산", "item": "https://rulecalc.io/taxcheck-kr/salary-5000-yearend.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "총급여 5,000만원이면 연말정산을 얼마나 돌려받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공제를 하나도 쓰지 않으면 결정세액이 3,162,500원이고, 이만큼을 원천징수로 냈다면 환급은 0원입니다. 카드 1,800만원(신용 1,300만·체크 500만), 월세 720만원, 연금 300만원을 넣으면 결정세액이 1,382,250원으로 줄어 1,958,275원을 돌려받습니다. 다만 실제 환급액은 원천징수영수증의 기납부세액에 따라 달라집니다." } },
+    { "@type": "Question", "name": "총급여 5,000만원의 근로소득공제는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1,225만원입니다. 근로소득공제는 총급여 500만원까지 70%, 500만~1,500만원 40%, 1,500만~4,500만원 15%, 4,500만~1억원 5% 구간으로 계산합니다. 4,500만원까지 750만원, 남은 500만원의 5%인 25만원을 더해 1,225만원이 됩니다." } },
+    { "@type": "Question", "name": "5,000만원은 왜 5,500만원 경계가 중요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "월세 세액공제와 연금계좌 세액공제의 공제율이 총급여 5,500만원을 기준으로 갈리기 때문입니다. 5,500만원 이하는 월세 17%·연금 15%, 초과하면 월세 15%·연금 12%가 적용됩니다. 5,000만원은 두 항목 모두 높은 공제율을 받는 마지막 구간입니다." } },
+    { "@type": "Question", "name": "카드 사용액이 총급여 25%를 넘어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 총급여 5,000만원이면 연 1,250만원을 넘는 사용액부터 공제가 시작됩니다. 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%가 적용되고, 자녀가 없으면 기본한도 300만원, 1명이면 350만원, 2명 이상이면 400만원입니다." } },
+    { "@type": "Question", "name": "연금저축과 IRP는 어떻게 나눠 넣나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연금저축 단독으로는 600만원, IRP 등 퇴직연금과 합쳐 900만원까지 세액공제됩니다. 연금저축 600만원과 IRP 300만원을 넣으면 한도를 꽉 채웁니다. 총급여 5,000만원은 공제율 15%라 900만원을 채우면 135만원이 세금에서 줄어듭니다." } },
+    { "@type": "Question", "name": "월세 공제는 어떤 조건이 필요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총급여 8,000만원 이하 무주택 세대의 세대주여야 하고, 전용면적 85㎡ 이하 또는 기준시가 4억원 이하 주택이어야 합니다. 임대차계약서 주소와 주민등록 주소가 같아야 하고, 연 월세 1,000만원까지 17%를 공제합니다." } }
+  ]
+}
+</script>
+  <script async src="https://rulecalc.io/ga4.js"></script>
+</head>
+<body>
+<a class="sr-only" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="세금체크 KR 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-name">세금체크 <span>KR</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">연말정산</a>
+      <a href="annual-salary-net-pay-calculator.html">연봉 실수령</a>
+      <a href="yearend-card-golden-ratio.html">12월 카드 비율</a>
+      <a href="side-job.html">N잡·사업자</a>
+      <a href="creator.html">크리에이터</a>
+      <a href="margin.html">셀러 마진</a>
+      <a href="severance-unemployment-calculator.html">퇴직금·실업급여</a>
+      <a href="real-estate-tax-calculator.html">부동산 세금</a>
+      <a href="inheritance-gift-tax-calculator.html">상속·증여세</a>
+      <a href="freelancer-bookkeeping-vs-expense-rate.html">경비율 vs 장부</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main class="page" id="calc">
+  <section class="hero">
+    <span class="hero-badge"><span class="dot"></span>2026년 귀속 · 2027년 1~2월 정산</span>
+    <h1>총급여 5,000만원,<br>연말정산 <em>얼마 돌려받나</em></h1>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% 브라우저에서 계산 · 가입 없음 · 입력값은 전송·저장되지 않습니다</div>
+
+    <p class="lead">5,000만원은 월세 17%·연금 15%라는 높은 공제율을 받는 마지막 구간입니다. 5,500만원을 넘으면 같은 지출이라도 공제율이 낮아집니다. 아래 계산기는 5,000만원을 미리 채워 두었으니, 카드·월세·연금만 바꿔 보면 환급액이 얼마나 달라지는지 바로 보입니다.</p>
+    <div class="hero-meta">
+      <span class="pill">근로소득공제 1,225만원</span>
+      <span class="pill">월세 17% · 연금 15%</span>
+      <span class="pill">카드 문턱 1,250만원</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <form class="card" id="salForm" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>5,000만원 기준으로 바꿔 보기</h2>
+          <p>처음 열면 ‘카드 1,800만·월세 720만·연금 300만’이 채워져 있습니다. 내 숫자로 바꾸면 바로 다시 계산됩니다.</p>
+          <div class="chips" style="margin-top:12px">
+            <button class="chip" type="button" data-example="none">공제 없음</button>
+            <button class="chip" type="button" data-example="card">카드만</button>
+            <button class="chip" type="button" data-example="all">카드+월세+연금</button>
+            <button class="chip" type="button" data-example="full">연금 900만 채우기</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="sGross">총급여액 <span class="opt">비과세 제외</span></label>
+              <div class="input-wrap"><input id="sGross" data-money type="text" value="50,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="sPaid">기납부 소득세 <span class="opt">원천징수영수증</span></label>
+              <div class="input-wrap"><input id="sPaid" data-money type="text" placeholder="모르면 3,162,500원 기준"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="sDep">부양가족 수 <span class="opt">본인 제외</span></label>
+              <div class="input-wrap select-wrap">
+                <select id="sDep">
+                  <option value="0">없음</option>
+                  <option value="1" selected>1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명 이상</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sChild">부양자녀 수 <span class="opt">8~20세</span></label>
+              <div class="input-wrap select-wrap">
+                <select id="sChild">
+                  <option value="0" selected>없음</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명 이상</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px">
+            <div class="field">
+              <label for="sCredit">신용카드 <span class="opt">연간</span></label>
+              <div class="input-wrap"><input id="sCredit" data-money type="text" value="13,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="sDebit">체크·현금영수증 <span class="opt">공제율 30%</span></label>
+              <div class="input-wrap"><input id="sDebit" data-money type="text" value="5,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="sRent">연간 월세액 <span class="opt">월세 × 12</span></label>
+              <div class="input-wrap"><input id="sRent" data-money type="text" value="7,200,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="sPension">연금저축·IRP <span class="opt">납입액</span></label>
+              <div class="input-wrap"><input id="sPension" data-money type="text" value="3,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="sMarket">전통시장 <span class="opt">공제율 40%</span></label>
+              <div class="input-wrap"><input id="sMarket" data-money type="text" placeholder="0"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="sTransit">대중교통 <span class="opt">공제율 40%</span></label>
+              <div class="input-wrap"><input id="sTransit" data-money type="text" placeholder="0"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <label class="check" for="sRentOk" style="margin-top:12px">
+            <input id="sRentOk" type="checkbox" checked>
+            <span>무주택 세대주 요건을 충족하고 월세를 냈어요
+              <small>총급여 8,000만 이하 · 전용 85㎡ 이하 또는 기준시가 4억 이하</small>
+            </span>
+          </label>
+        </div>
+      </form>
+    </div>
+
+    <aside class="result" aria-label="계산 결과">
+      <div class="result-card" id="salCard">
+        <div class="result-top">
+          <div class="result-label" id="sLabel">예상 결정세액 (소득세+지방세)</div>
+          <div class="result-amount num" id="sAmount">0<span class="won-sign">원</span></div>
+          <div class="result-sub" id="sSub">총급여 5,000만원 기준</div>
+          <div class="result-note" id="sNote">기납부세액을 넣으면 환급액으로 바뀝니다.</div>
+        </div>
+        <div class="result-body">
+          <dl class="breakdown">
+            <div class="brow"><dt>총급여</dt><dd class="v" id="sbGross">0</dd></div>
+            <div class="brow"><dt>근로소득공제</dt><dd class="v minus" id="sbWork">-</dd></div>
+            <div class="brow"><dt>근로소득금액</dt><dd class="v" id="sbEarned">0</dd></div>
+            <div class="brow"><dt>기본공제</dt><dd class="v minus" id="sbPersonal">-</dd></div>
+            <div class="brow"><dt>카드 소득공제</dt><dd class="v minus" id="sbCard">-</dd></div>
+            <div class="brow"><dt>과세표준</dt><dd class="v" id="sbBase">0</dd></div>
+            <div class="brow"><dt>산출세액</dt><dd class="v" id="sbGrossTax">0</dd></div>
+            <div class="brow"><dt>근로소득세액공제</dt><dd class="v minus" id="sbEmp">-</dd></div>
+            <div class="brow"><dt>연금계좌 세액공제</dt><dd class="v minus" id="sbPension">-</dd></div>
+            <div class="brow"><dt>월세 세액공제</dt><dd class="v minus" id="sbRent">-</dd></div>
+            <div class="brow total"><dt>결정세액</dt><dd class="v" id="sbFinal">0</dd></div>
+            <div class="brow"><dt>지방소득세 (10%)</dt><dd class="v" id="sbLocal">0</dd></div>
+            <div class="brow"><dt>기납부세액</dt><dd class="v muted" id="sbPaid">미입력</dd></div>
+          </dl>
+          <div class="tip" id="sTip">숫자를 바꾸면 바로 갱신됩니다.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>5,000만원의 세금은 이렇게 나옵니다</h2>
+        <p>공제를 하나도 쓰지 않았을 때의 구조입니다.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption class="sr-only">총급여 5,000만원·부양가족 1명 기준 세금 계산 구조</caption>
+        <thead>
+          <tr><th scope="col">단계</th><th scope="col">금액</th><th scope="col">계산</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">총급여</td><td>50,000,000원</td><td>비과세 제외</td></tr>
+          <tr><td class="k">근로소득공제</td><td>12,250,000원</td><td>750만 + (5,000만−4,500만) × 5%</td></tr>
+          <tr><td class="k">근로소득금액</td><td>37,750,000원</td><td>총급여 − 근로소득공제</td></tr>
+          <tr><td class="k">기본공제</td><td>3,000,000원</td><td>본인 150만 + 배우자 150만</td></tr>
+          <tr><td class="k">과세표준</td><td>34,750,000원</td><td>근로소득금액 − 기본공제</td></tr>
+          <tr><td class="k">산출세액</td><td>3,952,500원</td><td>과세표준 × 15% − 1,260,000</td></tr>
+          <tr><td class="k">근로소득세액공제</td><td>660,000원</td><td>산출세액의 55%, 한도 적용</td></tr>
+          <tr><td class="k">표준세액공제</td><td>130,000원</td><td>특별세액공제를 받지 않을 때</td></tr>
+          <tr><td class="k">결정세액</td><td><b>3,162,500원</b></td><td>산출세액 − 세액공제</td></tr>
+          <tr><td class="k">지방소득세</td><td>316,250원</td><td>결정세액의 10%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>카드·월세·연금 조합별 환급액</h2>
+        <p>기납부세액을 3,162,500원(공제 없이 원천징수된 경우)으로 가정한 값입니다.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption class="sr-only">총급여 5,000만원·부양가족 1명 기준 공제 조합별 결정세액과 환급액</caption>
+        <thead>
+          <tr><th scope="col">공제 조합</th><th scope="col">카드 소득공제</th><th scope="col">결정세액</th><th scope="col">예상 환급액</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">공제 없음</td><td>0원</td><td>3,162,500원</td><td>0원</td></tr>
+          <tr><td>카드 1,500만 (신용 1,200·체크 300)</td><td>750,000원</td><td>3,050,000원</td><td>123,750원</td></tr>
+          <tr><td>카드 1,800만 (신용 1,300·체크 500)</td><td>1,575,000원</td><td>2,926,250원</td><td>259,875원</td></tr>
+          <tr><td>카드 1,800만 + 월세 720만</td><td>1,575,000원</td><td>1,832,250원</td><td>1,463,275원</td></tr>
+          <tr><td>카드 1,800만 + 월세 720만 + 연금 300만</td><td>1,575,000원</td><td>1,382,250원</td><td><b>1,958,275원</b></td></tr>
+          <tr><td>카드 1,800만 + 월세 720만 + 연금 900만</td><td>1,575,000원</td><td>482,250원</td><td><b>2,948,275원</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip" style="margin-top:14px">
+      <b>월세와 연금이 카드보다 큰 이유.</b> 카드는 과세표준을 낮추는 소득공제라 15% 구간에서 세금이 15%만 줄어듭니다. 월세 17%·연금 15%는 세액에서 직접 빠지므로 같은 금액이라도 환급에 크게 반영됩니다. 다만 카드 공제를 받으면 표준세액공제 13만원은 사라지니, 두 효과를 함께 계산해야 정확합니다.
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>5,500만원 경계가 중요한 이유</h2>
+        <p>5,000만원은 높은 공제율을 받는 마지막 구간입니다.</p>
+      </div>
+    </div>
+    <div class="checklist">
+      <article class="check-item">
+        <span class="idx">1</span>
+        <div>
+          <h3>월세 세액공제 17% vs 15%</h3>
+          <p>총급여 5,500만원 이하는 월세액의 17%, 초과 8,000만원 이하는 15%입니다. 5,000만원이면 월세 720만원에 122만 4,000원이 공제됩니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">2</span>
+        <div>
+          <h3>연금계좌 세액공제 15% vs 12%</h3>
+          <p>5,500만원 이하는 15%, 초과는 12%입니다. 900만원을 채우면 135만원과 108만원으로 27만원 차이가 납니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">3</span>
+        <div>
+          <h3>카드 문턱 1,250만원</h3>
+          <p>총급여의 25%인 1,250만원을 넘는 사용액부터 공제가 붙습니다. 12월에 남은 지출이 있다면 체크카드·현금영수증으로 30%를 쌓는 편이 유리합니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">4</span>
+        <div>
+          <h3>의료비 문턱 150만원</h3>
+          <p>총급여의 3%인 150만원을 넘는 의료비에 15%가 적용됩니다. 연말에 몰아서 낸 병원비가 있다면 문턱을 넘겼는지 확인하세요.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head"><div><h2>자주 묻는 질문</h2><p>총급여 5,000만원에서 가장 많이 묻는 것.</p></div></div>
+    <div class="faq">
+      <details open>
+        <summary>총급여 5,000만원이면 연말정산을 얼마나 돌려받나요?</summary>
+        <div class="answer"><p>공제를 하나도 쓰지 않으면 결정세액이 3,162,500원이고, 이만큼을 원천징수로 냈다면 환급은 0원입니다. 카드 1,800만원(신용 1,300만·체크 500만), 월세 720만원, 연금 300만원을 넣으면 결정세액이 1,382,250원으로 줄어 1,958,275원을 돌려받습니다. 다만 실제 환급액은 원천징수영수증의 기납부세액에 따라 달라집니다.</p></div>
+      </details>
+      <details>
+        <summary>총급여 5,000만원의 근로소득공제는 얼마인가요?</summary>
+        <div class="answer"><p>1,225만원입니다. 근로소득공제는 총급여 500만원까지 70%, 500만~1,500만원 40%(+350만원), 1,500만~4,500만원 15%(+750만원), 4,500만~1억원 5% 구간으로 계산합니다. 4,500만원까지 750만원, 남은 500만원의 5%인 25만원을 더해 1,225만원이 됩니다.</p></div>
+      </details>
+      <details>
+        <summary>5,000만원은 왜 5,500만원 경계가 중요한가요?</summary>
+        <div class="answer"><p>월세 세액공제와 연금계좌 세액공제의 공제율이 총급여 5,500만원을 기준으로 갈리기 때문입니다. 5,500만원 이하는 월세 17%·연금 15%, 초과하면 월세 15%·연금 12%가 적용됩니다. 5,000만원은 두 항목 모두 높은 공제율을 받는 마지막 구간입니다.</p></div>
+      </details>
+      <details>
+        <summary>카드 사용액이 총급여 25%를 넘어야 하나요?</summary>
+        <div class="answer"><p>네. 총급여 5,000만원이면 연 1,250만원을 넘는 사용액부터 공제가 시작됩니다. 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%가 적용되고, 자녀가 없으면 기본한도 300만원, 1명이면 350만원, 2명 이상이면 400만원입니다.</p></div>
+      </details>
+      <details>
+        <summary>연금저축과 IRP는 어떻게 나눠 넣나요?</summary>
+        <div class="answer"><p>연금저축 단독으로는 600만원, IRP 등 퇴직연금과 합쳐 900만원까지 세액공제됩니다. 연금저축 600만원과 IRP 300만원을 넣으면 한도를 꽉 채웁니다. 총급여 5,000만원은 공제율 15%라 900만원을 채우면 135만원이 세금에서 줄어듭니다.</p></div>
+      </details>
+      <details>
+        <summary>월세 공제는 어떤 조건이 필요한가요?</summary>
+        <div class="answer"><p>총급여 8,000만원 이하 무주택 세대의 세대주여야 하고, 전용면적 85㎡ 이하 또는 기준시가 4억원 이하 주택이어야 합니다. 임대차계약서 주소와 주민등록 주소가 같아야 하고, 연 월세 1,000만원까지 17%를 공제합니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head"><div><h2>함께 보면 좋은 계산기</h2></div></div>
+    <div class="promo-grid">
+      <a class="promo" href="index.html">
+        <span class="promo-tag">연말정산 전체</span>
+        <h3>내 총급여로 환급액 계산</h3>
+        <p>총급여·카드·월세·연금을 넣어 최종 환급액을 계산합니다.</p>
+        <span class="go">연말정산 계산기 →</span>
+      </a>
+      <a class="promo" href="annual-salary-net-pay-calculator.html">
+        <span class="promo-tag">급여 · 4대보험</span>
+        <h3>연봉 5,000만원 월 실수령액</h3>
+        <p>국민연금·건강보험료와 소득세를 떼고 월급으로 얼마 받는지 계산합니다.</p>
+        <span class="go">실수령액 계산 →</span>
+      </a>
+      <a class="promo" href="yearend-card-golden-ratio.html">
+        <span class="promo-tag">12월 · 카드 비율</span>
+        <h3>12월 카드 황금비율</h3>
+        <p>남은 한 달 지출을 문턱·한도에 맞춰 나눕니다.</p>
+        <span class="go">12월 황금비율 계산 →</span>
+      </a>
+      <a class="promo" href="yearend-refund-calculator.html">
+        <span class="promo-tag">13월의 월급</span>
+        <h3>환급금은 언제 들어오나</h3>
+        <p>2월 급여일과 3월 환급의 차이를 정리했습니다.</p>
+        <span class="go">환급금 계산 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-block" id="sources">
+    <div class="section-head"><div><h2>계산 근거와 출처</h2><p>확인일 2026년 12월 9일.</p></div></div>
+    <div class="card"><div class="card-body">
+      <p><b>소득세법</b> 제47조(근로소득공제), 제50조(기본공제), 제55조(세율), 제59조(근로소득세액공제), 제59조의3(연금계좌), 제59조의4(표준세액공제 포함 특별세액공제) — <a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">law.go.kr</a></p>
+      <p style="margin-bottom:0"><b>조세특례제한법</b> 제95조의2(월세 세액공제), 제126조의2(신용카드 등 소득공제) — <a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">law.go.kr</a></p>
+    </div></div>
+  </section>
+
+  <footer class="page-foot">
+    <div class="foot-links">
+      <a href="index.html">연말정산 계산기</a>
+      <a href="yearend-refund-calculator.html">13월의 월급</a>
+      <a href="medical-expense-deduction.html">의료비 공제</a>
+      <a href="card-deduction-calculator.html">카드 소득공제</a>
+      <a href="midyear-joiner-yearend.html">중도입사자 정산</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="https://rulecalc.io/">전체 무료 도구</a>
+    </div>
+    <div class="disclaimer">
+      <b>면책 안내</b> · 모의 계산용 참고 자료입니다. 부양가족 1명(배우자)을 가정했고, 의료비·교육비·기부금·주택자금 공제는 반영하지 않았습니다. 실제 금액은 홈택스 간소화 자료와 회사 정산이 기준입니다.
+    </div>
+    <p style="margin-top:14px">© 2026 세금체크 KR · 기준 세법 확인 2026년 12월 · 100% 브라우저 로컬 계산</p>
+    <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
+  </footer>
+</main>
+
+<div class="mobile-summary" role="status">
+  <div>
+    <div class="ms-label" id="msLabel">예상 결정세액</div>
+    <div class="ms-value" id="msValue">0원</div>
+  </div>
+  <button class="ms-btn" type="button" onclick="document.querySelector('.result').scrollIntoView({behavior:'smooth',block:'start'})">내역 보기</button>
+</div>
+<div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+<script src="assets/js/tax-engine.js?v=20261209"></script>
+<script src="assets/js/common.js?v=20261209"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.TaxKR;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function read() {
+    return {
+      gross: UI.readMoney('sGross'),
+      paidTax: UI.readMoney('sPaid'),
+      dependents: Number($('sDep').value) || 0,
+      children: Number($('sChild').value) || 0,
+      credit: UI.readMoney('sCredit'),
+      debit: UI.readMoney('sDebit'),
+      market: UI.readMoney('sMarket'),
+      transit: UI.readMoney('sTransit'),
+      rent: UI.readMoney('sRent'),
+      rentEligible: $('sRentOk').checked,
+      pension: UI.readMoney('sPension')
+    };
+  }
+
+  function neg(v) { var n = Math.round(Number(v) || 0); return n > 0 ? '-' + UI.fmt(n) + '원' : '0원'; }
+
+  function render() {
+    var i = read();
+    var r = E.yearend(i);
+    var total = r.finalTax + r.localTax;
+    var card = $('salCard');
+    card.classList.remove('is-plus', 'is-zero');
+
+    if (i.paidTax <= 0) {
+      UI.setText('sLabel', '예상 결정세액 (소득세+지방세)');
+      $('sAmount').innerHTML = UI.fmt(total) + '<span class="won-sign">원</span>';
+      UI.setText('sSub', '1년치 실제 세금 · 총급여의 ' + (r.burdenRate * 100).toFixed(1) + '%');
+      UI.setText('sNote', '기납부세액을 넣으면 환급액으로 바뀝니다. 공제 없이 원천징수된 경우는 3,162,500원입니다.');
+      UI.setMobileSummary('예상 결정세액', UI.fmt(total) + '원', '');
+    } else if (r.totalDiff >= 0) {
+      UI.setText('sLabel', '예상 환급액');
+      $('sAmount').innerHTML = UI.fmt(r.totalDiff) + '<span class="won-sign">원</span>';
+      UI.setText('sSub', '소득세 ' + UI.fmt(r.incomeDiff) + '원 + 지방소득세 ' + UI.fmt(r.localDiff) + '원');
+      UI.setText('sNote', '기납부 ' + UI.fmt(i.paidTax) + '원보다 결정세액(' + UI.fmt(r.finalTax) + '원)이 적어 돌려받습니다.');
+      UI.setMobileSummary('예상 환급액', UI.fmt(r.totalDiff) + '원', 'plus');
+    } else {
+      card.classList.add('is-plus');
+      UI.setText('sLabel', '예상 추가납부액');
+      $('sAmount').innerHTML = UI.fmt(-r.totalDiff) + '<span class="won-sign">원</span>';
+      UI.setText('sSub', '소득세 ' + UI.fmt(-r.incomeDiff) + '원 + 지방소득세 ' + UI.fmt(-r.localDiff) + '원');
+      UI.setText('sNote', '기납부 ' + UI.fmt(i.paidTax) + '원보다 결정세액(' + UI.fmt(r.finalTax) + '원)이 많아 더 냅니다.');
+      UI.setMobileSummary('예상 추가납부', UI.fmt(-r.totalDiff) + '원', 'minus');
+    }
+    if (total === 0) card.classList.add('is-zero');
+
+    UI.setText('sbGross', UI.fmt(r.gross) + '원');
+    UI.setText('sbWork', neg(r.workDeduction));
+    UI.setText('sbEarned', UI.fmt(r.earnedIncome) + '원');
+    UI.setText('sbPersonal', neg(r.deductions.personal));
+    UI.setText('sbCard', neg(r.deductions.card));
+    UI.setText('sbBase', UI.fmt(r.taxBase) + '원');
+    UI.setText('sbGrossTax', UI.fmt(r.grossTax) + '원');
+    UI.setText('sbEmp', neg(r.credits.employment));
+    UI.setText('sbPension', neg(r.credits.pension));
+    UI.setText('sbRent', neg(r.credits.rent));
+    UI.setText('sbFinal', UI.fmt(r.finalTax) + '원');
+    UI.setText('sbLocal', UI.fmt(r.localTax) + '원');
+    UI.setText('sbPaid', i.paidTax > 0 ? UI.fmt(i.paidTax) + '원' : '미입력');
+
+    var tips = [];
+    if (r.card.reason === 'threshold') tips.push('카드 사용액이 문턱(' + UI.fmt(r.card.threshold) + '원)에 ' + UI.fmt(r.card.threshold - r.card.used) + '원 부족해 공제가 0원입니다.');
+    if (r.credits.rent === 0 && r.gross <= 80000000 && i.rent > 0 && !i.rentEligible) tips.push('월세 요건을 체크하면 ' + UI.fmt(Math.min(i.rent, 10000000) * 0.17) + '원이 세액공제됩니다.');
+    if (r.pension.paid < E.PENSION_LIMIT) tips.push('연금계좌 한도가 ' + UI.manUnit(E.PENSION_LIMIT - r.pension.paid) + ' 남았습니다. 12월 말까지 채우면 세금이 약 ' + UI.fmt(Math.min((E.PENSION_LIMIT - r.pension.paid) * 0.15 * 1.1, Math.max(0, r.finalTax) * 1.1)) + '원 줄어듭니다.');
+    $('sTip').innerHTML = tips.slice(0, 2).map(function (t) { return '• ' + t; }).join('<br>') || '숫자를 바꾸면 바로 갱신됩니다.';
+    UI.announce((i.paidTax <= 0 ? '예상 결정세액 ' : '예상 환급액 ') + UI.fmt(i.paidTax <= 0 ? total : Math.abs(r.totalDiff)) + '원');
+  }
+
+  var timer = null;
+  function schedule() { clearTimeout(timer); timer = setTimeout(render, 120); }
+
+  function preset(kind) {
+    ['sCredit', 'sDebit', 'sMarket', 'sTransit', 'sRent', 'sPension'].forEach(function (id) { UI.setMoney(id, 0); });
+    $('sGross').value = '50,000,000';
+    $('sDep').value = '1';
+    $('sChild').value = '0';
+    $('sRentOk').checked = true;
+    UI.setMoney('sPaid', 0);
+    if (kind === 'card') {
+      UI.setMoney('sCredit', 13000000);
+      UI.setMoney('sDebit', 5000000);
+    } else if (kind === 'all') {
+      UI.setMoney('sCredit', 13000000);
+      UI.setMoney('sDebit', 5000000);
+      UI.setMoney('sRent', 7200000);
+      UI.setMoney('sPension', 3000000);
+    } else if (kind === 'full') {
+      UI.setMoney('sCredit', 13000000);
+      UI.setMoney('sDebit', 5000000);
+      UI.setMoney('sRent', 7200000);
+      UI.setMoney('sPension', 9000000);
+    }
+    render();
+  }
+
+  UI.onReady(function () {
+    UI.initMoneyInputs(document);
+    ['sGross', 'sPaid', 'sCredit', 'sDebit', 'sMarket', 'sTransit', 'sRent', 'sPension'].forEach(function (id) {
+      $(id).addEventListener('input', schedule);
+    });
+    ['sDep', 'sChild'].forEach(function (id) { $(id).addEventListener('change', render); });
+    $('sRentOk').addEventListener('change', render);
+    document.querySelectorAll('[data-example]').forEach(function (btn) {
+      btn.addEventListener('click', function () { preset(btn.getAttribute('data-example')); });
+    });
+    render();
+  });
+})();
+</script>
+<script src="https://rulecalc.io/report-share.js" data-lang="ko"></script>
+<script src="https://rulecalc.io/url-state.js" defer></script>
+</body>
+</html>

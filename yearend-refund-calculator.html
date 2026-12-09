@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<title>13월의 월급 계산기 | 연말정산 환급금 얼마·언제 · 세금체크 KR</title>
+<meta name="description" content="13월의 월급, 연말정산 환급금을 총급여와 기납부세액만으로 바로 계산합니다. 환급금이 2월 급여일과 3월 중 언제 들어오는지, 중도퇴사·이직 때 누가 정산하는지, 환급이 0원이거나 추가납부가 나오는 이유까지 정리했습니다.">
+<link rel="canonical" href="https://rulecalc.io/taxcheck-kr/yearend-refund-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2c5cff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="세금체크 KR">
+<meta property="og:title" content="13월의 월급 계산기 | 연말정산 환급금 얼마·언제">
+<meta property="og:description" content="총급여와 기납부세액만 넣으면 연말정산 환급금이 바로 나옵니다. 지급 시기와 추가납부 이유도 함께.">
+<meta property="og:url" content="https://rulecalc.io/taxcheck-kr/yearend-refund-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rulecalc.io/taxcheck-kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261206">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "13월의 월급 · 연말정산 환급금 계산기",
+  "url": "https://rulecalc.io/taxcheck-kr/yearend-refund-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "웹 브라우저",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "총급여·기납부세액·부양가족 수로 2026년 귀속 연말정산 환급금(13월의 월급)을 간단히 계산합니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "세금체크 KR", "item": "https://rulecalc.io/taxcheck-kr/" },
+    { "@type": "ListItem", "position": 2, "name": "13월의 월급 · 연말정산 환급금 계산기", "item": "https://rulecalc.io/taxcheck-kr/yearend-refund-calculator.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "13월의 월급은 무슨 뜻인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연말정산으로 돌려받는 환급금을 부르는 별명입니다. 회사가 매달 급여에서 소득세를 미리 떼고, 연말에 1년치 소득·세액공제를 반영해 다시 계산합니다. 미리 낸 세금이 실제 세금보다 많으면 그 차액을 돌려받는데, 2월분 급여에 얹혀 들어와 13번째 월급처럼 보입니다. 보너스가 아니라 내가 미리 낸 세금을 돌려받는 돈입니다." } },
+    { "@type": "Question", "name": "연말정산 환급금은 언제 들어오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "계속 다니는 직장인은 다음 해 2월분 급여를 지급할 때 정산합니다(소득세법 제137조). 회사가 그달 낼 원천세와 상계하거나 자체 자금으로 먼저 주면 2월 급여일에 들어오고, 국세청 환급을 받아 지급하는 회사는 3월 이후가 됩니다. 2025년 귀속(2026년 지급)에는 국세청이 3월 18일에 회사로 일괄 지급했고 법정 기한은 4월 9일이었습니다. 내 통장 입금일은 회사 급여일을 따르므로 회사에 확인해야 합니다." } },
+    { "@type": "Question", "name": "환급금이 0원이거나 오히려 더 낼 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 결정세액이 0원이면 세액공제를 더 받아도 돌려받을 세금이 없습니다. 반대로 회사에 공제 신고서를 늦게 내거나 부양가족이 줄었는데 계속 반영해 두면, 미리 낸 세금이 실제 세금보다 적어 추가납부가 나옵니다. 부업 소득이 있으면 급여와 합산해 5월에 더 낼 수도 있습니다." } },
+    { "@type": "Question", "name": "중간에 회사를 옮겼으면 어디서 정산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "12월 말 기준 근무지에서 전 직장 근로소득을 합산해 연말정산합니다(소득세법 제138조). 전 직장의 근로소득 원천징수영수증을 현 직장에 제출해야 하며, 제출하지 않으면 현 직장 소득만 정산되고 두 직장 소득은 다음 해 5월 종합소득세로 직접 합산 신고해야 합니다." } },
+    { "@type": "Question", "name": "중간에 퇴사했으면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "퇴직하는 달의 급여를 지급할 때 회사가 약식 연말정산을 합니다(소득세법 제137조). 공제 증빙을 내지 않으면 본인 기본공제와 표준세액공제 13만원만 적용되므로, 의료비·카드·기부금 같은 공제를 놓치기 쉽습니다. 빠진 공제는 그해 5월 종합소득세 신고나 경정청구로 돌려받을 수 있습니다." } },
+    { "@type": "Question", "name": "환급금은 어디서 확인하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "회사가 발급하는 근로소득 원천징수영수증에서 확인할 수 있고, 회사가 지급명세서를 제출했다면 홈택스(나의 홈택스 → 나의 소득·연말정산 → 지급명세서 등 조회)나 손택스(MY 홈택스 → 연말정산 간소화·지급명세서)에서도 조회됩니다." } }
+  ]
+}
+</script>
+  <script async src="https://rulecalc.io/ga4.js"></script>
+</head>
+<body>
+<a class="sr-only" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="세금체크 KR 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-name">세금체크 <span>KR</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">연말정산</a>
+      <a href="annual-salary-net-pay-calculator.html">연봉 실수령</a>
+      <a href="yearend-card-golden-ratio.html">12월 카드 비율</a>
+      <a href="side-job.html">N잡·사업자</a>
+      <a href="creator.html">크리에이터</a>
+      <a href="margin.html">셀러 마진</a>
+      <a href="severance-unemployment-calculator.html">퇴직금·실업급여</a>
+      <a href="real-estate-tax-calculator.html">부동산 세금</a>
+      <a href="inheritance-gift-tax-calculator.html">상속·증여세</a>
+      <a href="freelancer-bookkeeping-vs-expense-rate.html">경비율 vs 장부</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main class="page" id="calc">
+  <section class="hero">
+    <span class="hero-badge"><span class="dot"></span>2026년 귀속 · 2027년 1~2월 정산</span>
+    <h1>13월의 월급, <em>연말정산 환급금</em><br>얼마·언제 들어오나</h1>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% 브라우저에서 계산 · 가입 없음 · 입력값은 전송·저장되지 않습니다</div>
+
+    <p class="lead">총급여와 원천징수영수증의 기납부세액만 넣으면 예상 환급금이 바로 나옵니다. 카드·월세·연금까지 정밀하게 계산하려면 <a href="index.html">연말정산 계산기</a>를 쓰세요. 이 페이지는 환급금이 <b>얼마인지</b>와 <b>언제 들어오는지</b>를 빠르게 확인하는 간단 계산기입니다.</p>
+    <div class="hero-meta">
+      <span class="pill">기납부세액만 있으면 계산</span>
+      <span class="pill">지방소득세 10% 포함</span>
+      <span class="pill">2월 급여일·3월 환급 구분</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <form class="card" id="refundForm" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>내 숫자 넣기</h2>
+          <p>원천징수영수증의 ‘총급여’와 ‘기납부세액(소득세)’ 칸을 보세요. 모르면 총급여만 넣어도 결정세액을 볼 수 있습니다.</p>
+          <div class="chips" style="margin-top:12px">
+            <button class="chip" type="button" data-example="3000">예시: 총급여 3,000만</button>
+            <button class="chip" type="button" data-example="5000">예시: 총급여 5,000만</button>
+            <button class="chip" type="button" data-example="8000">예시: 총급여 8,000만</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="rGross">총급여액 <span class="opt">비과세 제외</span></label>
+              <div class="input-wrap"><input id="rGross" data-money type="text" value="50,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="rPaid">기납부 소득세 <span class="opt">원천징수영수증</span></label>
+              <div class="input-wrap"><input id="rPaid" data-money type="text" placeholder="모르면 비워두기"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="rDependents">부양가족 수 <span class="opt">본인 제외</span></label>
+              <div class="input-wrap select-wrap">
+                <select id="rDependents">
+                  <option value="0">없음</option>
+                  <option value="1" selected>1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명 이상</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rChildren">부양자녀 수 <span class="opt">8~20세</span></label>
+              <div class="input-wrap select-wrap">
+                <select id="rChildren">
+                  <option value="0" selected>없음</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명 이상</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="tip warn" style="margin-top:12px">
+            <b>기납부세액을 모르시나요?</b> 비워두면 <b>결정세액</b>만 보여드립니다. 환급액(기납부 − 결정세액)을 보려면 원천징수영수증의 기납부세액을 넣어 주세요. 회사가 매달 급여에서 뗀 소득세의 1년 합계입니다.
+          </div>
+        </div>
+      </form>
+
+      <p class="group-hint" style="margin-top:12px">이 간단 계산기는 근로소득공제·기본공제·자녀세액공제·근로소득세액공제·표준세액공제만 반영합니다. 카드·월세·연금·의료비 공제는 <a href="index.html">연말정산 계산기</a>에서 넣으세요.</p>
+    </div>
+
+    <aside class="result" aria-label="계산 결과">
+      <div class="result-card" id="refundCard">
+        <div class="result-top">
+          <div class="result-label" id="rLabel">예상 결정세액 (소득세+지방세)</div>
+          <div class="result-amount num" id="rAmount" aria-live="polite">0<span class="won-sign">원</span></div>
+          <div class="result-sub" id="rSub">총급여의 0%</div>
+          <div class="result-note" id="rNote">기납부세액을 넣으면 환급액으로 바뀝니다.</div>
+        </div>
+        <div class="result-body">
+          <dl class="breakdown">
+            <div class="brow"><dt>총급여</dt><dd class="v" id="rbGross">0</dd></div>
+            <div class="brow"><dt>근로소득공제</dt><dd class="v minus" id="rbWork">-</dd></div>
+            <div class="brow"><dt>근로소득금액</dt><dd class="v" id="rbEarned">0</dd></div>
+            <div class="brow"><dt>기본공제</dt><dd class="v minus" id="rbPersonal">-</dd></div>
+            <div class="brow"><dt>과세표준</dt><dd class="v" id="rbBase">0</dd></div>
+            <div class="brow"><dt>산출세액</dt><dd class="v" id="rbGrossTax">0</dd></div>
+            <div class="brow"><dt>근로소득세액공제</dt><dd class="v minus" id="rbEmp">-</dd></div>
+            <div class="brow"><dt>자녀세액공제</dt><dd class="v minus" id="rbChild">-</dd></div>
+            <div class="brow"><dt>표준세액공제</dt><dd class="v minus" id="rbStd">-</dd></div>
+            <div class="brow total"><dt>결정세액</dt><dd class="v" id="rbFinal">0</dd></div>
+            <div class="brow"><dt>지방소득세 (10%)</dt><dd class="v" id="rbLocal">0</dd></div>
+            <div class="brow"><dt>기납부세액</dt><dd class="v muted" id="rbPaid">미입력</dd></div>
+          </dl>
+          <div class="tip" id="rTip">숫자를 바꾸면 바로 갱신됩니다.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>환급금은 어떻게 계산되나</h2>
+        <p>세 단계만 알면 내 환급액이 어디서 나오는지 보입니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <p><b>① 총급여에서 근로소득공제를 뺍니다.</b> 근로소득공제는 총급여 구간마다 공제율이 달라집니다. 총급여 1,500만원 이하는 70%·40%, 4,500만원까지는 15%, 1억원까지는 5%, 그 위는 2%이고 최대 2,000만원입니다. 총급여 5,000만원이면 1,225만원이 공제됩니다.</p>
+      <p><b>② 기본공제·카드·연금 공제로 과세표준을 낮춥니다.</b> 본인 150만원, 부양가족 1명당 150만원이 기본공제입니다. 여기에 신용카드 소득공제(총급여 25% 초과분)와 국민연금 보험료 공제가 더해집니다.</p>
+      <p><b>③ 산출세액에서 세액공제를 뺀 것이 결정세액입니다.</b> 근로소득세액공제, 자녀세액공제, 연금계좌·월세·의료비 세액공제가 여기서 빠집니다. 결정세액에 지방소득세 10%를 더한 금액이 1년치 실제 세금입니다.</p>
+      <p><b>환급금 = 기납부세액 − 결정세액.</b> 회사가 매달 뗀 세금이 결정세액보다 많으면 차액이 환급되고, 적으면 추가납부입니다. 지방소득세도 같은 방식으로 정산되므로 함께 계산해야 실제 통장에 들어오는 금액과 맞습니다.</p>
+    </div></div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>누가, 언제 정산하나</h2>
+        <p>상황에 따라 정산하는 회사와 시점이 다릅니다.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption class="sr-only">근로 형태별 연말정산 시기와 정산 주체</caption>
+        <thead>
+          <tr><th scope="col">상황</th><th scope="col">정산하는 때</th><th scope="col">정산하는 곳</th><th scope="col">근거</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">계속 근무</td><td>다음 해 2월분 급여 지급 시</td><td>12월 말 근무지</td><td>소득세법 §137①</td></tr>
+          <tr><td class="k">중도 퇴사</td><td>퇴직하는 달 급여 지급 시 (약식)</td><td>퇴직한 회사</td><td>소득세법 §137①</td></tr>
+          <tr><td class="k">이직(재취업)</td><td>다음 해 2월분 급여 지급 시</td><td>새 회사 (전 직장 소득 합산)</td><td>소득세법 §138</td></tr>
+          <tr><td class="k">두 곳 이상 급여</td><td>다음 해 2월분 급여 지급 시</td><td>주된 근무지 (종된 근무지 합산)</td><td>소득세법 §137의2</td></tr>
+          <tr><td class="k">공제를 놓친 경우</td><td>다음 해 5월</td><td>본인이 종합소득세 신고·경정청구</td><td>소득세법 §70·§45의2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip" style="margin-top:14px">
+      <b>2월 급여일과 3월 환급은 다릅니다.</b> 회사가 그달 낼 원천세와 상계하거나 자체 자금으로 먼저 지급하면 직원은 <b>2월 급여일</b>에 받습니다. 회사가 국세청 환급을 받아서 지급하면 국세청이 회사에 보내는 날(2025년 귀속은 2026년 3월 18일) 이후, 회사 급여일에 들어옵니다. 2026년 귀속(2027년 지급) 일정은 국세청이 따로 발표합니다.
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>환급이 0원이거나 더 낼 때</h2>
+        <p>대부분 아래 다섯 가지 중 하나입니다.</p>
+      </div>
+    </div>
+    <div class="checklist">
+      <article class="check-item">
+        <span class="idx">1</span>
+        <div>
+          <h3>결정세액이 이미 0원</h3>
+          <p>총급여가 낮아 근로소득세액공제만으로 세금이 0원이 되면, 월세·연금 세액공제를 더 받아도 돌려받을 세금이 없습니다. 이때는 카드·국민연금 같은 소득공제로 과세표준을 낮추는 쪽이 효과적입니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">2</span>
+        <div>
+          <h3>공제 신고서를 늦게 냄</h3>
+          <p>회사가 정한 기한까지 소득·세액공제 신고서를 내지 않으면 기본공제와 표준세액공제만 적용됩니다. 의료비·카드·기부금 공제를 놓쳐 세금을 더 내는 흔한 이유입니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">3</span>
+        <div>
+          <h3>부양가족이 줄었는데 그대로 둠</h3>
+          <p>자녀가 취업해 소득이 생기거나 부모님이 다른 형제의 부양가족이 되면 기본공제 대상에서 빠집니다. 매달 뗀 세금은 그대로인데 공제가 줄어 추가납부가 생깁니다.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">4</span>
+        <div>
+          <h3>부업·프리랜서 소득 합산</h3>
+          <p>3.3%로 뗀 부업 소득은 회사 연말정산에 들어가지 않습니다. 급여와 합쳐 5월 종합소득세를 다시 계산하므로 그때 더 낼 수 있습니다. <a href="side-job.html">N잡 종합소득세 계산</a>으로 미리 확인하세요.</p>
+        </div>
+      </article>
+      <article class="check-item">
+        <span class="idx">5</span>
+        <div>
+          <h3>중도입사로 공제 기간이 줄어듦</h3>
+          <p>의료비·교육비·카드 공제는 실제 근무한 기간에 쓴 금액만 인정됩니다. 7월에 입사했다면 1~6월 지출은 공제되지 않아 생각보다 환급이 적을 수 있습니다. <a href="midyear-joiner-yearend.html">중도입사자 연말정산</a>에서 확인하세요.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head"><div><h2>자주 묻는 질문</h2><p>환급금과 지급 시기에 대해 가장 많이 묻는 것.</p></div></div>
+    <div class="faq">
+      <details open>
+        <summary>13월의 월급은 무슨 뜻인가요?</summary>
+        <div class="answer"><p>연말정산으로 돌려받는 환급금을 부르는 별명입니다. 회사가 매달 급여에서 소득세를 미리 떼고, 연말에 1년치 소득·세액공제를 반영해 다시 계산합니다. 미리 낸 세금이 실제 세금보다 많으면 그 차액을 돌려받는데, 2월분 급여에 얹혀 들어와 13번째 월급처럼 보입니다. 보너스가 아니라 내가 미리 낸 세금을 돌려받는 돈입니다.</p></div>
+      </details>
+      <details>
+        <summary>연말정산 환급금은 언제 들어오나요?</summary>
+        <div class="answer"><p>계속 다니는 직장인은 다음 해 2월분 급여를 지급할 때 정산합니다(소득세법 제137조). 회사가 그달 낼 원천세와 상계하거나 자체 자금으로 먼저 주면 2월 급여일에 들어오고, 국세청 환급을 받아 지급하는 회사는 3월 이후가 됩니다. 2025년 귀속(2026년 지급)에는 국세청이 3월 18일에 회사로 일괄 지급했고 법정 기한은 4월 9일이었습니다. 내 통장 입금일은 회사 급여일을 따르므로 회사에 확인해야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>환급금이 0원이거나 오히려 더 낼 수 있나요?</summary>
+        <div class="answer"><p>네. 결정세액이 0원이면 세액공제를 더 받아도 돌려받을 세금이 없습니다. 반대로 회사에 공제 신고서를 늦게 내거나 부양가족이 줄었는데 계속 반영해 두면, 미리 낸 세금이 실제 세금보다 적어 추가납부가 나옵니다. 부업 소득이 있으면 급여와 합산해 5월에 더 낼 수도 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>중간에 회사를 옮겼으면 어디서 정산하나요?</summary>
+        <div class="answer"><p>12월 말 기준 근무지에서 전 직장 근로소득을 합산해 연말정산합니다(소득세법 제138조). 전 직장의 근로소득 원천징수영수증을 현 직장에 제출해야 하며, 제출하지 않으면 현 직장 소득만 정산되고 두 직장 소득은 다음 해 5월 종합소득세로 직접 합산 신고해야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>중간에 퇴사했으면 어떻게 되나요?</summary>
+        <div class="answer"><p>퇴직하는 달의 급여를 지급할 때 회사가 약식 연말정산을 합니다(소득세법 제137조). 공제 증빙을 내지 않으면 본인 기본공제와 표준세액공제 13만원만 적용되므로, 의료비·카드·기부금 같은 공제를 놓치기 쉽습니다. 빠진 공제는 그해 5월 종합소득세 신고나 경정청구로 돌려받을 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>환급금은 어디서 확인하나요?</summary>
+        <div class="answer"><p>회사가 발급하는 근로소득 원천징수영수증에서 확인할 수 있고, 회사가 지급명세서를 제출했다면 홈택스(나의 홈택스 → 나의 소득·연말정산 → 지급명세서 등 조회)나 손택스(MY 홈택스 → 연말정산 간소화·지급명세서)에서도 조회됩니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head"><div><h2>함께 보면 좋은 계산기</h2></div></div>
+    <div class="promo-grid">
+      <a class="promo" href="index.html">
+        <span class="promo-tag">연말정산 전체</span>
+        <h3>카드·월세·연금까지 넣은 정밀 계산</h3>
+        <p>총급여·기납부세액·카드·월세·연금을 모두 반영해 환급액을 계산합니다.</p>
+        <span class="go">연말정산 계산기 →</span>
+      </a>
+      <a class="promo" href="medical-expense-deduction.html">
+        <span class="promo-tag">의료비 · 세액공제</span>
+        <h3>의료비 3% 문턱 계산</h3>
+        <p>총급여 3% 초과분과 700만원 한도를 반영해 의료비 공제액을 계산합니다.</p>
+        <span class="go">의료비 공제 계산 →</span>
+      </a>
+      <a class="promo" href="card-deduction-calculator.html">
+        <span class="promo-tag">카드 · 소득공제</span>
+        <h3>신용카드·체크카드 공제</h3>
+        <p>25% 문턱과 결제수단별 공제율, 자녀 수별 한도를 반영합니다.</p>
+        <span class="go">카드 공제 계산 →</span>
+      </a>
+      <a class="promo" href="midyear-joiner-yearend.html">
+        <span class="promo-tag">이직 · 중도입사</span>
+        <h3>전 직장 소득 합산 정산</h3>
+        <p>합산했을 때와 못 했을 때의 세금 차이를 계산합니다.</p>
+        <span class="go">합산 정산 계산 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-block" id="sources">
+    <div class="section-head"><div><h2>계산 근거와 출처</h2><p>확인일 2026년 12월 9일.</p></div></div>
+    <div class="card"><div class="card-body">
+      <p><b>소득세법</b> 제47조(근로소득공제), 제50조(기본공제), 제55조(세율), 제59조(근로소득세액공제), 제137조(연말정산), 제138조(재취직자) — <a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">law.go.kr</a></p>
+      <p><b>국세청</b> 연말정산 종합 안내 — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874&amp;mi=2304" target="_blank" rel="noopener">nts.go.kr</a></p>
+      <p style="margin-bottom:0"><b>국세청</b> 연말정산 환급금 조기 지급 안내(2026. 3. 6.) — <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=5640&amp;nttSn=1349564" target="_blank" rel="noopener">nts.go.kr</a></p>
+    </div></div>
+  </section>
+
+  <footer class="page-foot">
+    <div class="foot-links">
+      <a href="index.html">연말정산 계산기</a>
+      <a href="yearend-card-golden-ratio.html">12월 카드 비율</a>
+      <a href="yearend-tax-credit-guide.html">월세·카드 공제</a>
+      <a href="33-percent-refund-calculator.html">3.3% 프리랜서 환급</a>
+      <a href="severance-unemployment-calculator.html">퇴직금·실업급여</a>
+      <a href="side-job.html">N잡·사업자 세금</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="https://rulecalc.io/">전체 무료 도구</a>
+    </div>
+    <div class="disclaimer">
+      <b>면책 안내</b> · 모의 계산용 참고 자료입니다. 2026년 귀속 소득세법·조세특례제한법의 주요 조문을 반영했지만, 카드·월세·연금·의료비 등 일부 공제는 이 간단 계산기에 포함되지 않습니다. 실제 금액은 회사 연말정산과 홈택스 자료가 기준입니다.
+    </div>
+    <p style="margin-top:14px">© 2026 세금체크 KR · 기준 세법 확인 2026년 12월 · 100% 브라우저 로컬 계산</p>
+    <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
+  </footer>
+</main>
+
+<div class="mobile-summary" role="status">
+  <div>
+    <div class="ms-label" id="msLabel">예상 결정세액</div>
+    <div class="ms-value" id="msValue">0원</div>
+  </div>
+  <button class="ms-btn" type="button" onclick="document.querySelector('.result').scrollIntoView({behavior:'smooth',block:'start'})">내역 보기</button>
+</div>
+<div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+<script src="assets/js/tax-engine.js?v=20261209"></script>
+<script src="assets/js/common.js?v=20261209"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.TaxKR;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function read() {
+    return {
+      gross: UI.readMoney('rGross'),
+      paidTax: UI.readMoney('rPaid'),
+      dependents: Number($('rDependents').value) || 0,
+      children: Number($('rChildren').value) || 0
+    };
+  }
+
+  function neg(v) { var n = Math.round(Number(v) || 0); return n > 0 ? '-' + UI.fmt(n) + '원' : '0원'; }
+
+  function render() {
+    var i = read();
+    var r = E.yearend({ gross: i.gross, paidTax: i.paidTax, dependents: i.dependents, children: i.children });
+    var card = $('refundCard');
+    card.classList.remove('is-plus', 'is-zero');
+
+    var total = r.finalTax + r.localTax;
+    if (i.paidTax <= 0) {
+      UI.setText('rLabel', '예상 결정세액 (소득세+지방세)');
+      $('rAmount').innerHTML = UI.fmt(total) + '<span class="won-sign">원</span>';
+      UI.setText('rSub', '1년치 실제 세금 · 총급여의 ' + (r.burdenRate * 100).toFixed(1) + '%');
+      UI.setText('rNote', '기납부세액을 넣으면 환급액 또는 추가납부액으로 바뀝니다.');
+      UI.setMobileSummary('예상 결정세액', UI.fmt(total) + '원', '');
+    } else if (r.totalDiff >= 0) {
+      UI.setText('rLabel', '예상 환급액 (13월의 월급)');
+      $('rAmount').innerHTML = UI.fmt(r.totalDiff) + '<span class="won-sign">원</span>';
+      UI.setText('rSub', '소득세 ' + UI.fmt(r.incomeDiff) + '원 + 지방소득세 ' + UI.fmt(r.localDiff) + '원');
+      UI.setText('rNote', '기납부 ' + UI.fmt(i.paidTax) + '원보다 결정세액(' + UI.fmt(r.finalTax) + '원)이 적어 돌려받습니다.');
+      UI.setMobileSummary('예상 환급액', UI.fmt(r.totalDiff) + '원', 'plus');
+    } else {
+      card.classList.add('is-plus');
+      UI.setText('rLabel', '예상 추가납부액');
+      $('rAmount').innerHTML = UI.fmt(-r.totalDiff) + '<span class="won-sign">원</span>';
+      UI.setText('rSub', '소득세 ' + UI.fmt(-r.incomeDiff) + '원 + 지방소득세 ' + UI.fmt(-r.localDiff) + '원');
+      UI.setText('rNote', '기납부 ' + UI.fmt(i.paidTax) + '원보다 결정세액(' + UI.fmt(r.finalTax) + '원)이 많아 더 냅니다.');
+      UI.setMobileSummary('예상 추가납부', UI.fmt(-r.totalDiff) + '원', 'minus');
+    }
+    if (total === 0) card.classList.add('is-zero');
+
+    UI.setText('rbGross', UI.fmt(r.gross) + '원');
+    UI.setText('rbWork', neg(r.workDeduction));
+    UI.setText('rbEarned', UI.fmt(r.earnedIncome) + '원');
+    UI.setText('rbPersonal', neg(r.deductions.personal));
+    UI.setText('rbBase', UI.fmt(r.taxBase) + '원');
+    UI.setText('rbGrossTax', UI.fmt(r.grossTax) + '원');
+    UI.setText('rbEmp', neg(r.credits.employment));
+    UI.setText('rbChild', neg(r.credits.child));
+    UI.setText('rbStd', neg(r.credits.standard));
+    UI.setText('rbFinal', UI.fmt(r.finalTax) + '원');
+    UI.setText('rbLocal', UI.fmt(r.localTax) + '원');
+    UI.setText('rbPaid', i.paidTax > 0 ? UI.fmt(i.paidTax) + '원' : '미입력');
+
+    var tips = [];
+    if (i.gross <= 0) tips.push('총급여를 넣어 주세요.');
+    else if (r.finalTax === 0) tips.push('결정세액이 0원입니다. 세액공제를 더 받아도 돌려받을 세금이 없으니, 카드·국민연금 같은 소득공제를 확인하세요.');
+    else tips.push('카드·월세·연금 공제를 넣으면 결정세액이 더 줄어 환급액이 커집니다. 연말정산 계산기에서 정밀하게 계산해 보세요.');
+    if (i.paidTax <= 0) tips.push('원천징수영수증의 기납부세액을 넣으면 환급액이 표시됩니다.');
+    $('rTip').innerHTML = tips.map(function (t) { return '• ' + t; }).join('<br>');
+    UI.announce((i.paidTax <= 0 ? '예상 결정세액 ' : '예상 환급액 ') + UI.fmt(i.paidTax <= 0 ? total : Math.abs(r.totalDiff)) + '원');
+  }
+
+  var timer = null;
+  function schedule() { clearTimeout(timer); timer = setTimeout(render, 120); }
+
+  function preset(kind) {
+    var map = { '3000': [30000000, 0], '5000': [50000000, 1], '8000': [80000000, 2] };
+    var p = map[kind];
+    if (!p) return;
+    UI.setMoney('rGross', p[0]);
+    $('rDependents').value = String(p[1]);
+    $('rChildren').value = '0';
+    UI.setMoney('rPaid', 0);
+    var est = E.yearend({ gross: p[0], dependents: p[1], children: 0 });
+    UI.setMoney('rPaid', est.finalTax);
+    render();
+  }
+
+  UI.onReady(function () {
+    UI.initMoneyInputs(document);
+    ['rGross', 'rPaid'].forEach(function (id) { $(id).addEventListener('input', schedule); });
+    ['rDependents', 'rChildren'].forEach(function (id) { $(id).addEventListener('change', render); });
+    document.querySelectorAll('[data-example]').forEach(function (btn) {
+      btn.addEventListener('click', function () { preset(btn.getAttribute('data-example')); });
+    });
+    render();
+  });
+})();
+</script>
+<script src="https://rulecalc.io/report-share.js" data-lang="ko"></script>
+<script src="https://rulecalc.io/url-state.js" defer></script>
+</body>
+</html>

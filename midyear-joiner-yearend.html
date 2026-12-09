@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<title>중도입사자 연말정산 계산기 | 이직자 전 직장 소득 합산 | 세금체크 KR</title>
+<meta name="description" content="2026년 귀속 중도입사자·이직자 연말정산을 계산합니다. 전 직장 소득을 합산했을 때와 원천징수영수증을 못 냈을 때 5월에 더 내는 세금 차이를 비교합니다. 카드·의료비는 근무기간 사용분만 공제되는 기준도 정리했습니다.">
+<link rel="canonical" href="https://rulecalc.io/taxcheck-kr/midyear-joiner-yearend.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2c5cff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="세금체크 KR">
+<meta property="og:title" content="중도입사자 연말정산 계산기 | 이직자 전 직장 소득 합산">
+<meta property="og:description" content="전 직장 소득을 합산했을 때와 못 했을 때 세금이 얼마나 달라지는지 계산합니다.">
+<meta property="og:url" content="https://rulecalc.io/taxcheck-kr/midyear-joiner-yearend.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rulecalc.io/taxcheck-kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261206">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "중도입사자·이직자 연말정산 계산기",
+  "url": "https://rulecalc.io/taxcheck-kr/midyear-joiner-yearend.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "웹 브라우저",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "전 직장과 현 직장의 총급여·기납부세액을 넣으면 합산 정산과 미제출 시 5월 추가납부를 비교합니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "세금체크 KR", "item": "https://rulecalc.io/taxcheck-kr/" },
+    { "@type": "ListItem", "position": 2, "name": "중도입사자 연말정산 계산기", "item": "https://rulecalc.io/taxcheck-kr/midyear-joiner-yearend.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "중도입사자도 연말정산을 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "받습니다. 12월 31일 현재 재직 중인 회사가 연말정산을 합니다. 다만 총급여는 입사한 달부터 12월까지 받은 급여이고, 카드·의료비·교육비·보장성보험료 공제는 실제 근무한 기간에 쓴 금액만 인정됩니다." } },
+    { "@type": "Question", "name": "이직하면 전 직장 소득을 꼭 합산해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 연도 중에 퇴직하고 재취직했다면 12월 말 근무지에서 전 직장 근로소득을 합산해 연말정산합니다(소득세법 제138조). 전 직장의 근로소득 원천징수영수증을 현 직장에 제출해야 하며, 합산하지 않고 각각 정산하면 다음 해 5월 종합소득세로 직접 신고해야 합니다." } },
+    { "@type": "Question", "name": "전 직장 원천징수영수증은 어디서 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전 직장에 요청해 발급받거나, 회사가 근로소득 지급명세서를 제출했다면 홈택스에서 조회할 수 있습니다. 홈택스 → 나의 홈택스 → 나의 소득·연말정산 → 지급명세서 등 조회에서 확인합니다. 퇴직자의 원천징수영수증은 퇴직한 달 급여 지급일의 다음 달 말일까지 교부해야 합니다." } },
+    { "@type": "Question", "name": "합산하지 않으면 가산세가 붙나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "각 직장에서 따로 정산한 뒤 5월 종합소득세 신고를 하지 않으면 과소신고가 되어 본세와 함께 무신고·과소신고 가산세, 납부지연 가산세가 붙을 수 있습니다. 합산 신고를 했다면 추가로 낼 세금만 내면 됩니다." } },
+    { "@type": "Question", "name": "중도입사자는 어떤 공제가 줄어드나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "신용카드 등 사용액, 의료비·교육비·보장성보험료, 주택자금·주택마련저축 공제는 근무기간에 쓴 금액만 인정됩니다. 반면 기본공제는 1년치를 그대로 받고, 기부금·국민연금·연금저축은 근무기간과 관계없이 연간 납입액으로 공제합니다." } },
+    { "@type": "Question", "name": "쉬던 기간에 쓴 카드값은 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전 직장과 현 직장 사이에 쉬던 기간에 쓴 카드·병원비는 공제되지 않습니다. 국세청 간소화 자료에는 1년치가 보이므로, 근무한 달만 골라 제출해야 과다공제를 피할 수 있습니다. 휴직 기간은 근로기간에 포함됩니다." } }
+  ]
+}
+</script>
+  <script async src="https://rulecalc.io/ga4.js"></script>
+</head>
+<body>
+<a class="sr-only" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="세금체크 KR 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-name">세금체크 <span>KR</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">연말정산</a>
+      <a href="annual-salary-net-pay-calculator.html">연봉 실수령</a>
+      <a href="yearend-card-golden-ratio.html">12월 카드 비율</a>
+      <a href="side-job.html">N잡·사업자</a>
+      <a href="creator.html">크리에이터</a>
+      <a href="margin.html">셀러 마진</a>
+      <a href="severance-unemployment-calculator.html">퇴직금·실업급여</a>
+      <a href="real-estate-tax-calculator.html">부동산 세금</a>
+      <a href="inheritance-gift-tax-calculator.html">상속·증여세</a>
+      <a href="freelancer-bookkeeping-vs-expense-rate.html">경비율 vs 장부</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main class="page" id="calc">
+  <section class="hero">
+    <span class="hero-badge"><span class="dot"></span>2026년 귀속 · 2027년 1~2월 정산</span>
+    <h1>중도입사자·이직자<br><em>연말정산 합산</em> 계산</h1>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% 브라우저에서 계산 · 가입 없음 · 입력값은 전송·저장되지 않습니다</div>
+
+    <p class="lead">해마다 5월에 “이직했는데 세금을 왜 더 내지?” 하는 사람이 나옵니다. 전 직장 소득을 합산하지 않고 각 직장에서 따로 정산하면, 두 번 받은 기본공제·근로소득세액공제가 합산 과정에서 정리되기 때문입니다. <b>합산했을 때와 못 했을 때</b>를 나란히 계산해 5월에 얼마가 나올지 미리 보세요.</p>
+    <div class="hero-meta">
+      <span class="pill">전 직장 소득 합산 (§138)</span>
+      <span class="pill">미제출 시 5월 추가납부</span>
+      <span class="pill">근무기간 공제 기준</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <form class="card" id="midForm" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>두 직장의 숫자 넣기</h2>
+          <p>원천징수영수증의 총급여와 기납부세액을 넣으세요. 전 직장이 없으면 전 직장 칸을 0으로 두면 됩니다.</p>
+          <div class="chips" style="margin-top:12px">
+            <button class="chip" type="button" data-example="a">예시: 전 2,000만 + 현 2,400만</button>
+            <button class="chip" type="button" data-example="b">예시: 전 3,000만 + 현 3,000만</button>
+            <button class="chip" type="button" data-example="reset">입력 초기화</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="nPrevGross">전 직장 총급여 <span class="opt">퇴직 전까지</span></label>
+              <div class="input-wrap"><input id="nPrevGross" data-money type="text" value="20,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="nCurGross">현 직장 총급여 <span class="opt">입사 후 ~ 12월</span></label>
+              <div class="input-wrap"><input id="nCurGross" data-money type="text" value="24,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="nPrevPaid">전 직장 기납부세액 <span class="opt">소득세</span></label>
+              <div class="input-wrap"><input id="nPrevPaid" data-money type="text" placeholder="모르면 비워두기"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="nCurPaid">현 직장 기납부세액 <span class="opt">소득세</span></label>
+              <div class="input-wrap"><input id="nCurPaid" data-money type="text" placeholder="모르면 비워두기"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="nDep">부양가족 수 <span class="opt">본인 제외</span></label>
+              <div class="input-wrap select-wrap">
+                <select id="nDep">
+                  <option value="0">없음</option>
+                  <option value="1" selected>1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명 이상</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="nChild">부양자녀 수 <span class="opt">8~20세</span></label>
+              <div class="input-wrap select-wrap">
+                <select id="nChild">
+                  <option value="0" selected>없음</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명 이상</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="grid-column:1/-1">
+              <label for="nFiled">전 직장 원천징수영수증 제출</label>
+              <div class="input-wrap select-wrap">
+                <select id="nFiled">
+                  <option value="yes" selected>현 직장에 제출했다 (합산 정산)</option>
+                  <option value="no">제출하지 못했다 (따로 정산 → 5월 신고)</option>
+                </select>
+              </div>
+              <p class="group-hint">제출하지 않으면 현 직장은 현 직장 소득만 정산하고, 두 직장 소득은 다음 해 5월 종합소득세로 합산 신고합니다.</p>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="card" style="margin-top:18px">
+        <div class="card-head">
+          <h2>예시: 같은 총급여라도 합산하면 달라집니다</h2>
+          <p>부양가족 1명, 전 직장은 본인 기본공제만 적용한 약식 정산을 가정했습니다.</p>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="sr-only">이직자 소득 합산 여부에 따른 세금 비교</caption>
+              <thead>
+                <tr><th scope="col">전 직장 + 현 직장</th><th scope="col">합산 결정세액<br><span style="font-weight:500">지방세 포함</span></th><th scope="col">따로 정산한 세금 합계</th><th scope="col">5월 추가납부 예상</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="k">2,000만 + 2,400만</td><td>2,554,750원</td><td>379,280원</td><td><b>2,175,470원</b></td></tr>
+                <tr><td class="k">3,000만 + 3,000만</td><td>5,046,250원</td><td>1,272,425원</td><td><b>3,773,825원</b></td></tr>
+                <tr><td class="k">4,000만 + 4,000만</td><td>9,669,000원</td><td>4,182,200원</td><td><b>5,486,800원</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="group-hint" style="margin-top:10px">두 직장에서 각각 기본공제·근로소득세액공제를 받으면 세금이 나뉘어 낮아 보이지만, 실제로는 두 소득을 합친 누진세율로 다시 계산해야 합니다. 그래서 5월에 차액을 내게 됩니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="result" aria-label="계산 결과">
+      <div class="result-card" id="midCard">
+        <div class="result-top">
+          <div class="result-label" id="nLabel">합산 정산 결과</div>
+          <div class="result-amount num" id="nAmount">0<span class="won-sign">원</span></div>
+          <div class="result-sub" id="nSub">전 직장 + 현 직장 합산</div>
+          <div class="result-note" id="nNote">기납부세액을 넣으면 환급액이 표시됩니다.</div>
+        </div>
+        <div class="result-body">
+          <dl class="breakdown">
+            <div class="brow"><dt>합산 총급여</dt><dd class="v" id="nbGross">0</dd></div>
+            <div class="brow"><dt>근로소득공제</dt><dd class="v minus" id="nbWork">-</dd></div>
+            <div class="brow"><dt>기본공제</dt><dd class="v minus" id="nbPersonal">-</dd></div>
+            <div class="brow"><dt>과세표준</dt><dd class="v" id="nbBase">0</dd></div>
+            <div class="brow"><dt>산출세액</dt><dd class="v" id="nbGrossTax">0</dd></div>
+            <div class="brow"><dt>세액공제 합계</dt><dd class="v minus" id="nbCredit">-</dd></div>
+            <div class="brow total"><dt>결정세액</dt><dd class="v" id="nbFinal">0</dd></div>
+            <div class="brow"><dt>지방소득세 (10%)</dt><dd class="v" id="nbLocal">0</dd></div>
+            <div class="brow"><dt>기납부세액 합계</dt><dd class="v muted" id="nbPaid">미입력</dd></div>
+          </dl>
+          <div class="tip" id="nTip">숫자를 바꾸면 바로 갱신됩니다.</div>
+        </div>
+      </div>
+
+      <div class="result-card is-plus" id="mayCard" style="margin-top:18px">
+        <div class="result-top">
+          <div class="result-label">합산하지 않았다면 (5월)</div>
+          <div class="result-amount num" id="mayAmount">0<span class="won-sign">원</span></div>
+          <div class="result-sub" id="maySub">종합소득세 추가납부 예상</div>
+          <div class="result-note" id="mayNote">따로 정산한 뒤 5월에 합산 신고하는 경우입니다.</div>
+        </div>
+        <div class="result-body">
+          <dl class="breakdown">
+            <div class="brow"><dt>현 직장만 정산한 세금</dt><dd class="v" id="mb2Cur">0</dd></div>
+            <div class="brow"><dt>전 직장 약식 정산 세금</dt><dd class="v" id="mb2Prev">0</dd></div>
+            <div class="brow"><dt>따로 낸 세금 합계</dt><dd class="v" id="mb2Sep">0</dd></div>
+            <div class="brow"><dt>합산해야 할 세금</dt><dd class="v" id="mb2Comb">0</dd></div>
+            <div class="brow total"><dt>5월 추가납부</dt><dd class="v" id="mb2Diff">0</dd></div>
+          </dl>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>정산하는 곳은 세 가지 경우로 갈립니다</h2>
+        <p>내 상황이 어디에 해당하는지 먼저 확인하세요.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption class="sr-only">중도입사·이직·중도퇴사 정산 방법</caption>
+        <thead>
+          <tr><th scope="col">상황</th><th scope="col">정산 방법</th><th scope="col">내가 할 일</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">중도입사 (첫 취업)</td><td>12월 말 근무지에서 입사 후 급여만으로 정산</td><td>입사 후 지출분만 간소화 자료에서 골라 제출</td></tr>
+          <tr><td class="k">이직 (전 직장 있음)</td><td>현 직장이 전 직장 소득까지 합산 (§138)</td><td>전 직장 원천징수영수증을 현 직장에 제출</td></tr>
+          <tr><td class="k">중도퇴사</td><td>퇴직하는 달 급여 지급 시 약식 정산 (§137)</td><td>퇴직 후 5월에 빠진 공제를 직접 신고</td></tr>
+          <tr><td class="k">두 곳 동시 근무</td><td>주된 근무지에서 종된 근무지 소득 합산 (§137의2)</td><td>종된 근무지 영수증을 주된 근무지에 제출</td></tr>
+          <tr><td class="k">합산을 못 한 경우</td><td>다음 해 5월 종합소득세 확정신고</td><td>두 직장 소득을 합산해 직접 신고·납부</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2>공제마다 인정되는 기간이 다릅니다</h2>
+        <p>중도입사자가 가장 많이 놓치는 부분입니다.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption class="sr-only">중도입사자 공제 항목별 인정 기간</caption>
+        <thead>
+          <tr><th scope="col">공제 항목</th><th scope="col">중도입사자 처리</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">기본공제 (본인·부양가족)</td><td>1명당 연 150만원 그대로</td></tr>
+          <tr><td class="k">신용카드 등 사용액</td><td>근무기간 사용분만</td></tr>
+          <tr><td class="k">의료비·교육비·보장성보험료</td><td>근무기간 지출분만</td></tr>
+          <tr><td class="k">주택자금·주택마련저축</td><td>근무기간 지급분만</td></tr>
+          <tr><td class="k">기부금</td><td>연간 납부액 전체 (기간 제한 없음)</td></tr>
+          <tr><td class="k">국민연금·연금저축·IRP</td><td>연간 납입액 전체 (기간 제한 없음)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip" style="margin-top:14px">
+      <b>간소화 자료는 1년치로 보입니다.</b> 입사 전에 쓴 카드·병원비도 조회되지만 공제 대상은 아닙니다. 회사에 제출할 때 근무한 달만 골라야 나중에 과다공제로 가산세를 물지 않습니다. 휴직 기간은 근로기간에 포함됩니다.
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head"><div><h2>자주 묻는 질문</h2><p>이직·중도입사에서 가장 많이 묻는 것.</p></div></div>
+    <div class="faq">
+      <details open>
+        <summary>중도입사자도 연말정산을 받나요?</summary>
+        <div class="answer"><p>받습니다. 12월 31일 현재 재직 중인 회사가 연말정산을 합니다. 다만 총급여는 입사한 달부터 12월까지 받은 급여이고, 카드·의료비·교육비·보장성보험료 공제는 실제 근무한 기간에 쓴 금액만 인정됩니다.</p></div>
+      </details>
+      <details>
+        <summary>이직하면 전 직장 소득을 꼭 합산해야 하나요?</summary>
+        <div class="answer"><p>네. 연도 중에 퇴직하고 재취직했다면 12월 말 근무지에서 전 직장 근로소득을 합산해 연말정산합니다(소득세법 제138조). 전 직장의 근로소득 원천징수영수증을 현 직장에 제출해야 하며, 합산하지 않고 각각 정산하면 다음 해 5월 종합소득세로 직접 신고해야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>전 직장 원천징수영수증은 어디서 받나요?</summary>
+        <div class="answer"><p>전 직장에 요청해 발급받거나, 회사가 근로소득 지급명세서를 제출했다면 홈택스에서 조회할 수 있습니다. 홈택스 → 나의 홈택스 → 나의 소득·연말정산 → 지급명세서 등 조회에서 확인합니다. 퇴직자의 원천징수영수증은 퇴직한 달 급여 지급일의 다음 달 말일까지 교부해야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>합산하지 않으면 가산세가 붙나요?</summary>
+        <div class="answer"><p>각 직장에서 따로 정산한 뒤 5월 종합소득세 신고를 하지 않으면 과소신고가 되어 본세와 함께 무신고·과소신고 가산세, 납부지연 가산세가 붙을 수 있습니다. 합산 신고를 했다면 추가로 낼 세금만 내면 됩니다.</p></div>
+      </details>
+      <details>
+        <summary>중도입사자는 어떤 공제가 줄어드나요?</summary>
+        <div class="answer"><p>신용카드 등 사용액, 의료비·교육비·보장성보험료, 주택자금·주택마련저축 공제는 근무기간에 쓴 금액만 인정됩니다. 반면 기본공제는 1년치를 그대로 받고, 기부금·국민연금·연금저축은 근무기간과 관계없이 연간 납입액으로 공제합니다.</p></div>
+      </details>
+      <details>
+        <summary>쉬던 기간에 쓴 카드값은 어떻게 되나요?</summary>
+        <div class="answer"><p>전 직장과 현 직장 사이에 쉬던 기간에 쓴 카드·병원비는 공제되지 않습니다. 국세청 간소화 자료에는 1년치가 보이므로, 근무한 달만 골라 제출해야 과다공제를 피할 수 있습니다. 휴직 기간은 근로기간에 포함됩니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head"><div><h2>함께 보면 좋은 계산기</h2></div></div>
+    <div class="promo-grid">
+      <a class="promo" href="index.html">
+        <span class="promo-tag">연말정산 전체</span>
+        <h3>환급액 한 번에 계산</h3>
+        <p>카드·월세·연금을 합쳐 최종 환급액을 계산합니다.</p>
+        <span class="go">연말정산 계산기 →</span>
+      </a>
+      <a class="promo" href="yearend-refund-calculator.html">
+        <span class="promo-tag">13월의 월급</span>
+        <h3>환급금은 언제 들어오나</h3>
+        <p>중도퇴사·이직 때 누가 언제 정산하는지 정리했습니다.</p>
+        <span class="go">환급금 계산 →</span>
+      </a>
+      <a class="promo" href="severance-unemployment-calculator.html">
+        <span class="promo-tag">퇴사 · 실업급여</span>
+        <h3>퇴직금·실업급여 계산</h3>
+        <p>퇴직금 세후 실수령과 구직급여 소정급여일수를 계산합니다.</p>
+        <span class="go">퇴직금 계산 →</span>
+      </a>
+      <a class="promo" href="salary-5000-yearend.html">
+        <span class="promo-tag">총급여 5,000만</span>
+        <h3>5,000만원 연말정산</h3>
+        <p>카드·월세·연금 조합별 환급액을 비교합니다.</p>
+        <span class="go">5,000만 시뮬레이션 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-block" id="sources">
+    <div class="section-head"><div><h2>계산 근거와 출처</h2><p>확인일 2026년 12월 9일.</p></div></div>
+    <div class="card"><div class="card-body">
+      <p><b>소득세법</b> 제137조(근로소득 연말정산), 제137조의2(두 곳 이상 근무), 제138조(재취직자), 제143조(원천징수영수증) — <a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">law.go.kr</a></p>
+      <p style="margin-bottom:0"><b>국세청</b> 연말정산 종합 안내 — 중도취업·중도퇴사자의 근로제공기간 공제 기준 — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874&amp;mi=2304" target="_blank" rel="noopener">nts.go.kr</a></p>
+    </div></div>
+  </section>
+
+  <footer class="page-foot">
+    <div class="foot-links">
+      <a href="index.html">연말정산 계산기</a>
+      <a href="yearend-refund-calculator.html">13월의 월급</a>
+      <a href="medical-expense-deduction.html">의료비 공제</a>
+      <a href="card-deduction-calculator.html">카드 소득공제</a>
+      <a href="severance-unemployment-calculator.html">퇴직금·실업급여</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="https://rulecalc.io/">전체 무료 도구</a>
+    </div>
+    <div class="disclaimer">
+      <b>면책 안내</b> · 모의 계산용 참고 자료입니다. 전 직장은 본인 기본공제만 적용한 약식 정산을, 현 직장은 입력한 부양가족을 반영한 정산을 가정했습니다. 실제 금액은 두 회사의 정산 방식과 5월 신고 결과에 따라 달라집니다.
+    </div>
+    <p style="margin-top:14px">© 2026 세금체크 KR · 기준 세법 확인 2026년 12월 · 100% 브라우저 로컬 계산</p>
+    <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
+  </footer>
+</main>
+
+<div class="mobile-summary" role="status">
+  <div>
+    <div class="ms-label" id="msLabel">합산 정산 결과</div>
+    <div class="ms-value" id="msValue">0원</div>
+  </div>
+  <button class="ms-btn" type="button" onclick="document.querySelector('.result').scrollIntoView({behavior:'smooth',block:'start'})">내역 보기</button>
+</div>
+<div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+<script src="assets/js/tax-engine.js?v=20261209"></script>
+<script src="assets/js/common.js?v=20261209"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.TaxKR;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function read() {
+    return {
+      prevGross: UI.readMoney('nPrevGross'),
+      curGross: UI.readMoney('nCurGross'),
+      prevPaid: UI.readMoney('nPrevPaid'),
+      curPaid: UI.readMoney('nCurPaid'),
+      dep: Number($('nDep').value) || 0,
+      child: Number($('nChild').value) || 0,
+      filed: $('nFiled').value === 'yes'
+    };
+  }
+
+  function neg(v) { var n = Math.round(Number(v) || 0); return n > 0 ? '-' + UI.fmt(n) + '원' : '0원'; }
+
+  function render() {
+    var i = read();
+    var combined = E.yearend({ gross: i.prevGross + i.curGross, paidTax: i.prevPaid + i.curPaid, dependents: i.dep, children: i.child });
+    var cur = E.yearend({ gross: i.curGross, paidTax: i.curPaid, dependents: i.dep, children: i.child });
+    var prev = E.yearend({ gross: i.prevGross, paidTax: i.prevPaid, dependents: 0, children: 0 });
+
+    var combTotal = combined.finalTax + combined.localTax;
+    var curTotal = cur.finalTax + cur.localTax;
+    var prevTotal = prev.finalTax + prev.localTax;
+    var paidSum = i.prevPaid + i.curPaid;
+
+    /* ---- 합산 정산 ---- */
+    var card = $('midCard');
+    card.classList.remove('is-plus', 'is-zero');
+    if (paidSum <= 0) {
+      UI.setText('nLabel', '합산 결정세액 (소득세+지방세)');
+      $('nAmount').innerHTML = UI.fmt(combTotal) + '<span class="won-sign">원</span>';
+      UI.setText('nSub', '두 직장 소득을 합쳐 계산한 1년치 세금');
+      UI.setText('nNote', '기납부세액을 넣으면 환급액 또는 추가납부액으로 바뀝니다.');
+      UI.setMobileSummary('합산 결정세액', UI.fmt(combTotal) + '원', '');
+    } else if (paidSum - combTotal >= 0) {
+      UI.setText('nLabel', '합산 정산 시 환급액');
+      $('nAmount').innerHTML = UI.fmt(paidSum - combTotal) + '<span class="won-sign">원</span>';
+      UI.setText('nSub', '기납부 ' + UI.fmt(paidSum) + '원 − 결정세액 ' + UI.fmt(combTotal) + '원');
+      UI.setText('nNote', '전 직장 소득까지 합산해 정산하면 이 금액을 돌려받습니다.');
+      UI.setMobileSummary('합산 정산 환급', UI.fmt(paidSum - combTotal) + '원', 'plus');
+    } else {
+      card.classList.add('is-plus');
+      UI.setText('nLabel', '합산 정산 시 추가납부');
+      $('nAmount').innerHTML = UI.fmt(combTotal - paidSum) + '<span class="won-sign">원</span>';
+      UI.setText('nSub', '결정세액 ' + UI.fmt(combTotal) + '원 − 기납부 ' + UI.fmt(paidSum) + '원');
+      UI.setText('nNote', '합산하면 두 직장에서 나눠 받은 공제가 정리되어 더 낼 수 있습니다.');
+      UI.setMobileSummary('합산 시 추가납부', UI.fmt(combTotal - paidSum) + '원', 'minus');
+    }
+
+    UI.setText('nbGross', UI.fmt(combined.gross) + '원');
+    UI.setText('nbWork', neg(combined.workDeduction));
+    UI.setText('nbPersonal', neg(combined.deductions.personal));
+    UI.setText('nbBase', UI.fmt(combined.taxBase) + '원');
+    UI.setText('nbGrossTax', UI.fmt(combined.grossTax) + '원');
+    UI.setText('nbCredit', neg(combined.credits.total));
+    UI.setText('nbFinal', UI.fmt(combined.finalTax) + '원');
+    UI.setText('nbLocal', UI.fmt(combined.localTax) + '원');
+    UI.setText('nbPaid', paidSum > 0 ? UI.fmt(paidSum) + '원' : '미입력');
+
+    /* ---- 5월 추가납부 ---- */
+    var sepTotal = curTotal + prevTotal;
+    var diff = combTotal - sepTotal;
+    var may = $('mayCard');
+    may.classList.remove('is-plus', 'is-zero');
+    if (i.filed) {
+      $('mayAmount').innerHTML = '0<span class="won-sign">원</span>';
+      UI.setText('maySub', '전 직장 영수증을 제출했으므로 5월 신고 없음');
+      UI.setText('mayNote', '합산 정산이 끝났습니다. 따로 신고할 필요가 없습니다.');
+    } else if (diff >= 0) {
+      may.classList.add('is-plus');
+      $('mayAmount').innerHTML = UI.fmt(diff) + '<span class="won-sign">원</span>';
+      UI.setText('maySub', '합산 세금 − 따로 낸 세금');
+      UI.setText('mayNote', '5월 종합소득세 신고 때 추가로 납니다.');
+    } else {
+      $('mayAmount').innerHTML = UI.fmt(-diff) + '<span class="won-sign">원</span>';
+      UI.setText('maySub', '5월 신고 시 돌려받을 금액');
+      UI.setText('mayNote', '따로 낸 세금이 더 많아 5월에 환급받습니다.');
+    }
+    UI.setText('mb2Cur', UI.fmt(curTotal) + '원');
+    UI.setText('mb2Prev', UI.fmt(prevTotal) + '원');
+    UI.setText('mb2Sep', UI.fmt(sepTotal) + '원');
+    UI.setText('mb2Comb', UI.fmt(combTotal) + '원');
+    UI.setText('mb2Diff', UI.fmt(Math.abs(diff)) + '원' + (diff < 0 ? ' 환급' : ''));
+
+    var tips = [];
+    if (!i.filed && i.prevGross > 0) tips.push('전 직장 원천징수영수증을 현 직장에 내면 5월에 따로 신고하지 않아도 됩니다.');
+    if (i.prevGross > 0) tips.push('전 직장 소득을 합산하면 누진세율이 올라가 추가납부가 생길 수 있습니다. 미리 계산해 두면 5월에 대비할 수 있습니다.');
+    if (i.curGross <= 0) tips.push('현 직장 총급여를 넣어 주세요.');
+    $('nTip').innerHTML = tips.slice(0, 3).map(function (t) { return '• ' + t; }).join('<br>') || '숫자를 바꾸면 바로 갱신됩니다.';
+    UI.announce('합산 결정세액 ' + UI.fmt(combTotal) + '원');
+  }
+
+  var timer = null;
+  function schedule() { clearTimeout(timer); timer = setTimeout(render, 120); }
+
+  function preset(kind) {
+    ['nPrevGross', 'nCurGross', 'nPrevPaid', 'nCurPaid'].forEach(function (id) { UI.setMoney(id, 0); });
+    $('nDep').value = '1';
+    $('nChild').value = '0';
+    $('nFiled').value = 'no';
+    if (kind === 'a') {
+      UI.setMoney('nPrevGross', 20000000);
+      UI.setMoney('nCurGross', 24000000);
+      UI.setMoney('nPrevPaid', E.yearend({ gross: 20000000 }).finalTax);
+      UI.setMoney('nCurPaid', E.yearend({ gross: 24000000, dependents: 1 }).finalTax);
+    } else if (kind === 'b') {
+      UI.setMoney('nPrevGross', 30000000);
+      UI.setMoney('nCurGross', 30000000);
+      UI.setMoney('nPrevPaid', E.yearend({ gross: 30000000 }).finalTax);
+      UI.setMoney('nCurPaid', E.yearend({ gross: 30000000, dependents: 1 }).finalTax);
+    }
+    render();
+  }
+
+  UI.onReady(function () {
+    UI.initMoneyInputs(document);
+    ['nPrevGross', 'nCurGross', 'nPrevPaid', 'nCurPaid'].forEach(function (id) {
+      $(id).addEventListener('input', schedule);
+    });
+    ['nDep', 'nChild', 'nFiled'].forEach(function (id) { $(id).addEventListener('change', render); });
+    document.querySelectorAll('[data-example]').forEach(function (btn) {
+      btn.addEventListener('click', function () { preset(btn.getAttribute('data-example')); });
+    });
+    render();
+  });
+})();
+</script>
+<script src="https://rulecalc.io/report-share.js" data-lang="ko"></script>
+<script src="https://rulecalc.io/url-state.js" defer></script>
+</body>
+</html>
