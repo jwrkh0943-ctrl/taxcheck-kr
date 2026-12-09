@@ -461,19 +461,19 @@
     var diff = combTotal - sepTotal;
     var may = $('mayCard');
     may.classList.remove('is-plus', 'is-zero');
-    if (i.filed) {
-      $('mayAmount').innerHTML = '0<span class="won-sign">원</span>';
-      UI.setText('maySub', '전 직장 영수증을 제출했으므로 5월 신고 없음');
-      UI.setText('mayNote', '합산 정산이 끝났습니다. 따로 신고할 필요가 없습니다.');
-    } else if (diff >= 0) {
+    if (diff >= 0) {
       may.classList.add('is-plus');
       $('mayAmount').innerHTML = UI.fmt(diff) + '<span class="won-sign">원</span>';
       UI.setText('maySub', '합산 세금 − 따로 낸 세금');
-      UI.setText('mayNote', '5월 종합소득세 신고 때 추가로 납니다.');
+      UI.setText('mayNote', i.filed
+        ? '전 직장 영수증을 제출했다면 이 금액은 5월에 따로 나오지 않습니다.'
+        : '5월 종합소득세 신고 때 추가로 냅니다.');
     } else {
       $('mayAmount').innerHTML = UI.fmt(-diff) + '<span class="won-sign">원</span>';
       UI.setText('maySub', '5월 신고 시 돌려받을 금액');
-      UI.setText('mayNote', '따로 낸 세금이 더 많아 5월에 환급받습니다.');
+      UI.setText('mayNote', i.filed
+        ? '합산 정산으로 이미 반영됐다면 5월에 따로 신고할 금액은 없습니다.'
+        : '따로 낸 세금이 더 많아 5월에 환급받습니다.');
     }
     UI.setText('mb2Cur', UI.fmt(curTotal) + '원');
     UI.setText('mb2Prev', UI.fmt(prevTotal) + '원');
