@@ -1,13 +1,16 @@
-/*! taxkr-share.js v1 — 세금체크 KR
- * 한 페이지에서 세 가지를 함께 처리합니다.
+/*! taxkr-share.js v2 — 세금체크 KR
+ * 한 페이지에서 네 가지를 함께 처리합니다.
  *   1) 입력값을 주소(쿼리)에 반영하고, 쿼리가 있으면 그 값으로 자동 계산
  *   2) '내 결과 링크 복사' 버튼
  *   3) '내 블로그에 이 계산기 넣기' — 임베드 코드 원클릭 복사
+ *   4) GA4 커스텀 이벤트 — share_result_link / copy_embed_code /
+ *      next_tool_click / calc_used (window.gtag 는 rulecalc.io/ga4.js 가 정의)
  *
  * 사용: 페이지 맨 끝에서
- *   <script src="assets/js/taxkr-share.js" data-page="yearend" defer></script>
+ *   <script src="taxkr-share.js" data-page="yearend" defer></script>
  *
- * 모든 값은 브라우저 안에서만 다뤄지고 어디에도 전송하지 않습니다.
+ * 입력값 자체는 브라우저 안에서만 다뤄지고 어디에도 전송하지 않습니다.
+ * GA4 로는 어떤 계산기에서 어떤 버튼을 눌렀는지(이벤트 이름·도구 이름·페이지 경로)만 보냅니다.
  */
 (function () {
   'use strict';
@@ -26,6 +29,127 @@
       'ubYear', 'ubAge', 'ubInsured', 'ubWage3', 'ubDays3', 'ubHours', 'ubReason',
       'ub180', 'ubDisabled', 'lvStart', 'lvEnd', 'lvMonthly', 'lvHours', 'lvEnt', 'lvUsed']
   }[PAGE] || [];
+
+  /* ---------- GA4 이벤트 ----------
+     ga4.js(https://rulecalc.io/ga4.js)가 window.dataLayer 를 만들고
+     window.gtag = function(){ dataLayer.push(arguments); } 를 정의합니다.
+     ga4.js 가 아직 실행되지 않은 순간에도 이벤트를 잃지 않도록,
+     gtag 가 없으면 gtag.js 가 읽는 dataLayer 에 같은 이벤트를 쌓아 둡니다. */
+  var TOOL = {
+    yearend: 'yearend',
+    salary: 'salary-net-pay',
+    severance: 'severance'
+  }[PAGE] || PAGE || 'taxcheck-kr';
+
+  /* 링크 대상 파일 → 도구 이름. 새 계산기가 생기면 여기에 한 줄만 더하면 됩니다. */
+  var TOOL_BY_FILE = {
+    'index': 'yearend',
+    'annual-salary-net-pay-calculator': 'salary-net-pay',
+    'severance-unemployment-calculator': 'severance',
+    'yearend-refund-calculator': 'yearend-refund',
+    'salary-5000-yearend': 'salary-5000',
+    'yearend-card-golden-ratio': 'card-ratio',
+    'yearend-tax-credit-guide': 'yearend-credit',
+    'card-deduction-calculator': 'card-deduction',
+    'medical-expense-deduction': 'medical-deduction',
+    'midyear-joiner-yearend': 'midyear-joiner',
+    'freelancer-bookkeeping-vs-expense-rate': 'bookkeeping-vs-rate',
+    '33-percent-refund-calculator': 'freelance-33',
+    'side-job': 'side-job',
+    'creator': 'creator-income',
+    'margin': 'margin',
+    'real-estate-tax-calculator': 'real-estate-tax',
+    'inheritance-gift-tax-calculator': 'inheritance-gift'
+  };
+
+  function track(name, params) {
+    var data = {}, k;
+    for (k in (params || {})) {
+      if (Object.prototype.hasOwnProperty.call(params, k)) { data[k] = params[k]; }
+    }
+    data.page_path = location.pathname;
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, data);
+        return true;
+      }
+      window.dataLayer = window.dataLayer || [];
+      var queued = { event: name };
+      for (k in data) {
+        if (Object.prototype.hasOwnProperty.call(data, k)) { queued[k] = data[k]; }
+      }
+      window.dataLayer.push(queued);
+      return true;
+    } catch (e) {
+      return false;   /* 추적 실패가 계산·복사 동작을 막지 않게 합니다 */
+    }
+  }
+
+  function toolNameFromLink(a) {
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#') { return ''; }
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return ''; }
+    var host = u.hostname.replace(/^www\./, '');
+    if (host !== location.hostname.replace(/^www\./, '')) { return host; }
+    var file = (u.pathname.split('/').pop() || 'index').replace(/\.html?$/i, '');
+    return TOOL_BY_FILE[file] || file || 'index';
+  }
+
+  function placementOf(a) {
+    if (a.closest('.chain-list')) { return 'next_chain'; }
+    if (a.closest('#nextActions') || a.closest('.next-list')) { return 'action_list'; }
+    if (a.closest('.promo-grid')) { return 'promo_grid'; }
+    return '';
+  }
+
+  /* 결과 아래 '이어서 볼 계산기'·'이 결과일 때 할 수 있는 것'·'함께 쓰면 좋은 계산기' 링크 */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || !a.closest) { return; }
+    var place = placementOf(a);
+    if (!place) { return; }
+    var to = toolNameFromLink(a);
+    if (!to || to === TOOL) { return; }
+    track('next_tool_click', { from_tool: TOOL, to_tool: to, placement: place });
+  }, true);
+
+  /* 계산기 사용(calc_used) — 입력이 멎고 1.5초 뒤 한 번,
+     같은 도구는 브라우저 세션당 한 번만 보냅니다. */
+  var CALC_WAIT = 1500;
+  var calcTimer = null;
+  var calcSent = false;
+  var suppressCalc = 0;
+
+  function calcSessionKey() { return 'taxkr_calc_used:' + TOOL; }
+  function calcAlreadySent() {
+    try { return sessionStorage.getItem(calcSessionKey()) === '1'; } catch (e) { return false; }
+  }
+  function markCalcSent() {
+    try { sessionStorage.setItem(calcSessionKey(), '1'); } catch (e) {}
+  }
+  function scheduleCalcUsed() {
+    if (calcSent || calcAlreadySent()) { return; }
+    clearTimeout(calcTimer);
+    calcTimer = setTimeout(function () {
+      if (calcSent) { return; }
+      calcSent = true;
+      markCalcSent();
+      track('calc_used', { tool_name: TOOL });
+    }, CALC_WAIT);
+  }
+  function onCalcInput(e) {
+    if (suppressCalc) { return; }
+    var el = e.target;
+    if (!el || !el.tagName) { return; }
+    var tag = el.tagName.toLowerCase();
+    if (tag !== 'input' && tag !== 'select' && tag !== 'textarea') { return; }
+    var host = document.getElementById('calc');
+    if (host && !host.contains(el)) { return; }
+    scheduleCalcUsed();
+  }
+  document.addEventListener('input', onCalcInput, true);
+  document.addEventListener('change', onCalcInput, true);
 
   if (!FIELDS.length) { return; }
 
@@ -147,6 +271,7 @@
     }
     applying = false;
     if (!changed) { return; }
+    suppressCalc++;   /* 주소에서 채운 값은 사용자가 만진 것이 아니므로 calc_used 에서 뺍니다 */
     for (i = 0; i < FIELDS.length; i++) {
       el = $(FIELDS[i]);
       if (!el) { continue; }
@@ -154,6 +279,7 @@
       fire(el, 'change');
       fire(el, 'moneychange');
     }
+    suppressCalc--;
   }
 
   /* ---------- 2·3) 복사 ---------- */
@@ -236,6 +362,7 @@
       if (btn.dataset.rcReady) { return; }
       btn.dataset.rcReady = '1';
       btn.addEventListener('click', function () {
+        track('share_result_link', { tool_name: TOOL });
         syncUrl();
         copyText(shareUrl()).then(function () {
           say(btn, '복사되었습니다');
@@ -250,6 +377,7 @@
       if (btn.dataset.rcReady) { return; }
       btn.dataset.rcReady = '1';
       btn.addEventListener('click', function () {
+        track('copy_embed_code', { tool_name: TOOL });
         copyText(embedCode()).then(function () {
           say(btn, '임베드 코드가 복사되었습니다');
         }).catch(function () {
@@ -273,8 +401,10 @@
   else { document.addEventListener('DOMContentLoaded', boot); }
 
   window.RCTaxKrShare = {
-    version: '1',
+    version: '2',
+    tool: TOOL,
     fields: FIELDS,
+    track: track,
     shareUrl: shareUrl,
     embedCode: embedCode,
     sync: syncUrl

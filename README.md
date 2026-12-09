@@ -50,6 +50,21 @@ assets/js/yearend.js  sidejob.js  creator.js  margin.js
 sitemap.xml  robots.txt
 ```
 
+## 분석(GA4)
+
+모든 페이지가 `https://rulecalc.io/ga4.js`(측정 ID `G-W654E98LBV`)를 실행합니다. `window.gtag`는 그 스크립트가 정의하므로, 이벤트는 항상 `typeof window.gtag === 'function'`을 확인한 뒤 보냅니다(`ga4.js`가 아직 안 돌았다면 `dataLayer`에 같은 형식으로 쌓아 둡니다).
+
+핵심 계산기 3종(`index.html`, `annual-salary-net-pay-calculator.html`, `severance-unemployment-calculator.html`)의 `taxkr-share.js`가 보내는 커스텀 이벤트:
+
+| 이벤트 | 시점 | 파라미터 |
+| --- | --- | --- |
+| `share_result_link` | '내 결과 링크 복사' 클릭 | `page_path`, `tool_name` |
+| `copy_embed_code` | '내 블로그에 이 계산기 넣기' 클릭 | `page_path`, `tool_name` |
+| `next_tool_click` | 결과 아래 '이어서 볼 계산기'·'이 결과일 때 할 수 있는 것'·'함께 쓰면 좋은 계산기' 링크 클릭 | `from_tool`, `to_tool`, `placement`, `page_path` |
+| `calc_used` | 계산기 입력이 멎고 1.5초 뒤, 같은 도구는 세션당 1회 | `tool_name`, `page_path` |
+
+도구 이름: `yearend`, `salary-net-pay`, `severance`(현재 페이지) / `yearend-refund`, `salary-5000`, `card-ratio`, `yearend-credit`, `card-deduction`, `medical-deduction`, `midyear-joiner`, `bookkeeping-vs-rate`, `freelance-33`, `side-job`, `creator-income`, `margin`, `real-estate-tax`, `inheritance-gift`(이동 대상). GA4에서 보고서로 쓰려면 관리자 화면의 맞춤 측정기준에 `tool_name`·`from_tool`·`to_tool`·`placement`를 등록하세요.
+
 ## 면책
 
 모의 계산용 참고 자료입니다. 의료비·교육비·기부금·보험료·주택자금 공제, 부양가족 소득요건, 세액감면은 반영하지 않습니다. 실제 신고·정산은 홈택스나 세무사 확인이 필요합니다.
