@@ -772,8 +772,10 @@
       var li = [];
       if (inp.nonTax < 200000) {
         var withFood = calc(inp.annual, Math.min(200000, Math.floor(inp.annual / 12)), inp.family, inp.children, inp.year);
-        li.push('지금 비과세액은 ' + won(inp.nonTax) + '입니다. 식대를 월 20만원까지 비과세로 받으면 월 실수령액이 약 <b>'
-          + won(Math.max(0, withFood.net - r.net)) + '</b> 늘어납니다. 급여명세서에서 식대가 과세로 잡혀 있는지 확인하세요.');
+        var foodGain = Math.max(0, withFood.net - r.net);
+        li.push(foodGain > 0
+          ? '지금 비과세액은 ' + won(inp.nonTax) + '입니다. 식대를 월 20만원까지 비과세로 받으면 월 실수령액이 약 <b>' + won(foodGain) + '</b> 늘어납니다. 급여명세서에서 식대가 과세로 잡혀 있는지 확인하세요.'
+          : '지금 조건에서는 소득세가 0원이라 식대를 더 비과세로 돌려도 월 실수령액은 그대로입니다. 4대보험료만 따로 줄어드는 경우가 있으니 급여명세서의 과세·비과세 표기를 확인해 두세요.');
       } else {
         li.push('식대 월 20만원이 비과세로 반영돼 4대보험·소득세 기준이 ' + won(inp.nonTax)
           + '만큼 낮아졌습니다. 회사가 식대를 연봉과 별도로 지급한다면 연봉에서 빼고 넣어야 실제와 맞습니다.');
@@ -781,8 +783,9 @@
       if (inp.family < 6) {
         var more = calc(inp.annual, inp.nonTax, inp.family + 1, inp.children, inp.year);
         var cut = (r.tax + r.local) - (more.tax + more.local);
-        li.push('부양가족을 1명 더 등록하면(공제대상가족 ' + (inp.family + 1) + '명) 월 소득세·지방세가 약 <b>'
-          + won(Math.max(0, cut)) + '</b> 줄어듭니다. 소득금액 100만원 이하 요건을 채우는 배우자·부모·자녀를 회사에 신고하세요.');
+        li.push(cut > 0
+          ? '부양가족을 1명 더 등록하면(공제대상가족 ' + (inp.family + 1) + '명) 월 소득세·지방세가 약 <b>' + won(cut) + '</b> 줄어듭니다. 소득금액 100만원 이하 요건을 채우는 배우자·부모·자녀를 회사에 신고하세요.'
+          : '지금은 간이세액표상 소득세가 0원이라 부양가족을 더 올려도 월 원천징수액은 줄지 않습니다. 대신 기본공제 1명당 150만원이 연말정산 과세표준을 낮춰 환급액을 늘립니다.');
       } else {
         li.push('공제대상가족 6명까지 반영됐습니다. 부모님을 모시면 경로우대 공제가 더해지므로 연말정산에서 한 번 더 확인하세요.');
       }
