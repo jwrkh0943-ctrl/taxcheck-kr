@@ -19,7 +19,96 @@
 <meta property="og:image" content="https://rulecalc.io/taxcheck-kr/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261206">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210">
+<style>
+  /* 자체 저장·공유 블록을 쓰므로 report-share의 중복 줄은 숨깁니다 */
+  .rs-inline, .rs-embed-row { display: none !important; }
+
+  /* ---------- 결론 먼저: 한 줄 요약 ---------- */
+  .answer-first {
+    margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-soft) 88%, #fff), var(--card));
+    border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--line));
+    border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  html[data-theme="dark"] .answer-first { background: linear-gradient(135deg, var(--brand-soft), var(--card)); }
+  .answer-first .af-tag {
+    flex: 0 0 auto; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: var(--brand);
+    background: var(--card); border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--line));
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .answer-first .af-text {
+    flex: 1 1 320px; min-width: 0; margin: 0; font-size: 15px; font-weight: 750;
+    letter-spacing: -.02em; line-height: 1.5; color: var(--text);
+  }
+  .answer-first .af-text b { color: var(--brand); font-variant-numeric: tabular-nums; }
+  .answer-first .af-note { flex: 1 1 100%; margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 560px) {
+    .answer-first { padding: 12px 14px; }
+    .answer-first .af-text { font-size: 14px; }
+  }
+
+  /* ---------- 결과 저장·공유 ---------- */
+  .shareblock {
+    margin-top: 18px; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .shareblock h2 { font-size: 15.5px; letter-spacing: -.02em; }
+  .shareblock .sb-lede { margin-top: 4px; font-size: 12.8px; color: var(--muted); line-height: 1.6; }
+  .share-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .share-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 11px 16px; border-radius: 11px; border: 1px solid var(--line-strong);
+    background: var(--card-2); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 750;
+    letter-spacing: -.01em; cursor: pointer;
+  }
+  .share-btn:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+  .share-btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .share-btn.primary:hover { background: var(--brand-dark); }
+  .share-feedback { margin-top: 9px; font-size: 12.5px; font-weight: 700; color: var(--mint); min-height: 1.2em; }
+  .share-feedback[data-tone="warn"] { color: var(--coral); }
+  .share-help { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ---------- 지금 할 수 있는 것 + 연관 계산기 ---------- */
+  .next-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+  @media (max-width: 860px) { .next-grid { grid-template-columns: minmax(0, 1fr); } }
+  .next-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow); }
+  .next-card h2 { font-size: 15.5px; letter-spacing: -.02em; }
+  .next-card .nc-lede { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .next-list { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .next-list li { position: relative; padding-left: 27px; font-size: 13px; color: var(--text-2); line-height: 1.64; }
+  .next-list li .n {
+    position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 7px;
+    background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 800;
+    display: grid; place-items: center;
+  }
+  .next-list b { color: var(--text); }
+  .next-list a { font-weight: 750; }
+  .chain-list { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .chain-list a {
+    display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--card-2); color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.45;
+  }
+  .chain-list a:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); text-decoration: none; }
+  .chain-list small { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+
+  /* ---------- 신뢰 정보 (E-E-A-T) ---------- */
+  .trustbox {
+    margin-top: 22px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--card-2); padding: 16px 18px; font-size: 12.8px; color: var(--text-2); line-height: 1.7;
+  }
+  .trustbox h2 { font-size: 14.5px; margin-bottom: 4px; letter-spacing: -.02em; }
+  .trustbox dl { margin: 8px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; }
+  .trustbox dt { font-weight: 750; color: var(--text); }
+  .trustbox dd { margin: 0; }
+  @media (max-width: 560px) {
+    .trustbox dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .trustbox dt { margin-top: 7px; }
+  }
+
+  /* 임베드(남의 사이트 안)에서는 저장·공유 버튼을 숨깁니다 */
+  html.rs-embed .shareblock { display: none !important; }
+</style>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
 .rate-table td, .rate-table th { white-space: nowrap; }
@@ -123,6 +212,12 @@
       <span class="pill">연봉 2,400만~2억</span>
       <span class="pill">연봉별 비교표</span>
     </div>
+
+    <div class="answer-first" id="answerFirst">
+      <span class="af-tag">한 줄 요약</span>
+      <p class="af-text" id="afText">연봉 5,000만원 · 부양가족 1명 기준, 월 실수령액은 <b>3,560,566원</b></p>
+      <p class="af-note" id="afNote">2027년 4대보험 요율(국민연금 5.0%·장기요양 건보료의 13.90%)과 2026년 간이세액표 기준 · 비과세 식대 20만원 반영. 값을 바꾸면 바로 다시 계산됩니다.</p>
+    </div>
   </section>
 
   <div class="layout">
@@ -214,12 +309,27 @@
         </div>
         <div class="card-body">
           <div class="table-wrap">
+            <!-- 검색엔진이 JS 없이 표를 읽도록 계산 엔진 값으로 정적 렌더링했습니다. 화면에서는 같은 값으로 다시 계산됩니다. -->
             <table class="data" id="salTable">
               <caption class="sr-only">연봉 2,400만원부터 2억원까지 월 실수령액과 공제 내역 비교</caption>
               <thead>
                 <tr><th scope="col">연봉</th><th scope="col">월 실수령</th><th scope="col">연 실수령</th><th scope="col">4대보험(월)</th><th scope="col">소득세+지방세(월)</th><th scope="col">공제율</th></tr>
               </thead>
-              <tbody></tbody>
+              <tbody>
+              <tr data-sal="24000000"><td class="k">2,400만원</td><td>1,803,477원</td><td>21,641,724원</td><td>179,903원</td><td>16,620원</td><td>9.8%</td></tr>
+              <tr data-sal="30000000"><td class="k">3,000만원</td><td>2,238,052원</td><td>26,856,624원</td><td>229,878원</td><td>32,070원</td><td>10.5%</td></tr>
+              <tr data-sal="40000000"><td class="k">4,000만원</td><td>2,927,103원</td><td>35,125,240원</td><td>313,150원</td><td>93,080원</td><td>12.2%</td></tr>
+              <tr data-sal="50000000" class="hi"><td class="k">5,000만원</td><td>3,560,566원</td><td>42,726,788원</td><td>396,421원</td><td>209,680원</td><td>14.5%</td></tr>
+              <tr data-sal="60000000"><td class="k">6,000만원</td><td>4,182,095원</td><td>50,185,140원</td><td>479,745원</td><td>338,160원</td><td>16.4%</td></tr>
+              <tr data-sal="70000000"><td class="k">7,000만원</td><td>4,805,656원</td><td>57,667,876원</td><td>563,017원</td><td>464,660원</td><td>17.6%</td></tr>
+              <tr data-sal="80000000"><td class="k">8,000만원</td><td>5,349,127원</td><td>64,189,520원</td><td>646,290원</td><td>671,250원</td><td>19.8%</td></tr>
+              <tr data-sal="90000000"><td class="k">9,000만원</td><td>5,925,077원</td><td>71,100,924원</td><td>694,113원</td><td>880,810원</td><td>21.0%</td></tr>
+              <tr data-sal="100000000"><td class="k">10,000만원</td><td>6,512,209원</td><td>78,146,512원</td><td>735,734원</td><td>1,085,390원</td><td>21.9%</td></tr>
+              <tr data-sal="120000000"><td class="k">12,000만원</td><td>7,594,199원</td><td>91,130,388원</td><td>818,981원</td><td>1,586,820원</td><td>24.1%</td></tr>
+              <tr data-sal="150000000"><td class="k">15,000만원</td><td>9,006,483원</td><td>108,077,796원</td><td>943,847원</td><td>2,549,670원</td><td>27.9%</td></tr>
+              <tr data-sal="200000000"><td class="k">20,000만원</td><td>11,313,188원</td><td>135,758,252원</td><td>1,151,959원</td><td>4,201,520원</td><td>32.1%</td></tr>
+              
+              </tbody>
             </table>
           </div>
           <p class="group-hint" style="margin-top:10px">공제율은 (4대보험 + 소득세 + 지방소득세) ÷ 연봉입니다. 국민연금은 2026년 7월~2027년 6월 기준소득월액 상한 659만원이 적용됩니다.</p>
@@ -276,6 +386,54 @@
       </div>
     </aside>
   </div>
+
+  <section class="shareblock" aria-label="이 결과 저장 및 공유">
+    <h2>이 결과, 링크로 저장하고 내 블로그에 붙이기</h2>
+    <p class="sb-lede">연봉·비과세액·부양가족 수가 주소에 그대로 담깁니다. 링크를 열면 내 조건 그대로 다시 계산됩니다.</p>
+    <div class="share-btns">
+      <button class="share-btn primary" type="button" data-rc-copy-link>내 결과 링크 복사</button>
+      <button class="share-btn" type="button" data-rc-copy-embed>내 블로그에 이 계산기 넣기</button>
+    </div>
+    <p class="share-feedback" role="status" aria-live="polite"></p>
+    <p class="share-help">임베드 코드는 <code>&lt;iframe&gt;</code>과 출처 표기 두 줄입니다. 티스토리·워드프레스는 HTML(코드) 블록에 붙여 넣으면 됩니다.</p>
+  </section>
+
+  <div class="next-grid">
+    <section class="next-card">
+      <h2>이 결과일 때 할 수 있는 것 3가지</h2>
+      <p class="nc-lede">월 실수령액을 조금이라도 올리는, 회사에 요청할 수 있는 항목입니다.</p>
+      <ul class="next-list" id="rxActions">
+        <li><span class="n">1</span>식대 월 20만원을 비과세로 받으면 4대보험료·소득세 기준이 함께 낮아져 월 7만~9만원 차이가 납니다.</li>
+        <li><span class="n">2</span>소득 요건을 채우는 배우자·부모·자녀는 부양가족으로 올리면 1명당 월 소득세가 줄어듭니다.</li>
+        <li><span class="n">3</span>여기 나온 원천징수액은 연말정산 전 가납분입니다. 카드·월세·연금까지 넣은 실제 환급액은 연말정산 계산기에서 확인하세요.</li>
+      </ul>
+    </section>
+    <section class="next-card">
+      <h2>이어서 볼 계산기</h2>
+      <p class="nc-lede">월급에서 한 번 더 계산해 볼 세 가지.</p>
+      <ul class="chain-list">
+        <li><a href="index.html">연말정산 예상 환급액 1분 계산<small>카드·월세·연금을 넣으면 돌려받을 금액이 나옵니다</small></a></li>
+        <li><a href="severance-unemployment-calculator.html">퇴직금·실업급여·연차수당 세후 실수령<small>이직·퇴사를 앞뒀다면 먼저 확인</small></a></li>
+        <li><a href="yearend-card-golden-ratio.html">12월 신용카드·체크카드 사용 비율 정하기<small>남은 급여로 환급을 최대로</small></a></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="trustbox" id="trust" aria-label="운영자와 계산 기준">
+    <h2>누가 만들었고, 무엇을 기준으로 계산했나</h2>
+    <dl>
+      <dt>운영자</dt>
+      <dd>아뜰리에랩 (대표 유기현) · 사업자등록번호 583-20-02461 · 통신판매업 신고 제2026-대전서구-1791호</dd>
+      <dt>계산 기준</dt>
+      <dd>2027년 4대보험 요율(국민연금 10%·건강보험 7.19%·장기요양 건보료의 13.90%·고용보험 1.8%)과 2026년 근로소득 간이세액표(소득세법 시행령 별표2, 2026.2.27. 개정).</dd>
+      <dt>오차 한계</dt>
+      <dd>4대보험료·소득세·지방소득세는 법령·고시 요율과 간이세액표 원값을 그대로 쓰고 원 미만만 버립니다. 다만 회사별 상여·수당 구성과 국민연금 기준소득월액이 다르면 급여명세서와 차이가 날 수 있습니다.</dd>
+      <dt>갱신 이력</dt>
+      <dd>2026.12.09 2027년 요율 확정 반영 · 2026.12.07 고용보험 2.0% 인상안(시행령 전) 미반영 명시</dd>
+      <dt>확인·문의</dt>
+      <dd><a href="about.html">사이트 소개와 계산 근거</a> · <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a></dd>
+    </dl>
+  </section>
 
   <section class="section-block">
     <div class="section-head">
@@ -446,7 +604,6 @@
       <b>면책 안내</b> · 모의 계산용 참고 자료입니다. 2027년 4대보험 요율(국민연금 10%·건강보험 7.19%·장기요양 0.9994%·고용보험 1.8%)과 2026년 근로소득 간이세액표(소득세법 시행령 별표2, 2026.2.27. 개정)를 반영했습니다. 2027년 간이세액표는 2027년 2월 고시 예정이라 그 전에는 2026년 표로 계산하며, 실제 공제액은 회사의 급여 구성·국민연금 기준소득월액·연말정산 공제에 따라 달라질 수 있습니다.
     </div>
     <p style="margin-top:14px">© 2026 세금체크 KR · 요율 확인 2026년 12월 9일 · 100% 브라우저 로컬 계산</p>
-  <p class="rc-shop" style="margin:16px 0 0;font:inherit;line-height:1.6;opacity:.9"><a href="https://link.coupang.com/a/i4QQfktvSC" target="_blank" rel="sponsored noopener" style="color:inherit">세금공부 책 보기</a><span style="opacity:.7"> · 쿠팡 파트너스</span></p>
   <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
 </footer>
 </main>
@@ -598,8 +755,44 @@
     $('lLtc').textContent = '장기요양 ' + RR.ltcL + '%';
     $('lEi').textContent = '고용보험 ' + RR.eiL + '%';
 
-    $('salAmount').innerHTML = UI.comma(Math.round(r.net)) + '<span class="won-sign">원</span>';
-    $('salSub').textContent = r.year + '년 요율 · 연봉 ' + manwon(inp.annual) + ' · 월 급여 ' + won(r.monthlyGross);
+    /* 결론 먼저: 한 줄 요약 */
+    var afT = $('afText');
+    if (afT) {
+      afT.innerHTML = '연봉 ' + manwon(inp.annual) + ' · 부양가족 ' + inp.family + '명(본인 포함) 기준, 월 실수령액은 <b>' + won(r.net) + '</b>';
+      var afN = $('afNote');
+      if (afN) {
+        afN.textContent = r.year + '년 요율 · 비과세 월 ' + won(inp.nonTax) + ' · 4대보험 ' + won(r.ins)
+          + ' + 소득세·지방세 ' + won(r.tax + r.local) + ' 공제 후 · 연 실수령액 ' + won(r.annualNet) + '.';
+      }
+    }
+
+    /* 이 결과일 때 할 수 있는 것 */
+    var actsEl = $('rxActions');
+    if (actsEl) {
+      var li = [];
+      if (inp.nonTax < 200000) {
+        var withFood = calc(inp.annual, Math.min(200000, Math.floor(inp.annual / 12)), inp.family, inp.children, inp.year);
+        li.push('지금 비과세액은 ' + won(inp.nonTax) + '입니다. 식대를 월 20만원까지 비과세로 받으면 월 실수령액이 약 <b>'
+          + won(Math.max(0, withFood.net - r.net)) + '</b> 늘어납니다. 급여명세서에서 식대가 과세로 잡혀 있는지 확인하세요.');
+      } else {
+        li.push('식대 월 20만원이 비과세로 반영돼 4대보험·소득세 기준이 ' + won(inp.nonTax)
+          + '만큼 낮아졌습니다. 회사가 식대를 연봉과 별도로 지급한다면 연봉에서 빼고 넣어야 실제와 맞습니다.');
+      }
+      if (inp.family < 6) {
+        var more = calc(inp.annual, inp.nonTax, inp.family + 1, inp.children, inp.year);
+        var cut = (r.tax + r.local) - (more.tax + more.local);
+        li.push('부양가족을 1명 더 등록하면(공제대상가족 ' + (inp.family + 1) + '명) 월 소득세·지방세가 약 <b>'
+          + won(Math.max(0, cut)) + '</b> 줄어듭니다. 소득금액 100만원 이하 요건을 채우는 배우자·부모·자녀를 회사에 신고하세요.');
+      } else {
+        li.push('공제대상가족 6명까지 반영됐습니다. 부모님을 모시면 경로우대 공제가 더해지므로 연말정산에서 한 번 더 확인하세요.');
+      }
+      li.push('여기서 나온 소득세는 매달 미리 떼는 가납분입니다. 카드·월세·연금을 넣은 실제 환급액은 <a href="index.html">연말정산 환급액 계산기</a>에서 확인하고 1~2월 정산에서 돌려받으세요.');
+      actsEl.innerHTML = li.map(function (t, i) {
+        return '<li><span class="n">' + (i + 1) + '</span>' + t + '</li>';
+      }).join('');
+    }
+
+    $('salAmount').innerHTML = UI.comma(Math.round(r.net)) + '<span class="won-sign">원</span>';    $('salSub').textContent = r.year + '년 요율 · 연봉 ' + manwon(inp.annual) + ' · 월 급여 ' + won(r.monthlyGross);
     $('salNote').textContent = '4대보험 ' + won(r.ins) + ' + 소득세·지방세 ' + won(r.tax + r.local) + ' 공제 후';
 
     $('rSalary').textContent = won(inp.annual);
@@ -678,6 +871,6 @@
 </script>
 <script src="https://rulecalc.io/report-share.js" data-lang="ko" data-cta-href="https://rulecalc.io/taxcheck-kr/" data-cta-label="연말정산 환급액 계산" data-cta-note="무료 계산기"></script>
 
-<script src="https://rulecalc.io/url-state.js" defer></script>
+<script src="assets/js/taxkr-share.js" data-page="salary" defer></script>
 </body>
 </html>
