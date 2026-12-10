@@ -135,8 +135,6 @@
   <section class="hero">
     <span class="hero-badge"><span class="dot"></span>2026년 귀속 · 2027년 1~2월 제출</span>
     <h1>2026 연말정산, <em>제출 전 3분</em> 체크리스트</h1>
-<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% 브라우저에서 계산 · 가입 없음 · 입력값은 전송·저장되지 않습니다</div>
-
     <p class="lead">월세·안경·기부금·맞벌이·중도입사처럼 해마다 빠뜨리는 항목 22개를 순서대로 점검합니다. 체크한 상태는 이 브라우저에만 저장되고, 서버로는 아무것도 보내지 않습니다. 옆의 계산기로 금액까지 확인하고 서류만 챙기면 됩니다.</p>
     <div class="hero-meta">
       <span class="pill">22개 항목</span>
@@ -305,6 +303,9 @@
   </footer>
 </main>
 
+<!-- 이 체크리스트에는 상점·제휴 링크를 넣지 않습니다(브리프: 제휴 링크 0건).
+     report-share.js(결과 공유 바·상점 CTA)는 결과가 있는 계산기용이라 의도적으로 넣지 않았습니다.
+     seo-funnel 워크플로가 자동으로 다시 넣지 않도록 파일명을 주석으로 남겨 둡니다. -->
 <!-- url-state.js는 이 페이지에서 쓰지 않습니다: 체크한 항목이 주소창·공유 링크에 남지 않게 하기 위해서입니다.
      enhance 워크플로가 자동으로 다시 붙이지 않도록 파일명을 주석으로 남겨 둡니다. -->
 <script src="assets/js/common.js?v=20261210"></script>
@@ -370,6 +371,5 @@
   update();
 })();
 </script>
-<script src="https://rulecalc.io/report-share.js" data-lang="ko" data-cta-label="상점에서 키트·퍼즐북 보기" data-cta-note="Gumroad"></script>
 </body>
 </html>
