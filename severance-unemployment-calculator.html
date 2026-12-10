@@ -670,7 +670,7 @@
           <dt>오차 한계</dt>
           <dd>법정 산식과 고시 금액을 그대로 쓰고 10원 미만만 절사합니다. 다만 상여·연차수당을 3개월 임금에 얼마나 넣었는지, 회사 취업규칙의 연차 규정, 관할 고용센터의 이직 사유 판단에 따라 실제 지급액이 달라질 수 있습니다.</dd>
           <dt>갱신 이력</dt>
-          <dd>2026.12.09 2027년 구직급여 하한 68,480원·최저임금 10,700원 반영 · 2026.12.07 2026년 기준 문구 정리</dd>
+          <dd>2026.12.11 근속연수를 만 근속기간(달력) 기준으로 교정 · 2026.12.09 2027년 구직급여 하한 68,480원·최저임금 10,700원 반영 · 2026.12.07 2026년 기준 문구 정리</dd>
           <dt>확인·문의</dt>
           <dd><a href="about.html">사이트 소개와 계산 근거</a> · <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a></dd>
         </dl>
@@ -752,22 +752,37 @@
     return { days: days, avg: avg, usualDaily: usualDaily, used: used, pay: pay, avgApplied: avg >= usualDaily };
   }
 
-  /* 퇴직소득세: 근속연수공제 → 12배 환산 → 환산급여공제 → 기본세율 → 근속연수 */
-  function retirementTax(pay, days) {
-    var years = Math.max(1, Math.ceil(Math.max(0, days) / 365));
+  /* 근속연수: 만 근속기간의 연수. 1년 미만의 기간이 있으면 1년으로 본다(소득세법 제48조).
+     365일로 나누면 윤년 때문에 정확히 N년 근무가 N+1년으로 올라가므로 달력 기준으로 센다. */
+  function tenureYears(startStr, endStr) {
+    function p(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; }
+    var s = p(startStr), e = p(endStr);
+    if (s === null || e === null || e < s) { return 0; }
+    var x = new Date(s), y = new Date(e + 86400000); /* 퇴사일도 재직일이므로 다음 날을 기산점으로 */
+    var months = (y.getUTCFullYear() - x.getUTCFullYear()) * 12 + (y.getUTCMonth() - x.getUTCMonth());
+    if (y.getUTCDate() < x.getUTCDate()) { months -= 1; }
+    var extra = (y.getUTCDate() !== x.getUTCDate());
+    var full = Math.floor(months / 12);
+    return Math.max(1, (extra || (months % 12) !== 0) ? full + 1 : full);
+  }
+
+  /* 퇴직소득세: 근속연수공제 → 12배 환산 → 환산급여공제 → 기본세율 → ÷12 × 근속연수 */
+  function retirementTax(pay, days, yearsIn) {
+    var years = (yearsIn > 0) ? Math.floor(yearsIn) : Math.max(1, Math.ceil(Math.max(0, days) / 365));
     var ded;
     if (years <= 5) { ded = 1000000 * years; }
     else if (years <= 10) { ded = 5000000 + 2000000 * (years - 5); }
     else if (years <= 20) { ded = 15000000 + 2500000 * (years - 10); }
     else { ded = 40000000 + 3000000 * (years - 20); }
+    ded = Math.min(ded, Math.max(0, pay)); /* 퇴직소득금액이 공제액보다 적으면 퇴직소득금액까지(소득세법 제48조 ②) */
     var afterDed = Math.max(0, pay - ded);
     var conv = afterDed * 12 / years;
-    var convDed;
-    if (conv <= 8000000) { convDed = conv; }
-    else if (conv <= 70000000) { convDed = 8000000 + (conv - 8000000) * 0.6; }
-    else if (conv <= 100000000) { convDed = 45200000 + (conv - 70000000) * 0.55; }
-    else if (conv <= 300000000) { convDed = 61700000 + (conv - 100000000) * 0.45; }
-    else { convDed = 151700000 + (conv - 300000000) * 0.35; }
+    var convDed, convDedNote;
+    if (conv <= 8000000) { convDed = conv; convDedNote = '환산급여 전액'; }
+    else if (conv <= 70000000) { convDed = 8000000 + (conv - 8000000) * 0.6; convDedNote = '800만 + 초과분×60%'; }
+    else if (conv <= 100000000) { convDed = 45200000 + (conv - 70000000) * 0.55; convDedNote = '4,520만 + 초과분×55%'; }
+    else if (conv <= 300000000) { convDed = 61700000 + (conv - 100000000) * 0.45; convDedNote = '6,170만 + 초과분×45%'; }
+    else { convDed = 151700000 + (conv - 300000000) * 0.35; convDedNote = '1억5,170만 + 초과분×35%'; }
     var taxBase = Math.max(0, conv - convDed);
     var convTax = baseTax(taxBase);
     var raw = convTax * years / 12;
@@ -775,7 +790,7 @@
     var localTax = Math.floor(incomeTax * LOCAL_RATE / 10) * 10;
     return {
       years: years, ded: Math.floor(ded), afterDed: Math.floor(afterDed), conv: Math.floor(conv),
-      convDed: Math.floor(convDed), taxBase: Math.floor(taxBase), convTax: Math.floor(convTax),
+      convDed: Math.floor(convDed), convDedNote: convDedNote, taxBase: Math.floor(taxBase), convTax: Math.floor(convTax),
       incomeTax: incomeTax, localTax: localTax, total: incomeTax + localTax
     };
   }
@@ -829,7 +844,7 @@
       usualMonthly: readMoney('svUsual'),
       hours: 8
     });
-    var tx = retirementTax(sv.pay, days);
+    var tx = retirementTax(sv.pay, days, tenureYears($('svStart').value, $('svEnd').value));
     var net = Math.max(0, sv.pay - tx.total);
 
     $('svDays').textContent = fmt(sv.days) + '일';
@@ -843,14 +858,14 @@
     $('svSub').textContent = '퇴직금 ' + UI.manUnit(sv.pay) + ' · 퇴직소득세 ' + UI.manUnit(tx.total);
 
     $('svSteps').innerHTML =
-      '<li><span>근속연수 (1년 미만 올림)</span><b>' + tx.years + '년</b></li>' +
+      '<li><span>근속연수 (1년 미만은 1년)</span><b>' + tx.years + '년</b></li>' +
       '<li><span>근속연수공제</span><b>' + won(tx.ded) + '</b></li>' +
       '<li><span>과세대상 퇴직소득</span><b>' + won(tx.afterDed) + '</b></li>' +
       '<li><span>환산급여 (×12 ÷ 근속연수)</span><b>' + won(tx.conv) + '</b></li>' +
-      '<li><span>환산급여공제</span><b>' + won(tx.convDed) + '</b></li>' +
+      '<li><span>환산급여공제 (' + tx.convDedNote + ')</span><b>' + won(tx.convDed) + '</b></li>' +
       '<li><span>과세표준</span><b>' + won(tx.taxBase) + '</b></li>' +
       '<li><span>환산산출세액 (기본세율)</span><b>' + won(tx.convTax) + '</b></li>' +
-      '<li><span>퇴직소득세 (10원 미만 절사)</span><b>' + won(tx.incomeTax) + '</b></li>' +
+      '<li><span>퇴직소득세 (÷12 × ' + tx.years + '년, 10원 미만 절사)</span><b>' + won(tx.incomeTax) + '</b></li>' +
       '<li><span>지방소득세 10%</span><b>' + won(tx.localTax) + '</b></li>';
 
     $('svNote').textContent = '일시금으로 받으면 위 퇴직소득세와 지방소득세가 원천징수되고, IRP로 이전하면 55세 이후 연금 수령 때까지 과세가 미뤄집니다.';
@@ -1056,7 +1071,7 @@
   })();
 
   window.__exit = {
-    severance: severance, retirementTax: retirementTax, benefit: benefit,
+    severance: severance, retirementTax: retirementTax, tenureYears: tenureYears, benefit: benefit,
     benefitDays: benefitDays, leaveEntitlement: leaveEntitlement, dayDiff: dayDiff
   };
 
