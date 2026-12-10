@@ -110,6 +110,18 @@
     .trustbox dt { margin-top: 7px; }
   }
 
+  /* ---------- 서류 체크리스트 바로가기 (상단) ---------- */
+  .hub-quick { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+  .hub-quick a {
+    flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 9px;
+    background: var(--card); border: 1px solid color-mix(in srgb, var(--brand) 26%, var(--line));
+    border-radius: 12px; padding: 11px 14px; box-shadow: var(--shadow);
+    font-size: 13.5px; font-weight: 750; letter-spacing: -.01em; color: var(--text); text-decoration: none;
+  }
+  .hub-quick a:hover { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); text-decoration: none; }
+  .hub-quick a small { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+  .hub-quick a span.ic { flex: 0 0 auto; font-size: 16px; }
+
   /* 임베드(남의 사이트 안)에서는 저장·공유 버튼을 숨깁니다 */
   html.rs-embed .shareblock { display: none !important; }
 </style>
@@ -174,6 +186,11 @@
       <span class="af-tag">한 줄 요약</span>
       <p class="af-text" id="afText">총급여 4,800만원 · 부양가족 1명 기준, 예상 환급액은 <b>1,825,450원</b></p>
       <p class="af-note" id="afNote">2026년 귀속 · 소득세 + 지방소득세 합계 · 기납부세액은 자동 추정값입니다. 값을 바꾸면 아래 계산이 바로 다시 이뤄집니다.</p>
+    </div>
+
+    <div class="hub-quick" aria-label="제출 서류·계약서 체크리스트">
+      <a href="checklist-yearend.html"><span class="ic" aria-hidden="true">📋</span><span>연말정산 제출 서류 22항목 체크리스트<small>월세·안경·기부금·맞벌이·중도입사 누락 점검</small></span></a>
+      <a href="checklist-contract.html"><span class="ic" aria-hidden="true">📝</span><span>전월세·입사 계약서 24항목 체크리스트<small>등기부등본·특약·신분증 가리기 서명 전 확인</small></span></a>
     </div>
   </section>
 
@@ -712,6 +729,18 @@
         <h3>총급여 5,000만원 연말정산</h3>
         <p>카드·월세·연금 조합별로 환급액이 얼마나 달라지는지 한 표로 비교합니다.</p>
         <span class="go">5,000만 시뮬레이션 →</span>
+      </a>
+      <a class="promo" href="checklist-yearend.html">
+        <span class="promo-tag">서류 · 체크리스트</span>
+        <h3>연말정산 제출 서류 22개, 빠진 것 없나</h3>
+        <p>월세·안경·기부금·맞벌이·중도입사까지 2026년 귀속 기준 22항목을 회사 제출 전에 순서대로 점검합니다.</p>
+        <span class="go">서류 체크리스트 →</span>
+      </a>
+      <a class="promo" href="checklist-contract.html">
+        <span class="promo-tag">계약 · 체크리스트</span>
+        <h3>전월세·입사 계약서, 서명 전 24개 점검</h3>
+        <p>등기부등본 말소사항·건축물대장·특약 조항과 신분증·계좌 가리기까지, 서명 전에 확인할 24항목입니다.</p>
+        <span class="go">계약서 체크리스트 →</span>
       </a>
       <div class="promo" style="justify-content:center">
         <span class="promo-tag">TIP</span>
