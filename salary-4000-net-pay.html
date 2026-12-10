@@ -57,13 +57,14 @@
     .trustbox dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .trustbox dt { margin-top: 7px; }
   }
-  /* 좁은 화면에서는 표가 가로로 잘리지 않게 줄바꿈해 전체 열을 보여 줍니다 */
+  /* 좁은 화면에서는 표가 가로로 잘리지 않게 줄바꿈해 열을 보여 주고,
+     그래도 넘치는 넓은 표만 표 안에서 가로로 밀어 볼 수 있게 합니다. */
   @media (max-width: 600px) {
-    .table-wrap { overflow-x: visible; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.data { min-width: 0; font-size: 12px; }
     table.data th, table.data td { padding: 9px 7px; white-space: normal; word-break: keep-all; }
     table.data th { font-size: 11.5px; }
-    table.data th:first-child, table.data td:first-child { width: 34%; }
+    table.data th:first-child, table.data td:first-child { width: 30%; }
   }
   .small-note { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.7; }
   .caveat { margin-top: 12px; font-size: 12.8px; color: var(--muted); line-height: 1.7; }
@@ -357,25 +358,23 @@
         <p>비과세 식대 20만원을 뺀 총급여와, 기본공제·국민연금공제만 반영한 과세표준입니다.</p>
       </div>
     </div>
-    <div class="card"><div class="card-body">
       <div class="table-wrap">
         <table class="data">
           <caption class="sr-only">연봉 구간별 과세표준과 한계세율(식대 20만원·공제대상가족 1명)</caption>
           <thead>
-            <tr><th scope="col">연봉</th><th scope="col">총급여</th><th scope="col">과세표준</th><th scope="col">한계세율</th><th scope="col">산출세액</th></tr>
+            <tr><th scope="col">연봉</th><th scope="col">과세표준</th><th scope="col">한계세율</th><th scope="col">산출세액</th></tr>
           </thead>
           <tbody>
-          <tr><td class="k">2,834만원 (6% 구간 끝)</td><td>25,937,500원</td><td>14,000,000원</td><td>6%</td><td>840,000원</td></tr>
-          <tr><td class="k">4,000만원 (이 페이지)</td><td>37,600,000원</td><td>23,330,200원</td><td>15%</td><td>2,239,530원</td></tr>
-          <tr><td class="k">6,000만원</td><td>57,600,000원</td><td>40,590,000원</td><td>15%</td><td>4,828,500원</td></tr>
-          <tr><td class="k">7,045만원 (24% 시작)</td><td>68,055,556원</td><td>50,000,000원</td><td>24%</td><td>6,240,000원</td></tr>
+          <tr><td class="k">2,834만원 (6% 끝)</td><td>14,000,000원</td><td>6%</td><td>840,000원</td></tr>
+          <tr><td class="k">4,000만원 (이 페이지)</td><td>23,330,200원</td><td>15%</td><td>2,239,530원</td></tr>
+          <tr><td class="k">6,000만원</td><td>40,590,000원</td><td>15%</td><td>4,828,500원</td></tr>
+          <tr><td class="k">7,045만원 (24% 시작)</td><td>50,000,000원</td><td>24%</td><td>6,240,000원</td></tr>
           </tbody>
         </table>
       </div>
       <p style="margin-top:14px"><b>4,000만원의 과세표준은 23,330,200원입니다.</b> 총급여 37,600,000원에서 근로소득공제 10,890,000원을 빼고, 기본공제 150만원과 국민연금 연 1,879,800원을 더 뺀 값입니다. 근로소득공제는 총급여 1,500만~4,500만원 구간에서 750만원 + 초과분의 15%입니다. 6% 구간(과세표준 1,400만원 이하)은 총급여 2,594만원, 연봉 2,834만원에서 끝나므로 4,000만원은 이미 15% 구간입니다.</p>
       <p><b>15% 구간에서는 소득공제 1원이 세금 0.15원을 줄입니다.</b> 카드 소득공제 300만원이면 소득세 45만원(지방세 포함 49만 5,000원)이 줄어듭니다. 24% 구간은 과세표준 5,000만원을 넘어야 시작되고, 식대 20만원을 받는 직장인은 총급여 68,055,556원, 연봉 7,045만원이 그 경계입니다. 4,000만원은 24% 경계까지 과세표준 26,669,800원의 여유가 있습니다.</p>
       <p style="margin-bottom:0"><b>월급에서 떼는 소득세와 연말정산은 다릅니다.</b> 위 산출세액은 연말정산의 출발점이고, 실제 결정세액은 근로소득세액공제·카드·월세·연금 공제를 뺀 뒤 정해집니다. 매달 떼는 84,620원은 간이세액표가 정한 가납분이라, 공제가 많으면 대부분 환급으로 돌아옵니다.</p>
-    </div></div>
   </section>
 
   <section class="section-block">
@@ -385,7 +384,6 @@
         <p>비과세 식대 20만원, 무주택 세대주, 공제대상가족 1명 기준입니다.</p>
       </div>
     </div>
-    <div class="card"><div class="card-body">
       <div class="table-wrap">
         <table class="data">
           <caption class="sr-only">연봉 4,000만원의 연말정산 시뮬레이션</caption>
@@ -407,7 +405,6 @@
       <p><b>한도를 넘긴 공제는 사라집니다.</b> 연금 600만원을 넣은 경우 세액공제 합계는 2,827,200원이지만 산출세액이 2,181,030원이라 646,170원은 쓰이지 못합니다. 4,000만원 구간에서는 월세와 연금을 한도까지 채우기 전에, 남은 세금이 얼마인지 먼저 확인하는 편이 좋습니다.</p>
       <p><b>청약저축은 소득공제로 따로 쌓입니다.</b> 무주택 세대주이고 총급여 7,000만원 이하면 주택청약저축 납입액의 40%(연 240만원 한도)를 소득공제받습니다. 연 240만원을 채우면 소득공제 96만원, 15% 구간에서 소득세 14만 4,000원(지방세 포함 15만 8,400원)이 줄어듭니다. 카드 소득공제와 달리 문턱이 없습니다.</p>
       <p style="margin-bottom:0"><b>의료비 문턱은 1,128,000원입니다.</b> 총급여의 3%를 넘는 의료비에 15%가 세액공제되므로, 연말에 병원비가 몰렸다면 이 금액을 넘겼는지 확인하세요. 지방소득세 10%를 포함하면 실제 환급은 위 소득세 환급보다 10% 많습니다.</p>
-    </div></div>
   </section>
 
   <section class="section-block" id="strategy">

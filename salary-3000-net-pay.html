@@ -57,13 +57,14 @@
     .trustbox dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .trustbox dt { margin-top: 7px; }
   }
-  /* 좁은 화면에서는 표가 가로로 잘리지 않게 줄바꿈해 전체 열을 보여 줍니다 */
+  /* 좁은 화면에서는 표가 가로로 잘리지 않게 줄바꿈해 열을 보여 주고,
+     그래도 넘치는 넓은 표만 표 안에서 가로로 밀어 볼 수 있게 합니다. */
   @media (max-width: 600px) {
-    .table-wrap { overflow-x: visible; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.data { min-width: 0; font-size: 12px; }
     table.data th, table.data td { padding: 9px 7px; white-space: normal; word-break: keep-all; }
     table.data th { font-size: 11.5px; }
-    table.data th:first-child, table.data td:first-child { width: 34%; }
+    table.data th:first-child, table.data td:first-child { width: 30%; }
   }
   .small-note { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.7; }
   .caveat { margin-top: 12px; font-size: 12.8px; color: var(--muted); line-height: 1.7; }
@@ -341,17 +342,16 @@
         <p>카드 900만원에 월세 45만원, 연금저축 400만원을 하나씩 더할 때 결정세액이 어떻게 바뀌는지 계산했습니다.</p>
       </div>
     </div>
-    <div class="card"><div class="card-body">
       <div class="table-wrap">
         <table class="data">
           <caption class="sr-only">연봉 3,000만원의 연말정산 세액공제 조합별 결정세액</caption>
           <thead>
-            <tr><th scope="col">조건</th><th scope="col">산출세액</th><th scope="col">근로소득세액공제</th><th scope="col">월세·연금 세액공제</th><th scope="col">결정세액</th><th scope="col">기납부 대비</th></tr>
+            <tr><th scope="col">조건</th><th scope="col">월세·연금 세액공제</th><th scope="col">결정세액</th><th scope="col">기납부 대비</th></tr>
           </thead>
           <tbody>
-          <tr><td class="k">카드 900만원만</td><td>992,250원</td><td>545,738원</td><td>0원</td><td>316,512원</td><td>33,408원 환급</td></tr>
-          <tr><td class="k">+ 월세 연 540만원</td><td>992,250원</td><td>545,738원</td><td>918,000원</td><td>0원</td><td>349,920원 환급</td></tr>
-          <tr><td class="k">+ 월세 + 연금 400만원</td><td>992,250원</td><td>545,738원</td><td>1,518,000원</td><td>0원</td><td>349,920원 환급(차이 없음)</td></tr>
+          <tr><td class="k">카드 900만원만</td><td>0원</td><td>316,512원</td><td>33,408원 환급</td></tr>
+          <tr><td class="k">+ 월세 연 540만원</td><td>918,000원</td><td>0원</td><td>349,920원 환급</td></tr>
+          <tr><td class="k">+ 월세 + 연금 400만원</td><td>1,518,000원</td><td>0원</td><td>349,920원 환급(차이 없음)</td></tr>
           </tbody>
         </table>
       </div>
@@ -359,7 +359,6 @@
       <p><b>월세 45만원의 실제 가치는 316,512원입니다.</b> 산출세액 992,250원에서 근로소득세액공제 545,738원을 빼면 남는 세금이 446,512원입니다. 월세 540만원의 17%인 918,000원이 이 금액을 모두 덮어 결정세액이 0원이 되고, 매달 떼간 소득세 349,920원을 전부 돌려받습니다. 월세가 없으면 316,512원이 남아 33,408원만 환급되므로, 두 경우의 차이는 316,512원(지방소득세 포함 348,163원)입니다.</p>
       <p><b>연금저축을 더 넣어도 환급은 늘지 않습니다.</b> 월세와 함께 연금저축 400만원(15%, 600,000원)을 넣으면 세액공제 합계가 2,063,738원이 되지만, 산출세액이 992,250원이라 1,071,488원은 쓰이지 못하고 사라집니다. 3,000만원 구간에서 연금계좌는 '환급을 늘리는 수단'이 아니라 '노후 자산'으로 판단해야 합니다.</p>
       <p style="margin-bottom:0"><b>대신 소득공제를 보세요.</b> 카드 소득공제 315,000원처럼 과세표준을 낮추는 항목은 산출세액 자체를 줄여 다른 세액공제와 겹쳐도 남습니다. 총급여의 25%인 6,900,000원을 넘는 사용액이 대상이고, 체크카드·현금영수증은 30%로 공제율이 높습니다.</p>
-    </div></div>
   </section>
 
   <section class="section-block">
@@ -369,12 +368,10 @@
         <p>청년(15~34세)이 중소기업에 취업해 요건을 채우면 소득세의 90%를 5년간 감면받습니다. 3,000만원에서는 한도에 걸리지 않습니다.</p>
       </div>
     </div>
-    <div class="card"><div class="card-body">
       <p><b>감면액은 연 346,420원, 5년이면 1,732,100원.</b> 소득세의 90%인 314,928원과 지방소득세의 90%인 31,428원을 더한 금액으로, 월 28,863원입니다. 3,000만원은 매달 떼는 소득세가 29,160원이라 연 349,920원에 그쳐, 감면 한도 연 200만원에 걸리지 않고 90%가 그대로 적용됩니다.</p>
       <p><b>4대보험은 줄지 않습니다.</b> 감면은 소득세만 대상이라 국민연금·건강보험·장기요양·고용보험 229,878원은 그대로입니다. 월 실수령액은 2,238,052원에서 2,266,915원으로 오릅니다.</p>
       <p><b>5년 뒤를 함께 계산하세요.</b> 1~5년차는 월 2,266,915원, 6년차부터는 감면이 끝나 2,238,052원으로 돌아갑니다. 5년 동안 모이는 차액이 1,732,100원이므로, 감면 기간에 청약저축·연금저축 같은 목돈을 만드는 편이 좋습니다.</p>
       <p style="margin-bottom:0"><b>환급이 아니라 '미리 덜 떼는' 제도입니다.</b> 감면은 회사가 원천징수할 때 반영되므로 매달 소득세가 줄어들고, 그만큼 연말정산에서 돌려받을 세금도 줄어듭니다. 총 환급액이 173만원 늘어나는 것이 아니라 5년간 통장에 173만원이 먼저 남는 구조입니다. 회사에 <b>중소기업 취업자 소득세 감면 신청서</b>를 내야 적용되고, 청년은 15~34세, 그 외는 70%입니다.</p>
-    </div></div>
   </section>
 
   <section class="section-block" id="strategy">

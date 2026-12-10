@@ -57,13 +57,14 @@
     .trustbox dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .trustbox dt { margin-top: 7px; }
   }
-  /* 좁은 화면에서는 표가 가로로 잘리지 않게 줄바꿈해 전체 열을 보여 줍니다 */
+  /* 좁은 화면에서는 표가 가로로 잘리지 않게 줄바꿈해 열을 보여 주고,
+     그래도 넘치는 넓은 표만 표 안에서 가로로 밀어 볼 수 있게 합니다. */
   @media (max-width: 600px) {
-    .table-wrap { overflow-x: visible; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.data { min-width: 0; font-size: 12px; }
     table.data th, table.data td { padding: 9px 7px; white-space: normal; word-break: keep-all; }
     table.data th { font-size: 11.5px; }
-    table.data th:first-child, table.data td:first-child { width: 34%; }
+    table.data th:first-child, table.data td:first-child { width: 30%; }
   }
   .small-note { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.7; }
   .caveat { margin-top: 12px; font-size: 12.8px; color: var(--muted); line-height: 1.7; }
@@ -416,23 +417,21 @@
         <p>월세 1,000만원과 연금계좌 900만원을 모두 한도까지 채우는 사람의 경우입니다.</p>
       </div>
     </div>
-    <div class="card"><div class="card-body">
       <div class="table-wrap">
         <table class="data">
           <caption class="sr-only">총급여 5,500만원 전후의 월세·연금 세액공제</caption>
           <thead>
-            <tr><th scope="col">총급여</th><th scope="col">월세 1,000만원(17%→15%)</th><th scope="col">연금 900만원(15%→12%)</th><th scope="col">세액공제 합계</th><th scope="col">결정세액</th></tr>
+            <tr><th scope="col">총급여</th><th scope="col">월세 공제(17%→15%)</th><th scope="col">연금 공제(15%→12%)</th><th scope="col">세액공제 합계</th></tr>
           </thead>
           <tbody>
-          <tr><td class="k">5,500만원 이하</td><td>1,700,000원</td><td>1,350,000원</td><td>3,050,000원</td><td>767,530원</td></tr>
-          <tr><td class="k">5,500만원 1원</td><td>1,500,000원</td><td>1,080,000원</td><td>2,580,000원</td><td>1,237,530원</td></tr>
+          <tr><td class="k">5,500만원 이하</td><td>1,700,000원</td><td>1,350,000원</td><td>3,050,000원</td></tr>
+          <tr><td class="k">5,500만원 1원</td><td>1,500,000원</td><td>1,080,000원</td><td>2,580,000원</td></tr>
           </tbody>
         </table>
       </div>
       <p style="margin-top:14px"><b>1원 때문에 소득세가 470,000원 늘어납니다.</b> 월세 세액공제율이 17%에서 15%로, 연금계좌 세액공제율이 15%에서 12%로 내려가면서 세액공제가 3,050,000원에서 2,580,000원으로 줄어듭니다. 지방소득세 10%를 포함하면 517,000원 차이입니다.</p>
       <p><b>기준은 연봉이 아니라 총급여입니다.</b> 비과세 식대 20만원을 받으면 총급여가 연봉보다 240만원 적습니다. 연봉 5,740만원까지는 총급여가 5,500만원이라 공제율이 유지되고, 연봉 5,740만원 1원부터 낮은 공제율이 적용됩니다. 연봉 협상이나 이직으로 5,740만원 근처에 섰다면, 초과분이 위 470,000원보다 큰지 따져보세요.</p>
       <p style="margin-bottom:0"><b>총급여를 낮추는 비과세 항목을 먼저 확인하세요.</b> 식대 월 20만원 외에 차량유지비·학자금·보육수당 등이 비과세로 처리되면 총급여 자체가 내려가 공제율이 한 단계 위에 머뭅니다. 급여명세서의 비과세 항목과 연말정산 간소화 자료를 함께 보는 편이 좋습니다.</p>
-    </div></div>
   </section>
 
   <section class="section-block">
@@ -442,7 +441,6 @@
         <p>비과세 식대 20만원, 무주택 세대주, 공제대상가족 1명 기준입니다.</p>
       </div>
     </div>
-    <div class="card"><div class="card-body">
       <div class="table-wrap">
         <table class="data">
           <caption class="sr-only">연봉 5,000만원의 연말정산 시뮬레이션</caption>
@@ -463,7 +461,6 @@
       <p style="margin-top:14px"><b>카드 1,500만원은 소득공제 465,000원로만 작동합니다.</b> 총급여의 25%인 11,900,000원을 넘는 사용액의 15%라, 문턱을 갓 넘긴 해에는 금액이 작습니다. 반면 월세 1,224,000원과 연금 1,350,000원은 산출세액에서 직접 빠져, 같은 1,000만원이라도 환급 효과가 큽니다.</p>
       <p><b>5,500만원 아래에서는 월세·연금을 먼저 채우세요.</b> 두 항목을 한도까지 채우면 세액공제가 2,574,000원으로 산출세액 3,408,810원의 76%를 덮습니다. 결정세액은 174,810원까지 내려가고, 기납부 2,287,440원 대비 2,112,630원을 돌려받습니다.</p>
       <p style="margin-bottom:0"><b>지방소득세까지 합치면 2,323,869원입니다.</b> 지방소득세는 결정세액의 10%라, 결정세액이 174,810원이면 17,481원만 남고 나머지는 환급됩니다. 회사가 지방소득세를 함께 원천징수했다면 급여명세서의 지방소득세 누계와 비교해 보세요.</p>
-    </div></div>
   </section>
 
   <section class="section-block" id="strategy">

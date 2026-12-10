@@ -57,13 +57,14 @@
     .trustbox dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .trustbox dt { margin-top: 7px; }
   }
-  /* 좁은 화면에서는 표가 가로로 잘리지 않게 줄바꿈해 전체 열을 보여 줍니다 */
+  /* 좁은 화면에서는 표가 가로로 잘리지 않게 줄바꿈해 열을 보여 주고,
+     그래도 넘치는 넓은 표만 표 안에서 가로로 밀어 볼 수 있게 합니다. */
   @media (max-width: 600px) {
-    .table-wrap { overflow-x: visible; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.data { min-width: 0; font-size: 12px; }
     table.data th, table.data td { padding: 9px 7px; white-space: normal; word-break: keep-all; }
     table.data th { font-size: 11.5px; }
-    table.data th:first-child, table.data td:first-child { width: 34%; }
+    table.data th:first-child, table.data td:first-child { width: 30%; }
   }
   .small-note { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.7; }
   .caveat { margin-top: 12px; font-size: 12.8px; color: var(--muted); line-height: 1.7; }
@@ -373,25 +374,23 @@
         <p>비과세 식대 20만원을 뺀 총급여와, 기본공제·국민연금공제만 반영한 과세표준입니다.</p>
       </div>
     </div>
-    <div class="card"><div class="card-body">
       <div class="table-wrap">
         <table class="data">
           <caption class="sr-only">연봉 구간별 과세표준·한계세율·산출세액</caption>
           <thead>
-            <tr><th scope="col">연봉</th><th scope="col">총급여</th><th scope="col">과세표준</th><th scope="col">한계세율</th><th scope="col">산출세액</th></tr>
+            <tr><th scope="col">연봉</th><th scope="col">과세표준</th><th scope="col">한계세율</th><th scope="col">산출세액</th></tr>
           </thead>
           <tbody>
-          <tr><td class="k">7,045만원 (24% 시작)</td><td>68,055,556원</td><td>50,000,000원</td><td>24%</td><td>6,240,000원</td></tr>
-          <tr><td class="k">8,000만원</td><td>77,600,000원</td><td>58,590,400원</td><td>24%</td><td>8,301,696원</td></tr>
-          <tr><td class="k">1억원 (이 페이지)</td><td>97,600,000원</td><td>77,516,000원</td><td>24%</td><td>12,843,840원</td></tr>
-          <tr><td class="k">1억 1,077만원 (35% 시작)</td><td>108,371,431원</td><td>88,000,001원</td><td>35%</td><td>15,360,000원</td></tr>
+          <tr><td class="k">7,045만원 (24% 시작)</td><td>50,000,000원</td><td>24%</td><td>6,240,000원</td></tr>
+          <tr><td class="k">8,000만원</td><td>58,590,400원</td><td>24%</td><td>8,301,696원</td></tr>
+          <tr><td class="k">1억원 (이 페이지)</td><td>77,516,000원</td><td>24%</td><td>12,843,840원</td></tr>
+          <tr><td class="k">1억 1,077만원 (35% 시작)</td><td>88,000,001원</td><td>35%</td><td>15,360,000원</td></tr>
           </tbody>
         </table>
       </div>
       <p style="margin-top:14px"><b>1억원은 24% 구간에 있습니다.</b> 총급여 97,600,000원에서 근로소득공제 14,630,000원을 빼면 근로소득금액 82,970,000원이고, 기본공제 150만원과 국민연금 연 3,954,000원을 빼면 과세표준 77,516,000원입니다. 24% 구간(과세표준 5,000만원 초과~8,800만원 이하)에 들어가고, 35% 구간까지 10,484,000원이 남아 있습니다.</p>
       <p><b>한계세율이 다르면 같은 지출의 값도 달라집니다.</b> 24% 구간에서는 소득공제 1원이 세금 0.24원을 줄이고, 35% 구간에서는 0.35원입니다. 반면 월세·연금 세액공제는 15%·12%로 고정되어 있어, 1억원 구간에서는 카드·기부금 같은 소득공제의 상대적 효율이 세액공제보다 높습니다.</p>
       <p style="margin-bottom:0"><b>35% 구간은 연봉 1억 1,077만원부터입니다.</b> 과세표준 8,800만원을 넘으려면 총급여가 108,371,431원 필요하고, 식대 240만원을 더한 연봉이 1억 1,077만 1,431원입니다. 이 구간에 가까워질수록 소득공제 항목(카드·청약·기부금)의 가치가 1원당 0.24원에서 0.35원으로 올라갑니다.</p>
-    </div></div>
   </section>
 
   <section class="section-block">
@@ -401,7 +400,6 @@
         <p>월세 세액공제는 총급여 8,000만원 초과로 대상이 아닙니다. 공제대상가족 1명 기준입니다.</p>
       </div>
     </div>
-    <div class="card"><div class="card-body">
       <div class="table-wrap">
         <table class="data">
           <caption class="sr-only">연봉 1억원의 연말정산 시뮬레이션</caption>
@@ -423,7 +421,6 @@
       <p><b>기부금 1,000만원이면 소득세 150만원.</b> 기부금은 1,000만원까지 15%, 초과분은 30%의 세액공제가 적용됩니다. 1,000만원을 기부하면 소득세 1,500,000원(지방세 포함 1,650,000원)이 줄어, 위 결정세액 11,112,240원이 9,612,240원까지 내려갑니다.</p>
       <p><b>의료비 문턱은 2,928,000원입니다.</b> 총급여의 3%를 넘는 의료비에 15%가 세액공제되고, 일반 부양가족은 연 700만원 한도입니다. 본인·6세 이하·65세 이상·장애인 의료비는 한도가 없어, 고소득 구간에서는 부모님 의료비를 부양가족으로 올리는 것이 유효한 경우가 많습니다.</p>
       <p style="margin-bottom:0"><b>금융소득 2,000만원은 다른 경계입니다.</b> 이자·배당이 연 2,000만원을 넘으면 근로소득과 합산해 종합과세되고, 2,000만원 이하는 15.4%로 원천징수 종결됩니다. 건강보험 피부양자 자격도 연 소득 2,000만원을 기준으로 갈리므로, 예금·배당이 늘어나는 해에는 두 기준을 함께 확인하세요.</p>
-    </div></div>
   </section>
 
   <section class="section-block" id="strategy">

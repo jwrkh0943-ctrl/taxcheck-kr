@@ -57,13 +57,14 @@
     .trustbox dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .trustbox dt { margin-top: 7px; }
   }
-  /* 좁은 화면에서는 표가 가로로 잘리지 않게 줄바꿈해 전체 열을 보여 줍니다 */
+  /* 좁은 화면에서는 표가 가로로 잘리지 않게 줄바꿈해 열을 보여 주고,
+     그래도 넘치는 넓은 표만 표 안에서 가로로 밀어 볼 수 있게 합니다. */
   @media (max-width: 600px) {
-    .table-wrap { overflow-x: visible; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.data { min-width: 0; font-size: 12px; }
     table.data th, table.data td { padding: 9px 7px; white-space: normal; word-break: keep-all; }
     table.data th { font-size: 11.5px; }
-    table.data th:first-child, table.data td:first-child { width: 34%; }
+    table.data th:first-child, table.data td:first-child { width: 30%; }
   }
   .small-note { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.7; }
   .caveat { margin-top: 12px; font-size: 12.8px; color: var(--muted); line-height: 1.7; }
@@ -380,7 +381,6 @@
         <p>같은 공제라도 이름을 누구로 올리느냐에 따라 실제로 돌려받는 금액이 달라집니다.</p>
       </div>
     </div>
-    <div class="card"><div class="card-body">
       <div class="table-wrap">
         <table class="data">
           <caption class="sr-only">맞벌이 부부의 공제 귀속별 실제 세금 감소액</caption>
@@ -398,7 +398,6 @@
       <p><b>6,000만원 본인은 남은 세금이 큽니다.</b> 산출세액 4,747,500원에서 근로소득세액공제 660,000원과 카드 소득공제를 반영한 결정세액이 3,957,500원입니다. 월세 720만원의 15%는 1,080,000원이지만, 월세 공제를 받으면 표준세액공제 13만원이 함께 사라져 실제 감소액은 950,000원이고, 연금 12%인 1,080,000원은 그대로 반영됩니다. 두 항목을 본인 이름으로 올리면 배우자 이름보다 1,713,488원을 더 돌려받습니다.</p>
       <p><b>월세는 세대주만 받을 수 있습니다.</b> 부부 중 한 명만 무주택 세대주 자격을 가지므로, 실제로는 '누가 세대주인가'가 먼저 정해집니다. 세대주가 3,000만원 배우자라면, 공제율이 높다는 이유로 월세를 그쪽에 두기 전에 배우자의 남은 세금을 확인해야 합니다. 배우자 소득이 낮아 결정세액이 0원이면 월세 공제는 그 해에 효력이 없습니다. 표의 금액은 월세·연금을 하나씩만 넣었을 때의 실제 세금 감소액이고, 두 항목을 함께 넣으면 합계 열과 같이 됩니다.</p>
       <p style="margin-bottom:0"><b>자녀세액공제는 한 사람에게 몰아주세요.</b> 8~20세 자녀 1명 25만원, 2명 55만원은 부부가 나눠 받을 수 없고 한 명이 받습니다. 세금이 남는 쪽(보통 소득이 높은 쪽)이 받아야 전액 반영됩니다. 의료비·교육비도 소득이 있는 부양가족 명의로 정리하면 문턱(총급여 3%) 계산에서 유리합니다.</p>
-    </div></div>
   </section>
 
   <section class="section-block">
@@ -408,7 +407,6 @@
         <p>비과세 식대 20만원, 무주택 세대주, 공제대상가족 1명 기준입니다.</p>
       </div>
     </div>
-    <div class="card"><div class="card-body">
       <div class="table-wrap">
         <table class="data">
           <caption class="sr-only">연봉 6,000만원의 연말정산 시뮬레이션</caption>
@@ -429,7 +427,6 @@
       <p style="margin-top:14px"><b>5,500만원을 넘으면 같은 납입액의 공제가 줄어듭니다.</b> 월세 720만원은 17%였다면 1,224,000원이지만 15% 구간이라 1,080,000원이고, 연금 900만원도 15%였다면 1,350,000원이지만 12%라 1,080,000원입니다. 두 항목에서만 414,000원이 줄어듭니다.</p>
       <p><b>그래도 결정세액은 1,927,500원이 남습니다.</b> 산출세액이 4,747,500원으로 커져 근로소득세액공제 660,000원과 두 세액공제를 모두 빼고도 세금이 남습니다. 4,000만원·5,000만원 구간처럼 0원이 되지 않으므로, 남은 세금만큼은 기부금·의료비·주택자금 공제로 더 줄일 수 있습니다.</p>
       <p style="margin-bottom:0"><b>카드 1,800만원은 소득공제 540,000원입니다.</b> 총급여의 25%인 14,400,000원을 넘는 사용액의 15%라, 15% 구간에서는 세금 81,000원 감소로 이어집니다. 같은 지출을 체크카드·현금영수증(30%)으로 돌리면 공제액이 두 배가 되지만, 기본한도(자녀 없음 300만원)에 먼저 닿는지 확인해야 합니다.</p>
-    </div></div>
   </section>
 
   <section class="section-block" id="strategy">
