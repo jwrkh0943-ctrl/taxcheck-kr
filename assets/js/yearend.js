@@ -176,7 +176,9 @@
     else if (input.rent > 0) UI.setText('ck3', '무주택 요건을 체크하면 ' + UI.fmt(Math.min(input.rent, 10000000) * (r.gross <= 55000000 ? 0.17 : 0.15)) + '원 공제');
     else UI.setText('ck3', '월세를 넣으면 최대 ' + (r.gross <= 55000000 ? '170만원(17%)' : '150만원(15%)') + ' 공제');
 
-    UI.announce((showDecisionOnly ? '예상 결정세액 ' : (r.refund ? '예상 환급액 ' : '예상 추가납부액 ')) + UI.fmt(Math.abs(showDecisionOnly ? r.finalTax + r.localTax : r.totalDiff)) + '원');
+    UI.announce(showDecisionOnly ? '예상 결정세액 ' + UI.fmt(r.finalTax + r.localTax) + '원'
+      : (r.totalDiff === 0 ? '추가 납부·환급 없음 0원'
+        : (r.totalDiff > 0 ? '예상 환급액 ' : '예상 추가납부액 ') + UI.fmt(Math.abs(r.totalDiff)) + '원'));
   }
 
   var timer = null;
