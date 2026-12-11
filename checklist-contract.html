@@ -417,7 +417,7 @@
     countEl.textContent = done + " / " + total;
     barEl.style.width = (total ? Math.round(done / total * 100) : 0) + "%";
     if (done === 0){
-      sumEl.innerHTML = "<b>체크한 항목이 여기에 정리됩니다.</b> 빠뜨린 서류가 있는지 한눈에 봅니다.";
+      sumEl.innerHTML = "<b>체크한 항목이 여기에 정리됩니다.</b> 어느 단계까지 끝냈는지 한눈에 봅니다.";
     } else if (done === total){
       sumEl.innerHTML = "<b>" + total + "개 항목을 모두 확인했습니다.</b> 서류를 보내기 전에 받는 사람과 보낼 곳을 한 번 더 확인하고, 계약서 두 부와 영수증을 보관하세요.";
     } else {
