@@ -867,7 +867,7 @@
 
 <script src="assets/js/tax-engine.js?v=20261201"></script>
 <script src="assets/js/common.js?v=20261201"></script>
-<script src="assets/js/yearend.js?v=20261205"></script>
+<script src="assets/js/yearend.js?v=20261211"></script>
 <script>
 /* 결론 먼저(한 줄 요약) + 이 결과일 때 할 수 있는 것 — 화면 값이 아니라 같은 계산 엔진으로 다시 계산합니다. */
 (function () {
@@ -898,7 +898,9 @@
       var line;
       if (showDecisionOnly) {
         line = cond + ', 예상 결정세액은 <b>' + UI.fmt(r.finalTax + r.localTax) + '원</b>';
-      } else if (r.totalDiff >= 0) {
+      } else if (r.totalDiff === 0) {
+        line = cond + ', 추가로 낼 세금도 돌려받을 세금도 없습니다(0원)';
+      } else if (r.totalDiff > 0) {
         line = cond + ', 예상 환급액은 <b>' + UI.fmt(r.totalDiff) + '원</b>';
       } else {
         line = cond + ', 예상 추가납부액은 <b>' + UI.fmt(-r.totalDiff) + '원</b>';

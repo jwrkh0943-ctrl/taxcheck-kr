@@ -408,7 +408,14 @@
       UI.setText('rSub', '1년치 실제 세금 · 총급여의 ' + (r.burdenRate * 100).toFixed(1) + '%');
       UI.setText('rNote', '기납부세액을 넣으면 환급액 또는 추가납부액으로 바뀝니다.');
       UI.setMobileSummary('예상 결정세액', UI.fmt(total) + '원', '');
-    } else if (r.totalDiff >= 0) {
+    } else if (r.totalDiff === 0) {
+      card.classList.add('is-zero');
+      UI.setText('rLabel', '환급·추가납부 없음');
+      $('rAmount').innerHTML = '0<span class="won-sign">원</span>';
+      UI.setText('rSub', '기납부세액과 결정세액이 같습니다');
+      UI.setText('rNote', '기납부 ' + UI.fmt(i.paidTax) + '원과 결정세액(' + UI.fmt(r.finalTax) + '원)이 같아 추가로 낼 세금도 돌려받을 세금도 없습니다(0원).');
+      UI.setMobileSummary('환급·추가납부 없음', '0원', '');
+    } else if (r.totalDiff > 0) {
       UI.setText('rLabel', '예상 환급액 (13월의 월급)');
       $('rAmount').innerHTML = UI.fmt(r.totalDiff) + '<span class="won-sign">원</span>';
       UI.setText('rSub', '소득세 ' + UI.fmt(r.incomeDiff) + '원 + 지방소득세 ' + UI.fmt(r.localDiff) + '원');
@@ -440,6 +447,7 @@
     var tips = [];
     if (i.gross <= 0) tips.push('총급여를 넣어 주세요.');
     else if (r.finalTax === 0) tips.push('결정세액이 0원입니다. 세액공제를 더 받아도 돌려받을 세금이 없으니, 카드·국민연금 같은 소득공제를 확인하세요.');
+    else if (i.paidTax > 0 && r.totalDiff === 0) tips.push('기납부세액이 결정세액과 같아 환급액이 0원입니다. 원천징수영수증의 실제 기납부세액을 넣으면 환급액이 계산됩니다.');
     else tips.push('카드·월세·연금 공제를 넣으면 결정세액이 더 줄어 환급액이 커집니다. 연말정산 계산기에서 정밀하게 계산해 보세요.');
     if (i.paidTax <= 0) tips.push('원천징수영수증의 기납부세액을 넣으면 환급액이 표시됩니다.');
     $('rTip').innerHTML = tips.map(function (t) { return '• ' + t; }).join('<br>');

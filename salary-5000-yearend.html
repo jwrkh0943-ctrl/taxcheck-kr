@@ -451,7 +451,14 @@
       UI.setText('sSub', '1년치 실제 세금 · 총급여의 ' + (r.burdenRate * 100).toFixed(1) + '%');
       UI.setText('sNote', '기납부세액을 넣으면 환급액으로 바뀝니다. 공제 없이 원천징수된 경우는 3,162,500원입니다.');
       UI.setMobileSummary('예상 결정세액', UI.fmt(total) + '원', '');
-    } else if (r.totalDiff >= 0) {
+    } else if (r.totalDiff === 0) {
+      card.classList.add('is-zero');
+      UI.setText('sLabel', '환급·추가납부 없음');
+      $('sAmount').innerHTML = '0<span class="won-sign">원</span>';
+      UI.setText('sSub', '기납부세액과 결정세액이 같습니다');
+      UI.setText('sNote', '기납부 ' + UI.fmt(i.paidTax) + '원과 결정세액(' + UI.fmt(r.finalTax) + '원)이 같아 추가로 낼 세금도 돌려받을 세금도 없습니다(0원).');
+      UI.setMobileSummary('환급·추가납부 없음', '0원', '');
+    } else if (r.totalDiff > 0) {
       UI.setText('sLabel', '예상 환급액');
       $('sAmount').innerHTML = UI.fmt(r.totalDiff) + '<span class="won-sign">원</span>';
       UI.setText('sSub', '소득세 ' + UI.fmt(r.incomeDiff) + '원 + 지방소득세 ' + UI.fmt(r.localDiff) + '원');

@@ -465,10 +465,11 @@
     if (r.refundAmount === 0) card.classList.add('is-zero');
     else if (!r.refund) card.classList.add('is-plus');
 
-    UI.setText('frLabel', r.refund ? '2027년 5월 예상 환급' : '2027년 5월 예상 추가납부');
+    UI.setText('frLabel', r.refundAmount === 0 ? '5월 정산 시 추가 납부·환급 없음' : (r.refund ? '2027년 5월 예상 환급' : '2027년 5월 예상 추가납부'));
     $('frAmount').innerHTML = UI.fmt(r.refundAmount) + '<span class="won-sign">원</span>';
     UI.setText('frSub', '결정세액 ' + UI.fmt(r.totalTax) + '원 · 이미 낸 3.3% ' + UI.fmt(r.withheld.total) + '원');
     UI.setText('frNote', r.revenue <= 0 ? '수입금액을 넣어주세요.'
+      : r.refundAmount === 0 ? '미리 낸 3.3%(' + UI.fmt(r.withheld.total) + '원)와 실제 세금이 같아 추가 납부도 환급도 없습니다(0원).'
       : (r.refund ? '경비·공제를 반영하면 실제 세금이 미리 낸 세금보다 적습니다.' : '수입이 커서 3.3%로는 세금이 모자랍니다. 경비 증빙과 공제를 챙기세요.'));
 
     UI.setText('fbRevenue', UI.fmt(r.revenue) + '원');
@@ -490,8 +491,8 @@
       ? '노란우산공제는 이 소득에서 연 ' + UI.fmt(r.deductions.yellowLimit) + '원까지만 공제됩니다. 초과분 ' + UI.fmt(r.deductions.yellowPaid - r.deductions.yellowLimit) + '원은 반영하지 않았습니다.'
       : r.expenseNote + ' 로 계산했습니다. 필요경비 ' + UI.fmt(r.expense) + '원.');
 
-    UI.setMobileSummary(r.refund ? '5월 예상 환급' : '5월 예상 추가납부', UI.fmt(r.refundAmount) + '원', r.refund ? 'plus' : 'minus');
-    UI.announce((r.refund ? '예상 환급 ' : '예상 추가납부 ') + UI.fmt(r.refundAmount) + '원');
+    UI.setMobileSummary(r.refundAmount === 0 ? '5월 정산 차액 없음' : (r.refund ? '5월 예상 환급' : '5월 예상 추가납부'), UI.fmt(r.refundAmount) + '원', r.refundAmount === 0 ? '' : (r.refund ? 'plus' : 'minus'));
+    UI.announce(r.refundAmount === 0 ? '추가 납부·환급 없음 0원' : (r.refund ? '예상 환급 ' : '예상 추가납부 ') + UI.fmt(r.refundAmount) + '원');
 
     /* 경비 방식 3가지 비교 */
     var base = { revenue: i.revenue, dependents: i.dependents, nationalPension: i.nationalPension, yellowUmbrella: i.yellowUmbrella, pensionSaving: i.pensionSaving };
