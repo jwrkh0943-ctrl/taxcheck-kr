@@ -68,7 +68,14 @@
       UI.setText('resultNote', '기납부세액(원천징수영수증)을 넣으면 환급액 또는 추가납부액으로 바뀝니다.' + autoNote());
       UI.setMobileSummary('예상 결정세액', UI.fmt(r.finalTax + r.localTax) + '원', '');
     } else {
-      if (r.totalDiff >= 0) {
+      if (r.totalDiff === 0) {
+        cardEl.classList.add('is-zero');
+        UI.setText('resultLabel', '환급·추가납부 없음');
+        $('resultAmount').innerHTML = '0<span class="won-sign">원</span>';
+        UI.setText('resultSub', '기납부세액과 결정세액이 같습니다');
+        UI.setText('resultNote', '기납부 ' + UI.fmt(r.paidTax) + '원과 결정세액(' + UI.fmt(r.finalTax) + '원)이 같아 추가로 낼 세금도 돌려받을 세금도 없습니다(0원).' + autoNote());
+        UI.setMobileSummary('환급·추가납부 없음', '0원', '');
+      } else if (r.totalDiff > 0) {
         UI.setText('resultLabel', '예상 환급액');
         $('resultAmount').innerHTML = UI.fmt(r.totalDiff) + '<span class="won-sign">원</span>';
         UI.setText('resultSub', '소득세 ' + UI.fmt(r.incomeDiff) + '원 + 지방소득세 ' + UI.fmt(r.localDiff) + '원');
