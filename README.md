@@ -54,7 +54,7 @@ sitemap.xml  robots.txt
 
 모든 페이지가 `https://rulecalc.io/ga4.js`(측정 ID `G-W654E98LBV`)를 실행합니다. `window.gtag`는 그 스크립트가 정의하므로, 이벤트는 항상 `typeof window.gtag === 'function'`을 확인한 뒤 보냅니다(`ga4.js`가 아직 안 돌았다면 `dataLayer`에 같은 형식으로 쌓아 둡니다).
 
-핵심 계산기 3종(`index.html`, `annual-salary-net-pay-calculator.html`, `severance-unemployment-calculator.html`)의 `taxkr-share.js`가 보내는 커스텀 이벤트:
+계산기 17개 페이지(2026-12-12부터 연말정산·연봉·퇴직금 외 카드·월세·의료비·중도입사·부동산·상속·경비율·3.3%·N잡·크리에이터·셀러 마진·5천만 연말정산 포함)가 싣는 `taxkr-share.js`의 이벤트입니다. 입력 폼이 있는 계산기에만 붙어 있고, 목록·정적 페이지에는 없습니다:
 
 | 이벤트 | 시점 | 파라미터 |
 | --- | --- | --- |

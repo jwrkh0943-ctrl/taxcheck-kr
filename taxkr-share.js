@@ -145,7 +145,7 @@
     if (!el || !el.tagName) { return; }
     var tag = el.tagName.toLowerCase();
     if (tag !== 'input' && tag !== 'select' && tag !== 'textarea') { return; }
-    var host = document.getElementById('calc');
+    var host = document.getElementById('calc') || document.querySelector('main');
     if (host && !host.contains(el)) { return; }
     scheduleCalcUsed();
   }
