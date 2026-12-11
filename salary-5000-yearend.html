@@ -493,7 +493,10 @@
     if (r.credits.rent === 0 && r.gross <= 80000000 && i.rent > 0 && !i.rentEligible) tips.push('월세 요건을 체크하면 ' + UI.fmt(Math.min(i.rent, 10000000) * 0.17) + '원이 세액공제됩니다.');
     if (r.pension.paid < E.PENSION_LIMIT) tips.push('연금계좌 한도가 ' + UI.manUnit(E.PENSION_LIMIT - r.pension.paid) + ' 남았습니다. 12월 말까지 채우면 세금이 약 ' + UI.fmt(Math.min((E.PENSION_LIMIT - r.pension.paid) * 0.15 * 1.1, Math.max(0, r.finalTax) * 1.1)) + '원 줄어듭니다.');
     $('sTip').innerHTML = tips.slice(0, 2).map(function (t) { return '• ' + t; }).join('<br>') || '숫자를 바꾸면 바로 갱신됩니다.';
-    UI.announce((i.paidTax <= 0 ? '예상 결정세액 ' : '예상 환급액 ') + UI.fmt(i.paidTax <= 0 ? total : Math.abs(r.totalDiff)) + '원');
+    UI.announce(i.paidTax <= 0
+      ? '예상 결정세액 ' + UI.fmt(total) + '원'
+      : (r.totalDiff === 0 ? '추가 납부·환급 없음 0원'
+        : (r.totalDiff > 0 ? '예상 환급액 ' : '예상 추가납부액 ') + UI.fmt(Math.abs(r.totalDiff)) + '원'));
   }
 
   var timer = null;

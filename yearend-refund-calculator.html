@@ -451,7 +451,10 @@
     else tips.push('카드·월세·연금 공제를 넣으면 결정세액이 더 줄어 환급액이 커집니다. 연말정산 계산기에서 정밀하게 계산해 보세요.');
     if (i.paidTax <= 0) tips.push('원천징수영수증의 기납부세액을 넣으면 환급액이 표시됩니다.');
     $('rTip').innerHTML = tips.map(function (t) { return '• ' + t; }).join('<br>');
-    UI.announce((i.paidTax <= 0 ? '예상 결정세액 ' : '예상 환급액 ') + UI.fmt(i.paidTax <= 0 ? total : Math.abs(r.totalDiff)) + '원');
+    UI.announce(i.paidTax <= 0
+      ? '예상 결정세액 ' + UI.fmt(total) + '원'
+      : (r.totalDiff === 0 ? '추가 납부·환급 없음 0원'
+        : (r.totalDiff > 0 ? '예상 환급액 ' : '예상 추가납부액 ') + UI.fmt(Math.abs(r.totalDiff)) + '원'));
   }
 
   var timer = null;
