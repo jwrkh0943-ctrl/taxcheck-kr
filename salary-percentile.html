@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W654E98LBV"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-W654E98LBV');
+</script>
+<title>내 연봉 한국 직장인 상위 몇 %? · 1초 순위 계산</title>
+<meta name="description" content="내 연봉이 한국 전체·연령대별 직장인 중 상위 몇 %인지 1초 만에 확인하고, 세후 월급·일당과 공유용 결과 카드를 이미지로 저장하세요.">
+<link rel="canonical" href="https://rulecalc.io/taxcheck-kr/salary-percentile.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2c5cff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="세금체크 KR">
+<meta property="og:title" content="내 연봉 한국 직장인 상위 몇 %? · 1초 순위 계산">
+<meta property="og:description" content="연봉만 입력하면 전체·연령대별 상위 몇 %인지와 월 실수령액, 공유용 결과 카드 이미지를 바로 만들어 드립니다.">
+<meta property="og:url" content="https://rulecalc.io/taxcheck-kr/salary-percentile.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rulecalc.io/taxcheck-kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261206">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "내 연봉 한국 직장인 상위 몇 % 계산기",
+  "url": "https://rulecalc.io/taxcheck-kr/salary-percentile.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any browser",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "국세청 근로소득 통계를 바탕으로 내 연봉의 전체 및 연령대별 상위 백분위와 예상 월 실수령액을 계산하고 결과 카드로 공유할 수 있는 무료 웹 도구입니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "한국 직장인 중위 연봉과 평균 연봉은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국세청 국세통계 근로소득자 신고 기준 전체 평균 연봉은 약 4,300만 원대, 정중앙에 해당하는 중위 연봉(상위 50%)은 약 3,300만 원대입니다. 고소득자 때문에 평균이 중위값보다 높게 나타납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연봉 5,000만 원이나 1억 원이면 상위 몇 %인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전체 근로소득자 기준으로 연봉 5,000만 원은 약 상위 29~31% 수준이며, 연봉 1억 원은 약 상위 6~7% 수준입니다. 다만 20대·30대 등 연령대를 좁혀 비교하면 같은 연봉이라도 상위 비율이 훨씬 높게 나옵니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 연봉 정보가 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 모든 계산과 결과 카드 이미지 생성은 사용자의 브라우저 안에서만 즉시 실행되며 외부 서버로 전송하거나 저장하지 않습니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .sp-wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 56px; }
+  .sp-hero { margin-bottom: 20px; }
+  .sp-hero h1 { font-size: clamp(1.55rem, 3.4vw, 2.15rem); line-height: 1.28; margin: 6px 0 8px; letter-spacing: -0.02em; }
+  .sp-hero p { color: var(--muted, #5b6474); font-size: 0.98rem; margin: 0; line-height: 1.6; }
+  .sp-badge-top { display: inline-block; background: #eef2ff; color: #2c5cff; font-weight: 700; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; }
+  .sp-card { background: var(--card, #ffffff); border: 1px solid var(--border, #e2e8f0); border-radius: 16px; padding: 20px; margin-bottom: 18px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04); }
+  .sp-input-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .sp-num-box { display: flex; align-items: center; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; background: var(--bg, #fff); }
+  .sp-num-box:focus-within { border-color: #2c5cff; }
+  .sp-num-box input { width: 100%; border: 0; outline: 0; font-size: 1.45rem; font-weight: 800; background: transparent; color: inherit; min-width: 0; }
+  .sp-num-box span { font-weight: 700; color: var(--muted, #64748b); white-space: nowrap; margin-left: 6px; }
+  .sp-slider { width: 100%; accent-color: #2c5cff; height: 8px; cursor: pointer; margin: 6px 0 14px; }
+  .sp-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .sp-chip { border: 1px solid var(--border, #cbd5e1); background: var(--bg-soft, #f8fafc); color: inherit; padding: 7px 12px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: all .15s; }
+  .sp-chip:hover, .sp-chip.active { background: #2c5cff; color: #fff; border-color: #2c5cff; }
+  .sp-age-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  @media (max-width: 520px) { .sp-age-grid { grid-template-columns: repeat(3, 1fr); } }
+  .sp-result-card { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #f8fafc; border-radius: 20px; padding: 24px 20px; position: relative; overflow: hidden; margin-bottom: 16px; }
+  .sp-result-card::after { content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(44,92,255,0.35), transparent 70%); pointer-events: none; }
+  .sp-tier { display: inline-block; background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.35); font-weight: 700; font-size: 0.82rem; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .sp-main-pct { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; margin: 4px 0 8px; }
+  .sp-main-pct em { font-style: normal; color: #60a5fa; }
+  .sp-sub-rank { font-size: 1rem; color: #cbd5e1; margin-bottom: 18px; line-height: 1.5; }
+  .sp-bar-wrap { background: rgba(255,255,255,0.12); border-radius: 999px; height: 14px; position: relative; margin: 14px 0 8px; overflow: visible; }
+  .sp-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #2c5cff, #a855f7); transition: width .25s ease; }
+  .sp-bar-labels { display: flex; justify-content: space-between; font-size: 0.76rem; color: #94a3b8; margin-bottom: 18px; }
+  .sp-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 560px) { .sp-stats-grid { grid-template-columns: 1fr; } }
+  .sp-stat-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 14px; }
+  .sp-stat-box .lbl { font-size: 0.78rem; color: #94a3b8; margin-bottom: 4px; }
+  .sp-stat-box .val { font-size: 1.15rem; font-weight: 800; color: #fff; }
+  .sp-fun-line { margin-top: 14px; padding: 11px 14px; border-radius: 10px; background: rgba(255,255,255,0.07); font-size: 0.9rem; color: #e2e8f0; }
+  .sp-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 600px) { .sp-actions { grid-template-columns: 1fr; } }
+  .sp-btn { border: 0; border-radius: 12px; padding: 13px 14px; font-weight: 700; font-size: 0.93rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform .1s, opacity .15s; }
+  .sp-btn:active { transform: scale(0.98); }
+  .sp-btn-primary { background: #2c5cff; color: #fff; }
+  .sp-btn-dark { background: #0f172a; color: #fff; }
+  .sp-btn-outline { background: var(--bg-soft, #f1f5f9); color: var(--text, #0f172a); border: 1px solid var(--border, #cbd5e1); }
+  .sp-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; z-index: 999; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .sp-toast.show { opacity: 1; }
+  .sp-chain { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 560px) { .sp-chain { grid-template-columns: 1fr; } }
+  .sp-chain a { display: block; padding: 14px; border: 1px solid var(--border, #e2e8f0); border-radius: 12px; text-decoration: none; color: inherit; background: var(--card, #fff); }
+  .sp-chain a strong { display: block; font-size: 0.96rem; margin-bottom: 3px; color: #2c5cff; }
+  .sp-chain a span { font-size: 0.83rem; color: var(--muted, #64748b); }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="세금체크 KR 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-name">세금체크 <span>KR</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">연말정산</a>
+      <a href="annual-salary-net-pay-calculator.html">연봉 실수령</a>
+      <a href="salary-percentile.html" aria-current="page">연봉 상위 %</a>
+      <a href="side-job.html">N잡·사업자</a>
+      <a href="creator.html">크리에이터</a>
+      <a href="severance-unemployment-calculator.html">퇴직금·실업급여</a>
+      <a href="real-estate-tax-calculator.html">부동산 세금</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main class="sp-wrap">
+  <section class="sp-hero">
+    <span class="sp-badge-top">국세청 근로소득 통계 기반 · 로그인 없음</span>
+    <h1>내 연봉, 한국 직장인 상위 몇 %일까?</h1>
+    <p>세전 연봉과 연령대만 고르면 전체·동년배 중 내 위치와 실제 통장에 찍히는 월 실수령액이 바로 나옵니다. 결과 카드를 이미지로 저장해 공유해 보세요.</p>
+  </section>
+
+  <section class="sp-card" aria-label="연봉 입력">
+    <label for="salaryInput" style="display:block;font-weight:700;margin-bottom:8px;">세전 연봉 입력 (만원 단위)</label>
+    <div class="sp-input-row">
+      <div class="sp-num-box">
+        <input id="salaryInput" type="number" inputmode="numeric" min="1200" max="50000" step="100" value="5000">
+        <span>만원</span>
+      </div>
+      <div style="font-size:0.88rem;color:var(--muted,#64748b);font-weight:600;" id="salaryWonHint">연 5,000만원</div>
+    </div>
+    <input id="salarySlider" class="sp-slider" type="range" min="2000" max="20000" step="100" value="5000" aria-label="연봉 슬라이더">
+
+    <div class="sp-presets" aria-label="자주 찾는 연봉">
+      <button type="button" class="sp-chip" data-val="3000">3,000만</button>
+      <button type="button" class="sp-chip" data-val="4000">4,000만</button>
+      <button type="button" class="sp-chip active" data-val="5000">5,000만</button>
+      <button type="button" class="sp-chip" data-val="7000">7,000만</button>
+      <button type="button" class="sp-chip" data-val="10000">1억</button>
+      <button type="button" class="sp-chip" data-val="15000">1.5억</button>
+    </div>
+
+    <div style="font-weight:700;margin-bottom:8px;font-size:0.95rem;">내 연령대 선택</div>
+    <div class="sp-age-grid" id="ageGroup">
+      <button type="button" class="sp-chip" data-age="all">전체</button>
+      <button type="button" class="sp-chip" data-age="20s">20대</button>
+      <button type="button" class="sp-chip active" data-age="30s">30대</button>
+      <button type="button" class="sp-chip" data-age="40s">40대</button>
+      <button type="button" class="sp-chip" data-age="50s">50대+</button>
+    </div>
+  </section>
+
+  <section class="sp-result-card" aria-live="polite" id="resultCard">
+    <div class="sp-tier" id="tierBadge">상위권 진입</div>
+    <div class="sp-main-pct">전체 상위 <em id="overallPct">29.5%</em></div>
+    <div class="sp-sub-rank" id="ageRankLine">30대 직장인 중에서는 <strong>상위 24.8%</strong>예요. (약 2,085만 명 중 약 615만 등)</div>
+
+    <div class="sp-bar-wrap">
+      <div class="sp-bar-fill" id="pctBar" style="width: 70.5%;"></div>
+    </div>
+    <div class="sp-bar-labels">
+      <span>하위 100%</span>
+      <span>중위(3,300만)</span>
+      <span>상위 10% (8,500만)</span>
+      <span>상위 1%</span>
+    </div>
+
+    <div class="sp-stats-grid">
+      <div class="sp-stat-box">
+        <div class="lbl">예상 월 실수령액 (세후)</div>
+        <div class="val" id="netMonthly">355만원</div>
+      </div>
+      <div class="sp-stat-box">
+        <div class="lbl">실수령 하루 일당 (21일)</div>
+        <div class="val" id="dailyWage">16.9만원</div>
+      </div>
+      <div class="sp-stat-box">
+        <div class="lbl">실수령 시급 (209h)</div>
+        <div class="val" id="hourlyWage">17,000원</div>
+      </div>
+    </div>
+
+    <div class="sp-fun-line" id="funLine">💡 세후 일당으로 환산하면 하루에 뜨끈한 국밥 16그릇씩 적립되는 수준이에요.</div>
+  </section>
+
+  <div class="sp-actions">
+    <button type="button" class="sp-btn sp-btn-primary" id="btnSaveImg">📸 결과 카드 이미지 저장</button>
+    <button type="button" class="sp-btn sp-btn-dark" id="btnCopyShare">📋 스레드·카톡 문구 복사</button>
+    <button type="button" class="sp-btn sp-btn-outline" id="btnCopyUrl">🔗 내 결과 링크 복사</button>
+  </div>
+
+  <section class="sp-card" style="margin-top:24px;">
+    <h2 style="font-size:1.15rem;margin:0 0 12px;">자주 묻는 질문</h2>
+    <details open style="margin-bottom:10px;">
+      <summary style="font-weight:700;cursor:pointer;">어떻게 계산되나요? (통계 기준)</summary>
+      <p style="font-size:0.92rem;color:var(--muted,#5b6474);line-height:1.65;margin:8px 0 0;">
+        국세청 국세통계 근로소득자 약 2,085만 명의 분위별 소득 구간(중위 약 3,300만 원 · 평균 약 4,330만 원 · 상위 10% 약 8,500만 원 · 상위 1% 약 2억 원)과 연령대별 평균 격차를 반영해 보간 계산합니다. 월 실수령액은 2026년 4대보험 요율(비과세 식대 20만 원·부양가족 1인 기준)로 산출합니다.
+      </p>
+    </details>
+    <details style="margin-bottom:10px;">
+      <summary style="font-weight:700;cursor:pointer;">보너스·인센티브가 있으면 어떻게 넣나요?</summary>
+      <p style="font-size:0.92rem;color:var(--muted,#5b6474);line-height:1.65;margin:8px 0 0;">
+        계약 연봉에 성과급·상여금을 합산한 <strong>총급여(세전)</strong> 기준으로 입력하시면 국세청 연말정산 통계와 정확히 같은 기준으로 비교됩니다.
+      </p>
+    </details>
+    <details>
+      <summary style="font-weight:700;cursor:pointer;">입력한 연봉이 저장되나요?</summary>
+      <p style="font-size:0.92rem;color:var(--muted,#5b6474);line-height:1.65;margin:8px 0 0;">
+        아니요. 모든 계산과 결과 카드 이미지(PNG) 생성은 100% 내 브라우저 안에서만 작동하며 서버로 전송되지 않습니다.
+      </p>
+    </details>
+  </section>
+
+  <section style="margin-top:20px;">
+    <h2 style="font-size:1.1rem;margin:0 0 12px;">내 연봉으로 이어서 계산해 보세요</h2>
+    <div class="sp-chain">
+      <a href="annual-salary-net-pay-calculator.html">
+        <strong>💰 2026·2027 연봉 실수령액 계산기</strong>
+        <span>부양가족·비과세·2027년 인상분까지 정밀 비교</span>
+      </a>
+      <a href="yearend-refund-calculator.html">
+        <strong>🎁 13월의 월급 · 연말정산 환급금 계산기</strong>
+        <span>총급여·기납부세액으로 2월 환급액 바로 계산</span>
+      </a>
+      <a href="severance-unemployment-calculator.html">
+        <strong>🚪 퇴직금·실업급여 세후 계산기</strong>
+        <span>근속연수별 퇴직소득세와 구직급여 일액 계산</span>
+      </a>
+      <a href="salary-5000-yearend.html">
+        <strong>📊 연봉 5,000만원 연말정산 시뮬레이션</strong>
+        <span>카드·월세·연금 조합별 환급액 차이 비교</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="page-foot" style="margin-top:36px;">
+    <div class="foot-links">
+      <a href="index.html">연말정산 계산기</a>
+      <a href="annual-salary-net-pay-calculator.html">연봉 실수령액</a>
+      <a href="salary-percentile.html">연봉 상위 %</a>
+      <a href="severance-unemployment-calculator.html">퇴직금·실업급여</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="https://rulecalc.io/">전체 무료 도구</a>
+    </div>
+    <p style="margin-top:12px">© 2026 세금체크 KR · 국세청 근로소득 통계 기반 추정 · 100% 브라우저 로컬 계산</p>
+    <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:14px 0 0;padding-top:10px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a> &middot; <a href="https://rulecalc.io/privacy.html">개인정보처리방침</a></nav>
+  </footer>
+</main>
+
+<div class="sp-toast" id="toast">복사되었습니다!</div>
+<canvas id="shareCanvas" width="1080" height="1080" style="display:none;"></canvas>
+
+<script>
+(function() {
+  // 국세청 근로소득자 백분위 분포 기준점 [연봉(만원), 상위%]
+  const DIST_POINTS = [
+    [1200, 88.0],
+    [1800, 77.0],
+    [2400, 66.5],
+    [3000, 55.5],
+    [3300, 50.0],
+    [4000, 39.8],
+    [4500, 34.0],
+    [5000, 29.5],
+    [6000, 21.8],
+    [7000, 16.0],
+    [8000, 11.8],
+    [8500, 10.0],
+    [10000, 6.4],
+    [12000, 3.8],
+    [15000, 2.0],
+    [20000, 1.0],
+    [30000, 0.35],
+    [50000, 0.1]
+  ];
+
+  // 연령대별 소득 분포 승수 (30대 중위/평균 1.04, 20대 0.78 등)
+  const AGE_CONFIG = {
+    all: { label: "전체 직장인", mult: 1.00 },
+    "20s": { label: "20대 직장인", mult: 0.76 },
+    "30s": { label: "30대 직장인", mult: 1.06 },
+    "40s": { label: "40대 직장인", mult: 1.22 },
+    "50s": { label: "50대 이상 직장인", mult: 1.12 }
+  };
+
+  function calcPercentile(salManwon) {
+    if (salManwon <= DIST_POINTS[0][0]) return Math.min(99.0, 88.0 + (1200 - salManwon) * 0.015);
+    for (let i = 0; i < DIST_POINTS.length - 1; i++) {
+      const [s1, p1] = DIST_POINTS[i];
+      const [s2, p2] = DIST_POINTS[i + 1];
+      if (salManwon >= s1 && salManwon <= s2) {
+        const t = (salManwon - s1) / (s2 - s1);
+        return p1 + t * (p2 - p1);
+      }
+    }
+    return 0.05;
+  }
+
+  // 2026 기준 월 실수령액 간이 추정 (비과세 식대 20만원, 본인 1인 공제)
+  function calcMonthlyNet(salManwon) {
+    const grossM = (salManwon * 10000) / 12;
+    const taxableM = Math.max(0, grossM - 200000);
+    const pensionBase = Math.min(6170000, Math.max(390000, taxableM));
+    const pension = pensionBase * 0.045;
+    const health = taxableM * 0.03545;
+    const ltc = health * 0.1295;
+    const emp = taxableM * 0.009;
+
+    // 연간 과세표준 기반 간이 소득세 추정
+    const annualTaxable = taxableM * 12;
+    let earnedDed = 0;
+    if (annualTaxable <= 5000000) earnedDed = annualTaxable * 0.7;
+    else if (annualTaxable <= 15000000) earnedDed = 3500000 + (annualTaxable - 5000000) * 0.4;
+    else if (annualTaxable <= 45000000) earnedDed = 7500000 + (annualTaxable - 15000000) * 0.15;
+    else if (annualTaxable <= 100000000) earnedDed = 12000000 + (annualTaxable - 45000000) * 0.05;
+    else earnedDed = 14750000 + (annualTaxable - 100000000) * 0.02;
+
+    const insAnnual = (pension + health + ltc + emp) * 12;
+    const taxBase = Math.max(0, annualTaxable - earnedDed - 1500000 - insAnnual);
+    let calcTax = 0;
+    if (taxBase <= 14000000) calcTax = taxBase * 0.06;
+    else if (taxBase <= 50000000) calcTax = 840000 + (taxBase - 14000000) * 0.15;
+    else if (taxBase <= 88000000) calcTax = 6240000 + (taxBase - 50000000) * 0.24;
+    else if (taxBase <= 150000000) calcTax = 15360000 + (taxBase - 88000000) * 0.35;
+    else calcTax = 37060000 + (taxBase - 150000000) * 0.38;
+
+    let taxCredit = calcTax <= 1300000 ? calcTax * 0.55 : 715000 + (calcTax - 1300000) * 0.3;
+    const creditCap = annualTaxable <= 33000000 ? 740000 : (annualTaxable <= 70000000 ? 660000 : 500000);
+    taxCredit = Math.min(taxCredit, creditCap);
+    const finalIncomeTax = Math.max(0, calcTax - taxCredit - 130000);
+    const monthTax = (finalIncomeTax * 1.1) / 12;
+
+    return Math.round(grossM - pension - health - ltc - emp - monthTax);
+  }
+
+  function getTier(pct) {
+    if (pct <= 1.5) return { title: "🏆 대한민국 최상위 1%대", comment: "국세청 통계 기준 최정상급 소득 구간입니다." };
+    if (pct <= 5) return { title: "💎 최상위 엘리트 구간", comment: "전체 직장인 20명 중 1명 안에 드는 수준이에요." };
+    if (pct <= 10) return { title: "🔥 상위 10% 이내 진입", comment: "고소득자 기준선(연 8,500만)을 넘어선 구간입니다." };
+    if (pct <= 20) return { title: "🚀 상위 20% 탄탄한 고연봉", comment: "평균을 크게 웃도는 안정적인 고소득 구간이에요." };
+    if (pct <= 35) return { title: "✨ 상위 30%대 허리 에이스", comment: "전체 평균(약 4,330만)보다 확실히 높은 구간입니다." };
+    if (pct <= 50) return { title: "⚖️ 대한민국 중상위권", comment: "전체 직장인 절반 이상을 앞서는 위치예요." };
+    return { title: "🌱 성장 잠재력 구간", comment: "연봉 협상과 이직·연말정산 환급으로 빠르게 올릴 수 있어요." };
+  }
+
+  let currentSal = 5000;
+  let currentAge = "30s";
+
+  const salInput = document.getElementById("salaryInput");
+  const salSlider = document.getElementById("salarySlider");
+  const salWonHint = document.getElementById("salaryWonHint");
+
+  function fmtWon(won) {
+    if (won >= 10000) return Math.round(won / 10000).toLocaleString() + "만원";
+    return Math.round(won).toLocaleString() + "원";
+  }
+
+  let trackTimer = null;
+  function render() {
+    const sal = Math.max(1200, Math.min(50000, Number(salInput.value) || 5000));
+    currentSal = sal;
+    salSlider.value = Math.min(20000, Math.max(2000, sal));
+    salWonHint.textContent = sal >= 10000 ? `연 ${(sal / 10000).toFixed(2).replace(/\.00$/, "")}억원` : `연 ${sal.toLocaleString()}만원`;
+
+    const overall = calcPercentile(sal);
+    const ageMult = AGE_CONFIG[currentAge].mult;
+    const agePct = calcPercentile(sal / ageMult);
+    const totalRank = Math.max(1, Math.round(20850000 * (overall / 100)));
+    const tier = getTier(overall);
+
+    document.getElementById("tierBadge").textContent = tier.title;
+    document.getElementById("overallPct").textContent = overall.toFixed(1) + "%";
+
+    const ageLabel = AGE_CONFIG[currentAge].label;
+    if (currentAge === "all") {
+      document.getElementById("ageRankLine").innerHTML = `전체 근로소득자 약 2,085만 명 중 약 <strong>${Math.round(totalRank / 10000).toLocaleString()}만 등</strong> 수준이에요.`;
+    } else {
+      document.getElementById("ageRankLine").innerHTML = `${ageLabel} 중에서는 <strong>상위 ${agePct.toFixed(1)}%</strong>예요. (전체 약 ${Math.round(totalRank / 10000).toLocaleString()}만 등)`;
+    }
+
+    const barPct = Math.max(4, Math.min(99, 100 - overall));
+    document.getElementById("pctBar").style.width = barPct.toFixed(1) + "%";
+
+    const netM = calcMonthlyNet(sal);
+    const daily = Math.round(netM / 21);
+    const hourly = Math.round(netM / 209);
+    document.getElementById("netMonthly").textContent = fmtWon(netM);
+    document.getElementById("dailyWage").textContent = (daily / 10000).toFixed(1) + "만원";
+    document.getElementById("hourlyWage").textContent = hourly.toLocaleString() + "원";
+
+    const gukbap = Math.max(1, Math.floor(daily / 10000));
+    const coffee = Math.max(1, Math.floor(hourly / 4500));
+    document.getElementById("funLine").textContent = `💡 세후 기준 1시간에 아메리카노 ${coffee}잔, 하루 일당으로 국밥 ${gukbap}그릇씩 적립되는 수준이에요.`;
+
+    document.querySelectorAll(".sp-presets .sp-chip").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.val) === sal);
+    });
+
+    clearTimeout(trackTimer);
+    trackTimer = setTimeout(() => {
+      if (typeof gtag === "function") {
+        gtag("event", "calc_used", { tool_name: "salary_percentile", salary_manwon: sal, age_group: currentAge });
+      }
+    }, 600);
+  }
+
+  salInput.addEventListener("input", render);
+  salSlider.addEventListener("input", () => { salInput.value = salSlider.value; render(); });
+  document.querySelectorAll(".sp-presets .sp-chip").forEach(btn => {
+    btn.addEventListener("click", () => { salInput.value = btn.dataset.val; render(); });
+  });
+  document.querySelectorAll("#ageGroup .sp-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#ageGroup .sp-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentAge = btn.dataset.age;
+      render();
+    });
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  document.getElementById("btnCopyShare").addEventListener("click", () => {
+    const overall = calcPercentile(currentSal).toFixed(1);
+    const ageMult = AGE_CONFIG[currentAge].mult;
+    const agePct = calcPercentile(currentSal / ageMult).toFixed(1);
+    const ageTxt = currentAge === "all" ? "" : ` (${AGE_CONFIG[currentAge].label} 상위 ${agePct}%)`;
+    const netM = fmtWon(calcMonthlyNet(currentSal));
+    const text = `내 연봉 ${currentSal.toLocaleString()}만원은 한국 직장인 상위 ${overall}%${ageTxt}! 월 실수령 약 ${netM} 💸\n내 연봉은 몇 등일까? 👉 https://rulecalc.io/taxcheck-kr/salary-percentile.html`;
+    navigator.clipboard.writeText(text).then(() => {
+      showToast("공유 문구를 복사했어요!");
+      if (typeof gtag === "function") gtag("event", "share_result_link", { method: "copy_text", tool_name: "salary_percentile" });
+    });
+  });
+
+  document.getElementById("btnCopyUrl").addEventListener("click", () => {
+    const url = `https://rulecalc.io/taxcheck-kr/salary-percentile.html?salary=${currentSal}&age=${currentAge}`;
+    navigator.clipboard.writeText(url).then(() => {
+      showToast("결과 링크를 복사했어요!");
+      if (typeof gtag === "function") gtag("event", "share_result_link", { method: "copy_url", tool_name: "salary_percentile" });
+    });
+  });
+
+  document.getElementById("btnSaveImg").addEventListener("click", () => {
+    const canvas = document.getElementById("shareCanvas");
+    const ctx = canvas.getContext("2d");
+    const overall = calcPercentile(currentSal).toFixed(1);
+    const ageMult = AGE_CONFIG[currentAge].mult;
+    const agePct = calcPercentile(currentSal / ageMult).toFixed(1);
+    const netM = fmtWon(calcMonthlyNet(currentSal));
+    const tier = getTier(Number(overall));
+
+    // 배경 그라데이션
+    const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+    grad.addColorStop(0, "#0f172a");
+    grad.addColorStop(1, "#1e293b");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1080, 1080);
+
+    // 장식 원
+    ctx.fillStyle = "rgba(44, 92, 255, 0.25)";
+    ctx.beginPath(); ctx.arc(920, 160, 260, 0, Math.PI * 2); ctx.fill();
+
+    // 상단 브랜드
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "bold 32px sans-serif";
+    ctx.fillText("세금체크 KR · 내 연봉 순위 리포트", 80, 110);
+
+    // 등급 뱃지
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 38px sans-serif";
+    ctx.fillText(tier.title, 80, 220);
+
+    // 메인 숫자
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 62px sans-serif";
+    ctx.fillText(`연봉 ${currentSal.toLocaleString()}만원`, 80, 320);
+
+    ctx.fillStyle = "#60a5fa";
+    ctx.font = "900 124px sans-serif";
+    ctx.fillText(`상위 ${overall}%`, 80, 470);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "600 40px sans-serif";
+    if (currentAge !== "all") {
+      ctx.fillText(`${AGE_CONFIG[currentAge].label} 기준 상위 ${agePct}%`, 80, 550);
+    } else {
+      ctx.fillText("국세청 근로소득자 약 2,085만 명 기준", 80, 550);
+    }
+
+    // 바 차트
+    ctx.fillStyle = "rgba(255,255,255,0.12)";
+    ctx.fillRect(80, 620, 920, 32);
+    const fillW = Math.max(40, 920 * ((100 - Number(overall)) / 100));
+    const barGrad = ctx.createLinearGradient(80, 0, 1000, 0);
+    barGrad.addColorStop(0, "#38bdf8");
+    barGrad.addColorStop(1, "#2c5cff");
+    ctx.fillStyle = barGrad;
+    ctx.fillRect(80, 620, fillW, 32);
+
+    // 실수령 카드 박스
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillRect(80, 720, 920, 190);
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "bold 32px sans-serif";
+    ctx.fillText("예상 월 실수령액 (세후)", 120, 785);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 66px sans-serif";
+    ctx.fillText(netM, 120, 868);
+
+    // 하단 워터마크
+    ctx.fillStyle = "#64748b";
+    ctx.font = "bold 30px sans-serif";
+    ctx.fillText("내 연봉도 확인하기 👉 rulecalc.io/taxcheck-kr/salary-percentile.html", 80, 1005);
+
+    const a = document.createElement("a");
+    a.download = `연봉순위_상위${overall}퍼센트.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+    showToast("결과 카드 이미지를 저장했어요!");
+    if (typeof gtag === "function") gtag("event", "share_result_link", { method: "save_png", tool_name: "salary_percentile" });
+  });
+
+  // URL 파라미터 초기화
+  const params = new URLSearchParams(location.search);
+  if (params.get("salary")) salInput.value = params.get("salary");
+  if (params.get("age") && AGE_CONFIG[params.get("age")]) {
+    currentAge = params.get("age");
+    document.querySelectorAll("#ageGroup .sp-chip").forEach(b => {
+      b.classList.toggle("active", b.dataset.age === currentAge);
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
