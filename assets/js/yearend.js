@@ -143,7 +143,7 @@
       var need = Math.max(0, card.threshold - card.used);
       tips.push('카드 사용액이 총급여 25%(<b>' + UI.fmt(card.threshold) + '원</b>)에 <b>' + UI.fmt(need) + '원</b> 부족해 소득공제가 0원입니다. 남은 기간 체크카드·현금영수증으로 채우면 그때부터 30%가 쌓입니다.');
     } else if (card.capped) {
-      tips.push('카드 공제가 한도에 걸렸습니다. 전통시장·대중교통·문화체육 사용분은 별도 추가한도(총급여 7천만 이하 300만원)로 더 인정되니 사용처를 나눠 보세요.');
+      tips.push('카드 공제가 한도에 걸렸습니다. 전통시장·대중교통·문화체육 사용분은 기본한도와 별도 추가한도로 더 인정됩니다(이번 계산의 추가한도 ' + UI.manUnit(card.extraLimit) + ' 중 ' + UI.manUnit(card.extra) + ' 사용).');
     }
     if (r.pension.paid > 0 && r.pension.paid > E.PENSION_LIMIT) {
       tips.push('연금계좌 납입액 중 <b>' + UI.fmt(r.pension.paid - E.PENSION_LIMIT) + '원</b>은 세액공제 한도를 넘어 공제되지 않습니다.');
@@ -157,7 +157,10 @@
     if (card.reason === 'threshold') {
       UI.setText('ck1', '지금 ' + UI.fmt(Math.max(0, card.threshold - card.used)) + '원 부족 · 공제 0원');
     } else if (card.capped) {
-      UI.setText('ck1', '한도 초과 · 추가한도 최대 ' + UI.manUnit(card.extraLimit) + ' 남음');
+      var extraLeft = Math.max(0, card.extraLimit - card.extra);
+      UI.setText('ck1', card.extra > 0
+        ? '한도 초과 · 추가한도 ' + UI.manUnit(card.extra) + ' 반영 (여유 ' + UI.manUnit(extraLeft) + ')'
+        : '한도 초과 · 추가한도 0원 (전통시장·대중교통을 쓰면 최대 ' + UI.manUnit(card.extraLimit) + ')');
     } else if (card.beforeLimit > 0) {
       UI.setText('ck1', '카드 공제 ' + UI.fmt(card.deduction) + '원 인정 · 한도 여유 ' + UI.manUnit(Math.max(0, card.limit - card.beforeLimit)));
     } else {
