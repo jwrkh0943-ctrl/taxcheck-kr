@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-adsense-account" content="ca-pub-2935953160873995">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
-<title>2026·2027 퇴직금·실업급여 계산기 · 세후 실수령액</title>
-<meta name="description" content="퇴직금 세후 실수령액과 2027 구직급여 일액·지급일수(120~270일), 미사용 연차수당까지 로그인 없이 1초 만에 계산하세요.">
+<title>2027 퇴직금·실업급여·연차수당 실수령 계산기 | 구직급여 하한 68,480원 | 세금체크 KR</title>
+<meta name="description" content="2027년 기준으로 퇴직금(평균임금 30일분)과 퇴직소득세·지방소득세를 계산해 세후 실수령액을 보여주고, 최저임금 10,700원으로 정해지는 구직급여 하한 68,480원(1일 8시간)·상한 68,100원과 소정급여일수(120~270일), 미사용 연차수당까지 한 번에 계산합니다. 2026년 기준으로도 계산할 수 있습니다.">
 <link rel="canonical" href="https://rulecalc.io/taxcheck-kr/severance-unemployment-calculator.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#2c5cff">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="세금체크 KR">
-<meta property="og:title" content="2026·2027 퇴직금·실업급여 계산기 · 세후 실수령액">
-<meta property="og:description" content="퇴직금 세후 실수령액과 2027 구직급여 일액·지급일수(120~270일), 미사용 연차수당까지 로그인 없이 1초 만에 계산하세요.">
+<meta property="og:title" content="2026 퇴직금·실업급여·연차수당 실수령 계산기">
+<meta property="og:description" content="퇴직금 세후 실수령액, 구직급여 1일액과 소정급여일수, 미사용 연차수당을 한 화면에서. 2027년 최저임금 10,700원과 구직급여 상·하한 반영.">
 <meta property="og:url" content="https://rulecalc.io/taxcheck-kr/severance-unemployment-calculator.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://rulecalc.io/taxcheck-kr/assets/og-image.png">
@@ -158,8 +158,8 @@
 @media (max-width: 980px) { .calc-grid { grid-template-columns: minmax(0,1fr); } }
 .res { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 @media (min-width: 981px) { .res { position: sticky; top: 84px; } }
-.res-top { padding: 20px 22px 18px; background: linear-gradient(140deg, #2c5cff 0%, #1b3fd0 62%, #1736b4 100%); color: #fff; }
-.res-top.green { background: linear-gradient(140deg, #00b894 0%, #0a9d80 60%, #068069 100%); }
+.res-top { padding: 20px 22px 18px; background: linear-gradient(140deg, #2563eb 0%, #1d4ed8 62%, #1d4ed8 100%); color: #fff; }
+.res-top.green { background: linear-gradient(140deg, #0e9f6e 0%, #0a9d80 60%, #0b6f52 100%); }
 .res-top.slate { background: linear-gradient(140deg, #4a5b7d 0%, #2c3852 100%); }
 .res-top .lab { font-size: 13px; font-weight: 650; opacity: .9; }
 .res-top .amt { margin-top: 4px; font-size: clamp(28px, 6vw, 38px); font-weight: 800; letter-spacing: -.045em; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -198,9 +198,9 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="index.html" aria-label="세금체크 KR 홈">
-      <span class="brand-mark" aria-hidden="true">₩</span>
-      <span class="brand-name">세금체크 <span>KR</span></span>
+    <a class="brand" href="index.html" aria-label="Tools Lab 세금체크 홈">
+      <span class="brand-mark" aria-hidden="true">TL</span>
+      <span class="brand-name">Tools Lab <span>세금체크</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="index.html">연말정산</a>
@@ -214,7 +214,6 @@
       <a href="inheritance-gift-tax-calculator.html">상속·증여세</a>
       <a href="freelancer-bookkeeping-vs-expense-rate.html">경비율 vs 장부</a>
     </nav>
-    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환"></button>
   </div>
 </header>
 
@@ -664,7 +663,7 @@
         <h2>누가 만들었고, 무엇을 기준으로 계산했나</h2>
         <dl>
           <dt>운영자</dt>
-          <dd>아뜰리에랩 (대표 유기현) · 사업자등록번호 583-20-02461 · 통신판매업 신고 제2026-대전서구-1791호</dd>
+          <dd>아뜰리에랩 · 사업자등록번호 583-20-02461 · 통신판매업 신고 제2026-대전서구-1791호</dd>
           <dt>계산 기준</dt>
           <dd>근로기준법 제2조·시행령 제6조(평균임금·통상임금), 근로자퇴직급여 보장법 제4조·제8조, 소득세법 제48조·제55조(퇴직소득세), 고용보험법 제45·46·50조와 시행령 제68조(구직급여), 고용노동부 고시 제2026-60호(2027년 최저임금 10,700원).</dd>
           <dt>오차 한계</dt>
@@ -690,7 +689,10 @@
           <a href="about.html">사이트 소개</a>
           <a href="https://rulecalc.io/">전체 무료 도구</a>
         </div>
-  <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
+      <div class="f-top"><span class="mark" aria-hidden="true">TL</span>Tools Lab</div>
+    <p class="f-copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io · 사업자등록번호 583-20-02461 · 문의 <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a><br>
+    계산은 100% 브라우저 안에서 처리되며, 입력값은 서버로 전송·저장되지 않습니다. · 최종 업데이트 2026-12-14</p>
+    <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
 </footer>
     </div>
   </div>
