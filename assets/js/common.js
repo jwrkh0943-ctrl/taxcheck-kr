@@ -15,18 +15,9 @@
     }
   }
   function initTheme() {
-    var saved = null;
-    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
-    var btn = document.querySelector('.theme-toggle');
-    if (btn) {
-      btn.addEventListener('click', function () {
-        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      });
-    }
+    /* 2026-12-14: 단일 라이트 테마로 통일(다크 모드 토글 제거). 저장된 값이 남아 있어도 라이트로 고정. */
+    try { localStorage.removeItem(THEME_KEY); } catch (e) {}
+    applyTheme('light');
   }
 
   /* ----- 숫자 입력(콤마) ----- */
