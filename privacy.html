@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/style.css?v=20261206">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script async src="https://rulecalc.io/ga4.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"계산기에 입력한 값은 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"서버로 전송·저장되지 않고 브라우저 안에서만 계산되며 페이지를 닫으면 사라집니다. 브라우저에 남는 것은 다크/라이트 모드 설정 taxkr-theme 하나뿐입니다."}},{"@type":"Question","name":"개인정보 삭제를 요청하면 얼마나 걸리나요?","acceptedAnswer":{"@type":"Answer","text":"개인정보 보호법 시행령 제41조에 따라 열람·정정·삭제·처리정지 요구를 받으면 10일 이내에 결정하고 결과를 통지합니다. jwrkh0943@gmail.com으로 요청할 수 있습니다."}},{"@type":"Question","name":"쿠키를 거부해도 계산기를 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 계산기는 전부 브라우저 안에서 동작해 쿠키 없이도 같은 결과가 나옵니다. GA4와 광고 쿠키는 브라우저 설정이나 광고 설정에서 거부할 수 있습니다."}},{"@type":"Question","name":"광고에 제가 입력한 금액이 쓰이나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 계산기 입력값은 AdSense로 전달되지 않습니다. 맞춤 광고에 쓰이는 것은 Google의 광고 쿠키뿐이며 Google 광고 설정(myadcenter.google.com)에서 끌 수 있습니다."}}]}</script>
 </head>
 <body>
 <header class="site-header">
@@ -85,7 +86,68 @@
     </div>
   </div>
 
-  <footer class="page-foot">
+  
+  <div class="card" id="rights">
+    <div class="card-head"><h2>6. 개인정보 보호 법령 기준과 실전 예시</h2></div>
+    <div class="card-body">
+      <p style="font-size:14.5px;color:var(--text-2);line-height:1.8">이 사이트가 실제로 다루는 정보는 아래 세 가지가 전부입니다. 각 항목이 어떤 법령 기준에 따라 처리되고, 문제가 생겼을 때 어떤 절차와 기간이 적용되는지 정리했습니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="sr-only">이 사이트의 개인정보 처리 실전 예시</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">실제 값·기간</th><th scope="col">처리 방식</th></tr></thead>
+          <tbody>
+            <tr><td>계산기 입력값</td><td>급여·카드·월세 등 0건을 서버로 전송·저장</td><td>브라우저 메모리에서만 계산되고 페이지를 닫으면 사라집니다. <code>assets/js/tax-engine.js</code>가 네트워크 요청 없이 실행됩니다.</td></tr>
+            <tr><td>브라우저 로컬 저장소</td><td><code>taxkr-theme</code> 1개 키</td><td>다크/라이트 모드 선택만 저장하며 서버로 전송하지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 즉시 삭제됩니다.</td></tr>
+            <tr><td>방문 통계 쿠키</td><td><code>_ga</code> — Google Analytics 기본 만료 2년</td><td>방문 통계용이며 계산 입력값은 포함되지 않습니다. 브라우저 설정이나 차단 부가기능으로 거부할 수 있습니다.</td></tr>
+            <tr><td>문의 메일</td><td>답변 처리 후 불필요해지면 지체 없이 파기</td><td>전자적 파일은 복원이 불가능한 방법으로 삭제합니다. 삭제 요청은 <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a>으로 보내면 됩니다.</td></tr>
+            <tr><td>열람·정정·삭제·처리정지 요구</td><td>요구 접수 후 10일 이내 결정·통지</td><td>개인정보 보호법 시행령 제41조에 따른 처리 기한입니다. 요구가 거절되면 그 사유와 불복 방법을 함께 알려드립니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:15.5px;margin:18px 0 8px;color:var(--text)">적용 법령과 공식 출처</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="sr-only">개인정보 보호 법령 근거 표</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">근거 조문</th><th scope="col">공식 출처</th></tr></thead>
+          <tbody>
+            <tr><td>수집 최소화·목적 제한</td><td>처리 목적에 필요한 최소한의 정보만 수집</td><td>개인정보 보호법 제3조·제15조</td><td><a href="https://www.law.go.kr/법령/개인정보보호법" target="_blank" rel="noopener">law.go.kr · 개인정보 보호법</a></td></tr>
+            <tr><td>파기 시기와 방법</td><td>목적 달성 시 지체 없이 파기, 전자적 파일은 복원 불가능하게 삭제</td><td>개인정보 보호법 제21조, 시행령 제16조</td><td><a href="https://www.law.go.kr/법령/개인정보보호법" target="_blank" rel="noopener">law.go.kr · 개인정보 보호법</a> · <a href="https://www.law.go.kr/법령/개인정보보호법시행령" target="_blank" rel="noopener">시행령</a></td></tr>
+            <tr><td>정보주체의 권리</td><td>열람(제35조)·정정·삭제(제36조)·처리정지(제37조) 요구</td><td>개인정보 보호법 제35조~제37조</td><td><a href="https://www.law.go.kr/법령/개인정보보호법" target="_blank" rel="noopener">law.go.kr · 개인정보 보호법</a></td></tr>
+            <tr><td>요구 처리 기한</td><td>열람·정정·삭제·처리정지 요구를 받은 날부터 10일 이내 결정·통지</td><td>개인정보 보호법 시행령 제41조</td><td><a href="https://www.law.go.kr/법령/개인정보보호법시행령" target="_blank" rel="noopener">law.go.kr · 시행령</a></td></tr>
+            <tr><td>침해 구제·상담</td><td>개인정보 침해 신고·상담(국번없이 118), 분쟁조정 신청</td><td>개인정보 보호법 제62조·제66조</td><td><a href="https://privacy.kisa.or.kr/" target="_blank" rel="noopener">KISA 개인정보침해신고센터</a> · <a href="https://www.kopico.go.kr/" target="_blank" rel="noopener">개인정보 분쟁조정위원회</a></td></tr>
+            <tr><td>정책 감독 기관</td><td>개인정보 보호위원회</td><td>개인정보 보호법 제7조</td><td><a href="https://www.pipc.go.kr/" target="_blank" rel="noopener">개인정보보호위원회</a></td></tr>
+            <tr><td>쿠키·광고 설정</td><td>맞춤 광고 끄기, Google 쿠키 정책 확인</td><td>Google 광고 설정·쿠키 정책</td><td><a href="https://myadcenter.google.com" target="_blank" rel="noopener">Google 광고 설정</a> · <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">Google 쿠키 정책</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px">공식 출처 확인일 2026년 12월 21일. 이 방침은 법령 개정이나 서비스 변경 시 갱신합니다.</p>
+
+      <div class="checklist" style="margin-top:14px">
+        <article class="check-item"><span class="idx">1</span><div><h3>계산 입력값은 서버로 가지 않습니다</h3><p>급여·카드·월세 값은 브라우저 안에서만 계산됩니다. 브라우저 개발자도구의 네트워크 탭에서 요청이 없는 것을 직접 확인할 수 있습니다.</p></div></article>
+        <article class="check-item"><span class="idx">2</span><div><h3>브라우저에 남는 것은 테마 값 하나</h3><p><code>taxkr-theme</code> 저장 항목 하나뿐이며, 브라우저 설정에서 사이트 데이터를 지우면 즉시 삭제됩니다.</p></div></article>
+        <article class="check-item"><span class="idx">3</span><div><h3>GA4 쿠키를 거부해도 계산은 그대로</h3><p><code>_ga</code> 쿠키는 방문 통계용이며 계산 입력값은 포함되지 않습니다. 차단 부가기능이나 브라우저 설정으로 거부할 수 있습니다.</p></div></article>
+        <article class="check-item"><span class="idx">4</span><div><h3>맞춤 광고는 직접 끌 수 있습니다</h3><p>Google 광고 설정(myadcenter.google.com)에서 맞춤 광고를 끌 수 있고, 제3자 광고 쿠키는 aboutads.info에서 거부할 수 있습니다.</p></div></article>
+        <article class="check-item"><span class="idx">5</span><div><h3>문의 메일은 처리 후 지체 없이 파기</h3><p>답변에 필요하지 않게 된 문의 메일은 복원이 불가능한 방법으로 삭제합니다. 삭제를 원하면 같은 주소로 요청해 주세요.</p></div></article>
+        <article class="check-item"><span class="idx">6</span><div><h3>권리 행사는 10일 이내에 결정·통지</h3><p>열람·정정·삭제·처리정지 요구는 개인정보 보호법 시행령 제41조에 따라 10일 이내에 결과를 알려드립니다.</p></div></article>
+        <article class="check-item"><span class="idx">7</span><div><h3>외부 링크는 그 사이트의 방침이 적용됩니다</h3><p>홈택스 등 외부 사이트로 이동하면 해당 사이트의 개인정보 처리 방침을 따르며, 이 사이트는 그 내용에 책임지지 않습니다.</p></div></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="privacy-faq">
+    <div class="card-head"><h2>7. 자주 묻는 질문</h2></div>
+    <div class="card-body">
+      <div class="faq">
+        <details><summary>계산기에 입력한 값은 어디에 저장되나요?</summary><div class="answer"><p>서버로 전송·저장되지 않고 브라우저 안에서만 계산되며 페이지를 닫으면 사라집니다. 브라우저에 남는 것은 다크/라이트 모드 설정 <code>taxkr-theme</code> 하나뿐입니다.</p></div></details>
+        <details><summary>개인정보 삭제를 요청하면 얼마나 걸리나요?</summary><div class="answer"><p>개인정보 보호법 시행령 제41조에 따라 열람·정정·삭제·처리정지 요구를 받으면 10일 이내에 결정하고 결과를 통지합니다. <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a>으로 요청할 수 있습니다.</p></div></details>
+        <details><summary>쿠키를 거부해도 계산기를 쓸 수 있나요?</summary><div class="answer"><p>네. 계산기는 전부 브라우저 안에서 동작해 쿠키 없이도 같은 결과가 나옵니다. GA4와 광고 쿠키는 브라우저 설정이나 광고 설정에서 거부할 수 있습니다.</p></div></details>
+        <details><summary>광고에 제가 입력한 금액이 쓰이나요?</summary><div class="answer"><p>아니요. 계산기 입력값은 AdSense로 전달되지 않습니다. 맞춤 광고에 쓰이는 것은 Google의 광고 쿠키뿐이며 Google 광고 설정(myadcenter.google.com)에서 끌 수 있습니다.</p></div></details>
+      </div>
+    </div>
+  </div>
+
+<footer class="page-foot">
     <div class="foot-links">
       <a href="index.html">연말정산 계산기</a>
       <a href="side-job.html">N잡·사업자 세금</a>
