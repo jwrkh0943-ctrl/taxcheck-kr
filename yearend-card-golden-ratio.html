@@ -41,6 +41,70 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
 .badge-soft { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; background: var(--brand-soft); color: var(--brand); }
 .badge-soft.warn { background: var(--coral-soft); color: var(--coral); }
 .badge-soft.ok { background: var(--mint-soft); color: var(--mint); }
+
+  /* ---------- 결론 먼저: 한 줄 요약 ---------- */
+  .answer-first {
+    margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-soft) 88%, #fff), var(--card));
+    border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--line));
+    border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  html[data-theme="dark"] .answer-first { background: linear-gradient(135deg, var(--brand-soft), var(--card)); }
+  .answer-first .af-tag {
+    flex: 0 0 auto; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: var(--brand);
+    background: var(--card); border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--line));
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .answer-first .af-text {
+    flex: 1 1 320px; min-width: 0; margin: 0; font-size: 15px; font-weight: 750;
+    letter-spacing: -.02em; line-height: 1.5; color: var(--text);
+  }
+  .answer-first .af-text b { color: var(--brand); font-variant-numeric: tabular-nums; }
+  .answer-first .af-note { flex: 1 1 100%; margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 560px) {
+    .answer-first { padding: 12px 14px; }
+    .answer-first .af-text { font-size: 14px; }
+  }
+
+  /* ---------- 지금 할 수 있는 것 + 연관 계산기 ---------- */
+  .next-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+  @media (max-width: 860px) { .next-grid { grid-template-columns: minmax(0, 1fr); } }
+  .next-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow); }
+  .next-card h2 { font-size: 15.5px; letter-spacing: -.02em; }
+  .next-card .nc-lede { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .next-list { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .next-list li { position: relative; padding-left: 27px; font-size: 13px; color: var(--text-2); line-height: 1.64; }
+  .next-list li .n {
+    position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 7px;
+    background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 800;
+    display: grid; place-items: center;
+  }
+  .next-list b { color: var(--text); }
+  .next-list a { font-weight: 750; }
+  .chain-list { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .chain-list a {
+    display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--card-2); color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.45;
+  }
+  .chain-list a:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); text-decoration: none; }
+  .chain-list small { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+
+  /* ---------- 신뢰 정보 (E-E-A-T) ---------- */
+  .trustbox {
+    margin-top: 22px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--card-2); padding: 16px 18px; font-size: 12.8px; color: var(--text-2); line-height: 1.7;
+  }
+  .trustbox h2 { font-size: 14.5px; margin-bottom: 4px; letter-spacing: -.02em; }
+  .trustbox dl { margin: 8px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; }
+  .trustbox dt { font-weight: 750; color: var(--text); }
+  .trustbox dd { margin: 0; }
+  @media (max-width: 560px) {
+    .trustbox dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .trustbox dt { margin-top: 7px; }
+  }
+  .src-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-2); line-height: 1.8; }
+  .src-list a { text-decoration: underline; text-underline-offset: 2px; }
+  .table-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
 </style>
 <script type="application/ld+json">
 {
@@ -82,7 +146,15 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
     { "@type": "Question", "name": "월세가 연 1,000만원을 넘으면 초과분은 어떻게 되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "2026년 귀속 월세 세액공제 대상 금액은 연 1,000만원까지입니다. 초과분은 세액공제가 되지 않습니다. 한도를 연 1,400만원으로 올리는 조세특례제한법 개정안이 2026년 12월 2일 국회 본회의를 통과했으나 공포 전이고, 2027년 1월 1일 이후 지급하는 월세부터 적용되므로 2026년 귀속에는 1,000만원이 적용됩니다." } },
     { "@type": "Question", "name": "계산 결과가 회사 연말정산과 똑같나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 이 계산기는 근로소득공제, 기본공제(본인), 자녀세액공제, 근로소득세액공제, 표준세액공제, 신용카드 등 소득공제, 월세 세액공제만 반영합니다. 연금계좌, 보험료, 의료비, 교육비, 기부금, 주택자금 공제와 부양가족 공제는 빠져 있어 실제 환급액과 차이가 날 수 있습니다. 정확한 금액은 홈택스 연말정산 미리보기나 회사 정산 결과로 확인하세요." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 이 계산기는 근로소득공제, 기본공제(본인), 자녀세액공제, 근로소득세액공제, 표준세액공제, 신용카드 등 소득공제, 월세 세액공제만 반영합니다. 연금계좌, 보험료, 의료비, 교육비, 기부금, 주택자금 공제와 부양가족 공제는 빠져 있어 실제 환급액과 차이가 날 수 있습니다. 정확한 금액은 홈택스 연말정산 미리보기나 회사 정산 결과로 확인하세요." } },
+    { "@type": "Question", "name": "카드 소득공제 문턱(총급여 25%)은 총급여별로 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총급여 3,000만 원은 750만 원, 4,500만 원은 1,125만 원, 5,500만 원은 1,375만 원, 7,000만 원은 1,750만 원, 8,000만 원은 2,000만 원입니다. 이 금액을 넘는 사용액부터 공제가 시작됩니다." } },
+    { "@type": "Question", "name": "카드 소득공제는 어디서 확인하고 무엇을 준비하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "카드사 앱이나 홈페이지의 '연간 사용금액'에서 신용카드·체크카드 사용액을 확인하고, 국세청 연말정산 간소화 서비스(2027년 1월 중순 개방)에서 카드·현금영수증 자료를 확인합니다. 2027년 1~2월 회사에 소득공제 신고서를 낼 때 별도 카드 서류는 필요 없지만, 월세 세액공제를 받으려면 임대차계약서 사본·주민등록등본·월세 지급 증빙을 내야 합니다." } },
+    { "@type": "Question", "name": "12월 지출 1만 원을 더 쓰면 세금이 얼마나 줄어드나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총급여 5,500만 원(한계세율 15%)·문턱 통과·기본한도 여유 상태에서 체크카드·현금영수증으로 1만 원을 더 쓰면 추가 공제 3,000원, 소득세와 지방소득세를 합쳐 495원이 줄어듭니다. 전통시장·대중교통이면 추가 공제 4,000원으로 660원이 줄어듭니다. 기본한도가 이미 찼다면 이 효과는 0원입니다." } },
+    { "@type": "Question", "name": "12월 카드값은 언제 결제해야 2026년 사용분에 들어가나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 31일까지 결제(승인)된 금액이 2026년 사용분입니다. 1월에 청구되더라도 결제일이 12월이면 이번 연말정산에 반영됩니다. 할부 구입은 구입(결제) 시점에 전액 반영되고, 취소·환불된 금액과 해외 가맹점 사용액은 제외됩니다." } }
   ]
 }
 </script>
@@ -123,6 +195,12 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
       <span class="pill">총급여 25% 문턱 자동 판정</span>
       <span class="pill">카드 15% · 체크 30% · 시장·교통 40%</span>
       <span class="pill">월세 세액공제 유불리 비교</span>
+    </div>
+
+    <div class="answer-first" id="answerFirst">
+      <span class="af-tag">한 줄 요약</span>
+      <p class="af-text" id="afText">총급여 5,500만 원·12월 예산 300만 원이면 추천 배분으로 세금을 <b>156,750원</b> 더 아낍니다</p>
+      <p class="af-note" id="afNote">2026년 사용분 기준 · 이미 쓴 1,760만 원은 총급여 25% 문턱(1,375만 원) 통과 → 카드 소득공제 1,285,000원 · 12월 예산 300만 원을 전통시장·대중교통 50만 + 체크카드 250만으로 나누면 추가 공제 950,000원·추가 절세 156,750원(연 368,775원). 전부 신용카드면 117,562원에 그칩니다.</p>
     </div>
   </section>
 
@@ -335,6 +413,27 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
     </aside>
   </div>
 
+  <div class="next-grid">
+    <section class="next-card">
+      <h2>이 결과일 때 할 수 있는 것 3가지</h2>
+      <p class="nc-lede">12월 31일 전에 순서대로 실행할 세 가지.</p>
+      <ul class="next-list">
+        <li><span class="n">1</span><b>문턱까지는 신용카드, 넘긴 뒤는 체크카드·현금영수증.</b> 총급여 25% 문턱은 공제율이 낮은 신용카드부터 차감되므로, 문턱을 넘긴 뒤 남은 지출은 체크·현금영수증(30%)으로 결제해야 공제가 두 배가 됩니다.</li>
+        <li><span class="n">2</span><b>기본한도가 찼으면 남은 추가한도로.</b> 전통시장·대중교통은 40%로 계산되고 총급여 7,000만 원 이하 300만 원(초과 200만 원) 추가한도가 별도입니다. 그것도 차면 연금저축·IRP(최대 900만 원 세액공제)로 절세를 옮기세요.</li>
+        <li><span class="n">3</span><b>월세는 세액공제와 현금영수증 중 유리한 하나만.</b> 무주택 세대주이고 총급여 8,000만 원 이하면 월세 세액공제(17%·15%)가 보통 유리합니다. 같은 월세로 둘 다 받으면 나중에 추징될 수 있습니다.</li>
+      </ul>
+    </section>
+    <section class="next-card">
+      <h2>이어서 볼 계산기</h2>
+      <p class="nc-lede">카드·월세 공제를 확인했다면 이어서.</p>
+      <ul class="chain-list">
+        <li><a href="yearend-tax-credit-guide.html">월세·신용카드 공제 계산기 — 공제 한도표와 월세 17%·15%<small>카드 25% 문턱·자녀 수별 한도·월세 요건 정리</small></a></li>
+        <li><a href="card-deduction-calculator.html">신용카드 소득공제 계산기 — 결제수단별 공제액만 따로<small>신용 15%·체크 30%·전통시장·대중교통 40%</small></a></li>
+        <li><a href="index.html">연말정산 환급금 계산기 — 연금·의료비까지 넣은 전체 환급액<small>세금체크 KR 연말정산 계산기 (허브)</small></a></li>
+      </ul>
+    </section>
+  </div>
+
   <section class="section-block">
     <div class="section-head">
       <div>
@@ -443,6 +542,169 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
     </div></div>
   </section>
 
+  <!-- ================= 결제 시점 ================= -->
+  <section class="section-block" id="q-when">
+    <div class="section-head">
+      <div>
+        <h2>12월 카드값, 언제까지 결제해야 2026년 사용분에 들어가나요?</h2>
+        <p>기준은 청구일이 아니라 결제(승인)일입니다. 2026년 12월 31일까지 승인된 금액이 이번 연말정산에 들어갑니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="sr-only">결제 시점·조건별 2026년 귀속 인정 여부</caption>
+          <thead><tr><th scope="col">결제 시점·조건</th><th scope="col">2026년 귀속 인정</th></tr></thead>
+          <tbody>
+            <tr><td class="k">12월 31일까지 결제(승인), 1월 청구</td><td>인정 — 결제일이 12월이면 2026년 사용분</td></tr>
+            <tr><td class="k">2027년 1월 1일 이후 결제</td><td>2027년 사용분(내년 연말정산)</td></tr>
+            <tr><td class="k">12월 구입, 6개월 할부</td><td>구입(결제) 시점에 전액 2026년 사용분</td></tr>
+            <tr><td class="k">12월 말 결제 후 1월 취소·환불</td><td>2026년 사용액에서 제외</td></tr>
+            <tr><td class="k">해외 가맹점 결제</td><td>공제 대상 아님</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">국세청 상담 사례(신용카드 등 사용액) 기준입니다. 2026년 11월 30일에 6개월 할부로 구입했다면 2026년 연말정산에서 물품가격 전액을 소득공제 받습니다. 반대로 12월에 예약만 하고 1월에 결제·승인됐다면 2027년 사용분이 됩니다.</p>
+      <p style="margin-top:10px">12월 31일이 지나기 전에 확인할 것은 두 가지입니다. ① 지금까지 쓴 금액 합계가 총급여의 25%를 넘었는지 ② 카드 소득공제 기본한도가 남아 있는지. 두 가지 모두 <a href="index.html">연말정산 환급금 계산기</a>에서 1분 안에 확인할 수 있습니다.</p>
+    </div></div>
+  </section>
+
+  <!-- ================= 총급여별 문턱·한도 ================= -->
+  <section class="section-block" id="q-threshold">
+    <div class="section-head">
+      <div>
+        <h2>총급여별 카드 소득공제 문턱(25%)과 한도는 얼마인가요?</h2>
+        <p>문턱 ＝ 총급여 × 25%. 이 금액을 넘는 사용액부터 공제가 시작됩니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="sr-only">2026년 귀속 총급여별 카드 소득공제 문턱과 한도</caption>
+          <thead><tr><th scope="col">총급여</th><th scope="col">25% 문턱</th><th scope="col">기본한도 (자녀 0 / 1명 / 2명 이상)</th><th scope="col">추가한도</th></tr></thead>
+          <tbody>
+            <tr><td class="k">3,000만 원</td><td>750만 원</td><td>300 / 350 / 400만 원</td><td>300만 원</td></tr>
+            <tr><td class="k">4,500만 원</td><td>1,125만 원</td><td>300 / 350 / 400만 원</td><td>300만 원</td></tr>
+            <tr><td class="k">5,500만 원</td><td>1,375만 원</td><td>300 / 350 / 400만 원</td><td>300만 원</td></tr>
+            <tr><td class="k">7,000만 원</td><td>1,750만 원</td><td>300 / 350 / 400만 원</td><td>300만 원</td></tr>
+            <tr><td class="k">7,200만 원</td><td>1,800만 원</td><td>250 / 275 / 300만 원</td><td>200만 원</td></tr>
+            <tr><td class="k">8,000만 원</td><td>2,000만 원</td><td>250 / 275 / 300만 원</td><td>200만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">추가한도는 전통시장·대중교통·문화체육(2026년 사용분) 추가분에만 적용되고, 기본한도를 넘는 금액 중 작은 값까지 인정됩니다. 문턱 금액은 공제율이 낮은 신용카드(15%)부터 차감된다는 점을 기억하세요.</p>
+    </div></div>
+  </section>
+
+  <!-- ================= 확인 방법·준비물 ================= -->
+  <section class="section-block" id="q-check">
+    <div class="section-head">
+      <div>
+        <h2>카드 소득공제는 어디서 확인하고 무엇을 준비하나요?</h2>
+        <p>카드사 앱 → 국세청 간소화 → 회사 제출 순서로 확인하면 됩니다.</p>
+      </div>
+    </div>
+    <div class="checklist">
+      <article class="check-item"><span class="idx">1</span><div><h3>카드사 앱의 '연간 사용금액'으로 먼저 확인</h3><p>신용카드사·체크카드사 앱에서 1월 1일~12월 31일 사용금액을 확인합니다. 가족카드는 카드 명의자(사용자) 기준으로 잡히고, 맞벌이 부부는 각자 사용액을 합산할 수 없습니다.</p></div></article>
+      <article class="check-item"><span class="idx">2</span><div><h3>국세청 연말정산 간소화 서비스(2027년 1월)</h3><p>2027년 1월 중순에 <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">홈택스</a> 연말정산 간소화 서비스가 열리면 카드·현금영수증·전통시장·대중교통 자료가 올라옵니다. 빠진 자료가 있으면 카드사에 요청합니다.</p></div></article>
+      <article class="check-item"><span class="idx">3</span><div><h3>회사에 낼 때는 카드 서류가 필요 없습니다</h3><p>2027년 1~2월 회사에 내는 '소득·세액공제 신고서'에 간소화 자료 수치가 자동 반영됩니다. 다만 월세 세액공제를 받으려면 임대차계약서 사본·주민등록등본·월세 지급 증빙을 따로 준비해야 합니다.</p></div></article>
+      <article class="check-item"><span class="idx">4</span><div><h3>공제되지 않는 사용액은 미리 빼 두세요</h3><p>해외 가맹점 사용액, 현금서비스, 취소·환불된 금액, 세금·보험료·아파트 관리비·도로통행료, 상품권 구입비는 카드 소득공제 대상이 아닙니다. 회사 경비로 처리한 카드값도 빼야 합니다.</p></div></article>
+    </div>
+  </section>
+
+  <!-- ================= 1만 원의 절세 효과 ================= -->
+  <section class="section-block" id="q-marginal">
+    <div class="section-head">
+      <div>
+        <h2>12월 1만 원을 더 쓰면 세금이 얼마나 줄어드나요?</h2>
+        <p>총급여 5,500만 원 · 문턱 통과 · 기본한도가 남아 있는 상태에서 1만 원을 더 쓸 때의 증가분입니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">결제수단</th><th scope="col">1만 원 추가 시 공제</th><th scope="col">절세액(소득세+지방소득세)</th></tr></thead>
+          <tbody>
+            <tr><td class="k">체크카드·현금영수증</td><td>3,000원</td><td><b>495원</b></td></tr>
+            <tr><td class="k">전통시장·대중교통</td><td>4,000원</td><td><b>660원</b></td></tr>
+            <tr><td class="k">기본한도 소진 후</td><td>0원</td><td><b>0원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">한계세율 15%(지방소득세 10% 포함 16.5%) 기준입니다. 기본한도 300만 원 중 1,285,000원을 써서 1,715,000원이 남았을 때의 값이며, 기본한도가 차면 더 써도 절세액은 0원이 됩니다. 전통시장·대중교통은 추가한도가 남아 있는 동안 40%가 그대로 적용됩니다.</p>
+    </div></div>
+  </section>
+
+  <!-- ================= 예시 계산 ================= -->
+  <section class="section-block" id="examples">
+    <div class="section-head">
+      <div>
+        <h2>12월 카드 황금비율 계산 예시 3가지</h2>
+        <p>아래 금액은 이 페이지의 계산기 엔진(GoldenKR.analyze)으로 그대로 계산한 값입니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 style="font-size:16px">예시 1 · 12월 예산 300만 원, 결제수단별 추천 배분</h2>
+        <p>12월 예산 3,000,000원 중 전통시장·대중교통으로 쓸 금액을 500,000원으로 넣은 경우입니다.</p>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>상황</th><th>추천 배분</th><th>추가 소득공제</th><th>추가 절세액</th><th>전부 신용카드면</th></tr></thead>
+            <tbody>
+              <tr><td class="k">총급여 5,500만 · 지금까지 1,760만(문턱 1,375만 통과)</td><td>전통시장·대중교통 50만 + 체크·현금 250만</td><td><b>950,000원</b></td><td><b>156,750원</b></td><td>117,562원</td></tr>
+              <tr><td class="k">총급여 5,500만 · 지금까지 1,100만(문턱 275만 부족)</td><td>신용카드 275만 + 전통시장·대중교통 25만</td><td><b>100,000원</b></td><td><b>16,500원</b></td><td>12,375원</td></tr>
+              <tr><td class="k">총급여 4,200만 · 지금까지 700만(문턱 350만 부족) · 예산 200만</td><td>신용카드 200만(문턱 미달)</td><td><b>0원</b></td><td><b>0원</b></td><td>0원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">둘째 줄은 남은 예산으로 문턱 275만 원을 신용카드로 먼저 채우고, 나머지 25만 원을 40% 구간에 넣은 결과입니다. 같은 돈을 전부 신용카드로 써도 12,375원에 그쳐 추천 배분이 4,125원 더 유리합니다. 셋째 줄처럼 12월 예산을 다 써도 문턱을 넘지 못하면 배분과 관계없이 공제는 0원입니다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head">
+        <h2 style="font-size:16px">예시 2 · 카드 소득공제 문턱·한도 3단계</h2>
+        <p>같은 계산기로 지금까지 사용액의 공제 상태만 본 결과입니다(12월 예산 0원).</p>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>상태</th><th>총급여 · 지금까지 사용액</th><th>문턱(25%)</th><th>카드 소득공제</th></tr></thead>
+            <tbody>
+              <tr><td class="k">문턱 미달</td><td>총급여 4,200만 · 700만(신용 500·체크 150·시장 20·교통 30)</td><td>1,050만 원</td><td><b>0원</b></td></tr>
+              <tr><td class="k">한도 이내</td><td>총급여 5,500만 · 1,760만(신용 1,200·체크 400·시장 50·교통 80·문화 30)</td><td>1,375만 원</td><td><b>1,285,000원</b></td></tr>
+              <tr><td class="k">기본한도 포화</td><td>총급여 7,200만 · 2,850만(신용 2,000·체크 600·시장 150·교통 100)</td><td>1,800만 원</td><td><b>3,100,000원</b> (기본 250만 + 추가 60만)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">셋째 줄은 총급여 7,000만 원 초과라 기본한도 250만 원이지만, 전통시장·대중교통 40%로 계산된 초과분 60만 원이 추가한도(200만 원) 안에서 더해진 경우입니다. 상태별로 '문턱 통과 · 30% 공제 구간', '기본한도 포화 · 추가한도 남음' 같은 안내 문구가 결과 카드에 표시됩니다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head">
+        <h2 style="font-size:16px">예시 3 · 월세 세액공제 vs 현금영수증 소득공제</h2>
+        <p>같은 월세를 세액공제로 받을 때와 현금영수증 소득공제로 돌릴 때의 소득세 + 지방소득세 총부담세액입니다.</p>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>총급여 · 월세</th><th>세액공제 선택 시</th><th>현금영수증 선택 시</th><th>유리한 쪽</th></tr></thead>
+            <tbody>
+              <tr><td class="k">4,500만 · 840만(월 70만)<br>카드 880만(문턱 1,125만 미달)</td><td><b>1,514,700원</b><br>(세액공제 1,428,000원)</td><td>2,634,775원</td><td><b>세액공제</b> 1,120,075원 유리</td></tr>
+              <tr><td class="k">5,500만 · 1,200만(월 100만)<br>카드 1,760만(문턱 1,375만 통과)</td><td><b>2,570,975원</b><br>(세액공제 1,700,000원)</td><td>3,914,350원</td><td><b>세액공제</b> 1,343,375원 유리</td></tr>
+              <tr><td class="k">8,500만 · 840만(월 70만)<br>카드 2,130만(문턱 2,125만 통과)</td><td><b>11,313,720원</b><br>(세액공제 대상 아님)</td><td>10,615,440원</td><td><b>현금영수증</b> 698,280원 유리</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">셋째 줄처럼 총급여 8,000만 원을 넘으면 월세 세액공제는 0원이고, 요건을 못 갖춘 월세는 홈택스에서 주택임차료 현금영수증을 발급받아 30% 소득공제로 돌릴 수 있습니다. 두 방법은 같은 월세로 함께 받을 수 없습니다.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section-block" id="faq">
     <div class="section-head"><div><h2>자주 묻는 질문</h2><p>12월 카드 비율에서 가장 많이 묻는 것.</p></div></div>
     <div class="faq">
@@ -469,6 +731,22 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
       <details>
         <summary>계산 결과가 회사 연말정산과 똑같나요?</summary>
         <div class="answer"><p>아닙니다. 근로소득공제, 기본공제(본인), 자녀세액공제, 근로소득세액공제, 표준세액공제, 신용카드 등 소득공제, 월세 세액공제만 반영합니다. 연금계좌·보험료·의료비·교육비·기부금·주택자금 공제와 부양가족 공제는 빠져 있어 실제 환급액과 차이가 날 수 있습니다. 정확한 금액은 홈택스 연말정산 미리보기나 회사 정산 결과로 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>카드 소득공제 문턱(총급여 25%)은 총급여별로 얼마인가요?</summary>
+        <div class="answer"><p>총급여 3,000만 원은 750만 원, 4,500만 원은 1,125만 원, 5,500만 원은 1,375만 원, 7,000만 원은 1,750만 원, 8,000만 원은 2,000만 원입니다. 이 금액을 넘는 사용액부터 공제가 시작됩니다.</p></div>
+      </details>
+      <details>
+        <summary>카드 소득공제는 어디서 확인하고 무엇을 준비하나요?</summary>
+        <div class="answer"><p>카드사 앱이나 홈페이지의 '연간 사용금액'에서 신용카드·체크카드 사용액을 확인하고, 국세청 연말정산 간소화 서비스(2027년 1월 중순 개방)에서 카드·현금영수증 자료를 확인합니다. 2027년 1~2월 회사에 소득공제 신고서를 낼 때 별도 카드 서류는 필요 없지만, 월세 세액공제를 받으려면 임대차계약서 사본·주민등록등본·월세 지급 증빙을 내야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>12월 지출 1만 원을 더 쓰면 세금이 얼마나 줄어드나요?</summary>
+        <div class="answer"><p>총급여 5,500만 원(한계세율 15%)·문턱 통과·기본한도 여유 상태에서 체크카드·현금영수증으로 1만 원을 더 쓰면 추가 공제 3,000원, 소득세와 지방소득세를 합쳐 495원이 줄어듭니다. 전통시장·대중교통이면 추가 공제 4,000원으로 660원이 줄어듭니다. 기본한도가 이미 찼다면 이 효과는 0원입니다.</p></div>
+      </details>
+      <details>
+        <summary>12월 카드값은 언제 결제해야 2026년 사용분에 들어가나요?</summary>
+        <div class="answer"><p>2026년 12월 31일까지 결제(승인)된 금액이 2026년 사용분입니다. 1월에 청구되더라도 결제일이 12월이면 이번 연말정산에 반영됩니다. 할부 구입은 구입(결제) 시점에 전액 반영되고, 취소·환불된 금액과 해외 가맹점 사용액은 제외됩니다.</p></div>
       </details>
     </div>
   </section>
@@ -509,6 +787,41 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
     </div>
   </section>
 
+  <section class="section-block" id="sources">
+    <div class="section-head">
+      <div>
+        <h2>출처와 기준일</h2>
+        <p>2026년 12월 22일 확인 · 2026년 사용분(2027년 1~2월 정산) 기준.</p>
+      </div>
+    </div>
+    <ul class="src-list">
+      <li>조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제) · 제95조의2(월세액에 대한 세액공제) — <a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">국가법령정보센터</a></li>
+      <li>소득세법 제47조·제55조·제59조·제59조의4(근로소득공제·세율·근로소득세액공제·표준세액공제) — <a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">국가법령정보센터</a></li>
+      <li>국세청 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938&amp;mi=6645" target="_blank" rel="noopener">2026년 귀속 연말정산 종합 안내</a> — 카드 공제율·한도, 월세액 세액공제</li>
+      <li>국세청 상담 Q&amp;A <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11898&amp;mi=1318" target="_blank" rel="noopener">신용카드 등 사용액</a> — 할부 구입시점, 해외·면세점 사용 제외, 가족카드·맞벌이 기준</li>
+      <li>국세청 상담 Q&amp;A <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11906&amp;mi=1318" target="_blank" rel="noopener">월세세액공제</a> — 대상자·요건·전입신고</li>
+      <li>국세청 보도참고자료 <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1348212" target="_blank" rel="noopener">「자주 하는 연말정산 실수! 오답노트를 공개합니다」</a>(2026. 1. 23.)</li>
+      <li>2026. 12. 2. 국회 본회의 통과 조세특례제한법 개정(2027. 1. 1. 시행 예정) — 대중교통 40% 폐지, 추가한도 200만·100만 원, 문화체육 요건 폐지, 월세 한도 1,400만 원</li>
+    </ul>
+    <p class="disclosure" style="margin-top:10px">이 계산기는 참고용입니다. 실제 환급액은 연금계좌·보험료·의료비·교육비·기부금 등 다른 공제와 회사 정산 방식에 따라 달라질 수 있습니다. 정확한 금액은 국세청 홈택스 연말정산 미리보기나 회사 정산 결과로 확인하세요.</p>
+  </section>
+
+  <section class="trustbox" id="trust" aria-label="운영자와 계산 기준">
+    <h2>누가 만들었고, 무엇을 기준으로 계산했나</h2>
+    <dl>
+      <dt>운영자</dt>
+      <dd>아뜰리에랩 · 사업자등록번호 583-20-02461 · 통신판매업 신고 제2026-대전서구-1791호</dd>
+      <dt>계산 기준</dt>
+      <dd>조세특례제한법 제126조의2(신용카드 등 소득공제)·제95조의2(월세액 세액공제), 소득세법 제47조·제55조·제59조·제59조의4(표준세액공제), 2026년 사용분 기준. 신용카드 15%·체크·현금영수증 30%·전통시장·대중교통 40%·문화체육 30%, 기본한도 300/350/400만 원(7,000만 원 초과 250/275/300만 원), 추가한도 300만 원(초과 200만 원), 월세 1,000만 원 한도·17%/15%.</dd>
+      <dt>오차 한계</dt>
+      <dd>근로소득공제·기본공제(본인)·자녀세액공제·근로소득세액공제·표준세액공제·카드 소득공제·월세 세액공제만 반영합니다. 12월 배분은 1만 원 단위로 계산하고 소득세·지방소득세를 합쳐 표시합니다. 연금계좌·보험료·의료비·교육비·기부금·주택자금 공제와 부양가족 공제는 빠져 있습니다.</dd>
+      <dt>갱신 이력</dt>
+      <dd>2026.12.22 예시 계산 표 3개·질문형 안내 4개·FAQ 4개·공식 출처·운영자 정보 보강 · 2026.12.14 2027년 개정(대중교통 40% 폐지 등) 안내와 비교표 반영</dd>
+      <dt>확인·문의</dt>
+      <dd><a href="about.html">사이트 소개와 계산 근거</a> · <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a></dd>
+    </dl>
+  </section>
+
   <footer class="page-foot">
     <div class="foot-links">
       <a href="index.html">연말정산 계산기</a>
@@ -523,11 +836,11 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
       <a href="https://rulecalc.io/" target="_blank" rel="noopener">전체 무료 도구</a>
     </div>
     <div class="disclaimer">
-      <b>면책 안내</b> · 모의 계산용 참고 자료입니다. 2026년 귀속 소득세법·조세특례제한법의 주요 조문(§126조의2, §95의2 등)과 국세청 안내를 2026년 12월 3일 기준으로 반영했지만, 다른 공제·감면과 회사 정산 방식에 따라 실제 세액과 차이가 날 수 있습니다. 세법개정안은 국회 의결 전이며 이 계산에 반영하지 않았습니다.
+      <b>면책 안내</b> · 모의 계산용 참고 자료입니다. 2026년 귀속 소득세법·조세특례제한법의 주요 조문(§126조의2, §95의2 등)과 국세청 안내를 2026년 12월 3일 기준으로 반영했지만, 다른 공제·감면과 회사 정산 방식에 따라 실제 세액과 차이가 날 수 있습니다. 2026년 12월 2일 국회 본회의를 통과한 개정(2027년 1월 1일 시행 예정)은 2027년 사용분부터 적용되므로 이 계산(2026년 사용분)에는 반영하지 않았습니다.
     </div>
       <div class="f-top"><span class="mark" aria-hidden="true">TL</span>Tools Lab</div>
     <p class="f-copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io · 사업자등록번호 583-20-02461 · 문의 <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a><br>
-    계산은 100% 브라우저 안에서 처리되며, 입력값은 서버로 전송·저장되지 않습니다. · 최종 업데이트 2026-12-14</p>
+    계산은 100% 브라우저 안에서 처리되며, 입력값은 서버로 전송·저장되지 않습니다. · 최종 업데이트 2026-12-22</p>
     <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
 </footer>
 </main>
@@ -1105,6 +1418,21 @@ table.data.wrap-table th, table.data.wrap-table td { white-space: normal; }
 
     UI.setMobileSummary('12월 추가 절세액', UI.fmt(plan.addedSaving) + '원', plan.addedSaving > 0 ? 'plus' : '');
     UI.announce((i.decemberBudget > 0 ? '12월 추천 배분 ' : '') + dlabel + ' ' + dpct + '%, 추가 절세 ' + UI.fmt(plan.addedSaving) + '원');
+
+    /* 결론 먼저: 한 줄 요약 */
+    var afT = $('afText');
+    if (afT) {
+      afT.innerHTML = '총급여 ' + UI.fmt(r.input.gross) + '원' + (plan.budget > 0 ? '·12월 예산 ' + UI.fmt(plan.budget) + '원' : '')
+        + ' 기준, 추천 배분으로 세금을 <b>' + UI.fmt(plan.addedSaving) + '원</b> 더 아낍니다';
+      var afN = $('afNote');
+      if (afN) {
+        afN.textContent = '2026년 사용분 기준 · 총급여 25% 문턱 ' + UI.fmt(r.threshold) + '원 '
+          + (r.thresholdLeft > 0 ? ('미달(남은 금액 ' + UI.fmt(r.thresholdLeft) + '원)') : '통과')
+          + ' · 지금까지 카드 소득공제 ' + UI.fmt(r.card.deduction) + '원'
+          + (plan.budget > 0 ? (' · 12월 추가 공제 ' + UI.fmt(plan.addedDeduction) + '원(' + plan.headline + ')') : '')
+          + '. 값을 바꾸면 이 문장과 결과가 함께 바뀝니다.';
+      }
+    }
   }
 
   var timer = null;

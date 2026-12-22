@@ -6,7 +6,7 @@
 <meta name="google-adsense-account" content="ca-pub-2935953160873995">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
 <title>2027 연말정산 월세·신용카드 공제 계산기(2026년 귀속) · 얼마 돌려받나 | 세금체크 KR</title>
-<meta name="description" content="2027 연말정산(2026년 귀속)에서 신용카드 소득공제(총급여 25% 초과분, 카드 15%·체크 30%·전통시장·대중교통 40%)와 월세 세액공제(연 1,000만원의 17%·15%)를 넣어 과세표준이 얼마 줄고 세금이 얼마 줄어드는지 계산합니다. 2026년 카드 한도(자녀 수별)와 월세 요건, 2027년 귀속부터 바뀌는 카드한도·월세 1,400만원도 정리했습니다.">
+<meta name="description" content="2026년 귀속 연말정산 월세 세액공제(월세 17%·15%, 연 1,000만원)와 신용카드 소득공제(총급여 25% 초과분, 카드 15%·체크 30%)로 돌려받는 세금을 계산합니다. 카드 한도와 월세 요건도 정리했습니다.">
 <link rel="canonical" href="https://rulecalc.io/taxcheck-kr/yearend-tax-credit-guide.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
@@ -22,6 +22,69 @@
 <link rel="stylesheet" href="assets/css/style.css?v=20261206">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
+  /* ---------- 결론 먼저: 한 줄 요약 ---------- */
+  .answer-first {
+    margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-soft) 88%, #fff), var(--card));
+    border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--line));
+    border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  html[data-theme="dark"] .answer-first { background: linear-gradient(135deg, var(--brand-soft), var(--card)); }
+  .answer-first .af-tag {
+    flex: 0 0 auto; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: var(--brand);
+    background: var(--card); border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--line));
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .answer-first .af-text {
+    flex: 1 1 320px; min-width: 0; margin: 0; font-size: 15px; font-weight: 750;
+    letter-spacing: -.02em; line-height: 1.5; color: var(--text);
+  }
+  .answer-first .af-text b { color: var(--brand); font-variant-numeric: tabular-nums; }
+  .answer-first .af-note { flex: 1 1 100%; margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 560px) {
+    .answer-first { padding: 12px 14px; }
+    .answer-first .af-text { font-size: 14px; }
+  }
+
+  /* ---------- 지금 할 수 있는 것 + 연관 계산기 ---------- */
+  .next-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+  @media (max-width: 860px) { .next-grid { grid-template-columns: minmax(0, 1fr); } }
+  .next-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow); }
+  .next-card h2 { font-size: 15.5px; letter-spacing: -.02em; }
+  .next-card .nc-lede { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .next-list { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .next-list li { position: relative; padding-left: 27px; font-size: 13px; color: var(--text-2); line-height: 1.64; }
+  .next-list li .n {
+    position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 7px;
+    background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 800;
+    display: grid; place-items: center;
+  }
+  .next-list b { color: var(--text); }
+  .next-list a { font-weight: 750; }
+  .chain-list { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .chain-list a {
+    display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--card-2); color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.45;
+  }
+  .chain-list a:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); text-decoration: none; }
+  .chain-list small { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+
+  /* ---------- 신뢰 정보 (E-E-A-T) ---------- */
+  .trustbox {
+    margin-top: 22px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--card-2); padding: 16px 18px; font-size: 12.8px; color: var(--text-2); line-height: 1.7;
+  }
+  .trustbox h2 { font-size: 14.5px; margin-bottom: 4px; letter-spacing: -.02em; }
+  .trustbox dl { margin: 8px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; }
+  .trustbox dt { font-weight: 750; color: var(--text); }
+  .trustbox dd { margin: 0; }
+  @media (max-width: 560px) {
+    .trustbox dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .trustbox dt { margin-top: 7px; }
+  }
+  .src-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-2); line-height: 1.8; }
+  .src-list a { text-decoration: underline; text-underline-offset: 2px; }
+  .table-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
 </style>
 <script type="application/ld+json">
 {
@@ -59,7 +122,17 @@
     { "@type": "Question", "name": "월세 세액공제는 누가 받을 수 있나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "총급여 8,000만원(종합소득금액 7,000만원) 이하인 무주택 세대의 세대주, 또는 세대주가 주택 관련 공제를 받지 않은 세대원입니다. 전용면적 85㎡ 이하(수도권 밖 100㎡) 또는 기준시가 4억원 이하 주택이 대상이고, 주민등록 주소와 임대차계약 주소가 같아야 합니다." } },
     { "@type": "Question", "name": "월세 공제율은 17%인가요, 15%인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "총급여 5,500만원 이하는 월세액의 17%, 5,500만원 초과 8,000만원 이하는 15%입니다. 월세액은 연 1,000만원까지만 공제 대상이므로 최대 170만원(17%) 또는 150만원(15%)이 세금에서 직접 빠집니다." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "총급여 5,500만원 이하는 월세액의 17%, 5,500만원 초과 8,000만원 이하는 15%입니다. 월세액은 연 1,000만원까지만 공제 대상이므로 최대 170만원(17%) 또는 150만원(15%)이 세금에서 직접 빠집니다." } },
+    { "@type": "Question", "name": "월세 공제는 세대원도 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "세대주가 주택 관련 공제를 받지 않은 경우 세대원도 받을 수 있습니다. 2026년 세법 개정으로 세대주의 배우자도 요건(총급여 8천만원 이하, 세대주와 다른 시·군·구 거주, 동거 직계존·비속이 무주택)을 채우면 공제 대상이 됩니다." } },
+    { "@type": "Question", "name": "월세 세액공제와 표준세액공제 중 어느 것이 유리한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "월세 세액공제액이 표준세액공제 13만 원보다 크면 월세 세액공제가 유리하고, 작으면 표준세액공제를 받는 편이 낫습니다. 월세 840만 원(총급여 5,500만 원 이하, 17%)이면 1,428,000원이라 표준세액공제보다 1,298,000원 많습니다. 이 계산기는 두 금액을 자동으로 비교해 큰 쪽을 적용합니다." } },
+    { "@type": "Question", "name": "2027년 귀속부터 카드·월세 공제는 어떻게 바뀌나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 2일 국회 본회의를 통과한 개정은 2027년 1월 1일 이후 사용분·지급분부터 적용됩니다. 대중교통 40% 구분이 삭제되고(신용 15%·체크·현금영수증 30%), 카드 추가한도는 총급여 7,000만 원 이하 200만 원·초과 100만 원으로 줄며, 문화체육 30%의 총급여 7,000만 원 요건이 폐지됩니다. 월세 세액공제 대상 월세는 연 1,400만 원으로 늘고 청년(15~34세)은 17%가 적용됩니다. 2026년에 쓴 금액과 낸 월세는 현행 기준 그대로입니다." } },
+    { "@type": "Question", "name": "월세를 계좌이체나 현금으로 냈는데도 세액공제를 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 임대차계약서 주소지로 전입신고를 해 주민등록 주소가 같고 실제 거주하면, 계좌이체 영수증·무통장입금증·현금영수증 등 지급 사실을 증명하는 서류로 공제를 받을 수 있습니다. 다만 월세 세액공제를 받은 월세액은 현금영수증을 발급받아 신용카드 등 소득공제에 다시 넣을 수 없습니다." } },
+    { "@type": "Question", "name": "전통시장·대중교통·문화체육 사용액도 카드 공제에 포함되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 전통시장 40%, 대중교통 40%, 문화체육(도서·공연·영화·수영장·체력단련장) 30%로 계산됩니다. 문화체육은 총급여 7,000만 원 이하만 대상이고, 전통시장·대중교통·문화체육은 기본한도와 별도로 연 300만 원(총급여 7,000만 원 초과 200만 원)까지 추가 공제됩니다." } }
   ]
 }
 </script>
@@ -100,6 +173,12 @@
       <span class="pill">2026년 카드 한도 자녀 수별</span>
       <span class="pill">월세 17% · 15%</span>
       <span class="pill">카드 25% 문턱 자동 체크</span>
+    </div>
+
+    <div class="answer-first" id="answerFirst">
+      <span class="af-tag">한 줄 요약</span>
+      <p class="af-text" id="afText">총급여 4,500만 원·신용카드 1,200만 원·월세 70만 원 기준, 카드·월세 공제로 아끼는 세금은 <b>1,778,012원</b></p>
+      <p class="af-note" id="afNote">2026년 귀속 기준 · 공제 전 세금 2,942,500원 → 공제 후 1,164,488원 · 카드 소득공제 2,122,500원 · 월세 세액공제 1,428,000원(17%). 값을 바꾸면 이 문장과 결과가 함께 바뀝니다.</p>
     </div>
   </section>
 
@@ -263,6 +342,27 @@
     </aside>
   </div>
 
+  <div class="next-grid">
+    <section class="next-card">
+      <h2>이 결과일 때 할 수 있는 것 3가지</h2>
+      <p class="nc-lede">카드·월세 공제에서 실제로 환급을 바꾸는 행동만 골랐습니다.</p>
+      <ul class="next-list">
+        <li><span class="n">1</span><b>문턱까지는 신용카드, 넘긴 뒤는 체크카드·현금영수증.</b> 총급여 25% 문턱은 공제율이 낮은 신용카드(15%)부터 차감되므로, 넘긴 금액부터 체크·현금영수증(30%)으로 결제하면 같은 돈으로 공제가 두 배가 됩니다. 남은 12월 지출은 <a href="yearend-card-golden-ratio.html">12월 카드 황금비율 계산기</a>로 배분해 보세요.</li>
+        <li><span class="n">2</span><b>월세 요건 3가지(전입신고·계약서 주소 일치·총급여 8,000만 원 이하)를 지금 확인.</b> 주민등록 주소와 임대차계약서 주소가 다르면 공제를 받지 못합니다. 계좌이체 내역·현금영수증을 모아 2027년 1~2월 회사 제출에 대비하세요.</li>
+        <li><span class="n">3</span><b>월세 세액공제와 현금영수증 소득공제 중 유리한 하나만.</b> 같은 월세로 둘 다 받을 수 없습니다. 월세 공제액이 표준세액공제 13만 원보다 크면 월세 세액공제가 유리하고, 계산기가 자동으로 비교합니다.</li>
+      </ul>
+    </section>
+    <section class="next-card">
+      <h2>이어서 볼 계산기</h2>
+      <p class="nc-lede">연말정산에서 바로 이어지는 세 가지.</p>
+      <ul class="chain-list">
+        <li><a href="yearend-card-golden-ratio.html">12월 카드 황금비율 계산기 — 남은 지출을 어떤 카드로 얼마씩<small>문턱·한도·추가한도 자동 배분 (2026년 사용분)</small></a></li>
+        <li><a href="card-deduction-calculator.html">신용카드 소득공제 계산기 — 결제수단별 공제액만 따로 확인<small>신용 15%·체크 30%·전통시장·대중교통 40%</small></a></li>
+        <li><a href="index.html">연말정산 환급금 계산기 — 연금·의료비까지 넣은 전체 환급액<small>세금체크 KR 연말정산 계산기 (허브)</small></a></li>
+      </ul>
+    </section>
+  </div>
+
   <section class="section-block">
     <div class="section-head">
       <div>
@@ -303,7 +403,157 @@
     </div>
   </section>
 
-  
+  <!-- ================= 월세 세액공제 한도 ================= -->
+  <section class="section-block" id="q-rent-limit">
+    <div class="section-head">
+      <div>
+        <h2>월세 세액공제는 얼마까지 돌려받나요?</h2>
+        <p>2026년 귀속 기준 월세 세액공제율은 17%·15%, 공제 대상 월세는 연 1,000만 원까지입니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <p>월세 세액공제는 <b>내가 낸 월세액 × 공제율</b>을 결정세액에서 <b>직접</b> 빼 주는 제도입니다(조세특례제한법 제95조의2). 공제 대상 월세는 연 <b>1,000만 원</b>까지이고, 공제율은 총급여에 따라 나뉩니다.</p>
+      <ul class="src-list" style="margin-top:10px">
+        <li><b>총급여 5,500만 원 이하</b> — 월세액의 <b>17%</b> (연 최대 170만 원)</li>
+        <li><b>총급여 5,500만 원 초과 ~ 8,000만 원 이하</b> — 월세액의 <b>15%</b> (연 최대 150만 원)</li>
+        <li><b>총급여 8,000만 원 초과</b> — 공제 대상 아님(0원)</li>
+      </ul>
+      <p style="margin-top:10px">예를 들어 월세 70만 원(연 840만 원)이면 1,428,000원, 월세 100만 원(연 1,200만 원)이면 대상 월세 1,000만 원 × 15% = 1,500,000원이 세금에서 빠집니다. 월세 공제액이 표준세액공제 13만 원보다 작으면 계산기가 자동으로 표준세액공제를 적용합니다.</p>
+      <div class="tip" style="margin-top:12px"><b>2027년 귀속부터(2026.12.2 국회 본회의 통과, 2027.1.1 시행 예정):</b> 공제 대상 월세가 연 1,400만 원으로 늘고, 15~34세 청년은 소득과 무관하게 17%가 적용됩니다. 2026년에 낸 월세는 위 1,000만 원·17%/15% 기준 그대로입니다.</div>
+    </div></div>
+  </section>
+
+  <!-- ================= 카드 공제율·문턱 ================= -->
+  <section class="section-block" id="q-card-rate">
+    <div class="section-head">
+      <div>
+        <h2>신용카드·체크카드 공제율과 총급여 25% 문턱은 어떻게 계산하나요?</h2>
+        <p>공제액 ＝ (결제수단별 사용액 합계 − 총급여의 25%) × 결제수단별 공제율입니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <p>신용카드 등 소득공제(카드 소득공제)는 한 해 동안 쓴 금액 전부가 아니라 <b>총급여의 25%를 넘는 금액</b>부터 적용됩니다. 그 25% 문턱은 공제율이 가장 낮은 <b>신용카드(15%) 사용분부터 먼저 차감</b>되므로, 문턱을 넘기 전에는 신용카드가, 넘긴 뒤에는 체크카드·현금영수증이 유리합니다.</p>
+      <div class="table-wrap" style="margin-top:12px">
+        <table class="data">
+          <caption class="sr-only">2026년 귀속 결제수단별 공제율</caption>
+          <thead><tr><th scope="col">결제수단</th><th scope="col">공제율</th><th scope="col">비고</th></tr></thead>
+          <tbody>
+            <tr><td class="k">신용카드</td><td>15%</td><td>문턱(총급여 25%)은 신용카드부터 차감</td></tr>
+            <tr><td class="k">체크카드·현금영수증</td><td>30%</td><td>직불·선불카드 포함</td></tr>
+            <tr><td class="k">전통시장·대중교통</td><td>40%</td><td>추가한도 300만 원(총급여 7,000만 원 초과 200만 원) 별도</td></tr>
+            <tr><td class="k">문화체육(도서·공연·영화·수영장·체력단련장)</td><td>30%</td><td>총급여 7,000만 원 이하만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">기본한도는 총급여 7,000만 원 이하 300만 원(자녀 1명 350만 원·2명 이상 400만 원), 7,000만 원 초과 250만 원(자녀 1명 275만 원·2명 이상 300만 원)입니다.</p>
+      <p style="margin-top:10px"><b>계산 예:</b> 총급여 4,500만 원(문턱 1,125만 원)에 신용카드 1,200만 원, 체크·현금영수증 400만 원, 전통시장 60만 원, 대중교통 120만 원, 문화체육 30만 원을 쓰면 사용 합계는 1,810만 원입니다. 문턱 초과 685만 원에 공제율을 적용해 <b>카드 소득공제 2,122,500원</b>이 나옵니다(기본한도 300만 원 이내).</p>
+    </div></div>
+  </section>
+
+  <!-- ================= 월세 요건 ================= -->
+  <section class="section-block" id="q-rent-require">
+    <div class="section-head">
+      <div>
+        <h2>월세 세액공제 요건(무주택·총급여·전입신고)은 무엇인가요?</h2>
+        <p>하나라도 빠지면 공제가 0원입니다. 신청 전에 다섯 가지를 순서대로 확인하세요.</p>
+      </div>
+    </div>
+    <div class="checklist">
+      <article class="check-item"><span class="idx">1</span><div><h3>무주택 세대주(세대원·배우자 특례)</h3><p>2026년 12월 31일 기준 무주택 세대의 세대주여야 합니다. 세대주가 주택 관련 공제를 받지 않으면 세대원도 가능하고, 2026년 개정으로 세대주의 배우자도 요건을 채우면 본인 명의 월세에 대해 공제받을 수 있습니다(부부 합산 연 1,000만 원 한도).</p></div></article>
+      <article class="check-item"><span class="idx">2</span><div><h3>총급여 8,000만 원 이하</h3><p>근로자 본인의 총급여가 8,000만 원(종합소득금액 7,000만 원) 이하여야 합니다. 맞벌이도 본인 급여만 따집니다. 중간에 주택을 취득해 연말 기준 유주택자가 되면 그해 월세는 공제받지 못합니다.</p></div></article>
+      <article class="check-item"><span class="idx">3</span><div><h3>주민등록 주소 ＝ 임대차계약서 주소</h3><p>전입신고를 해 주민등록표 등본상 주소가 임대차계약서 주소와 같아야 하고, 본인이 실제로 거주해야 합니다. 확정일자는 없어도 됩니다.</p></div></article>
+      <article class="check-item"><span class="idx">4</span><div><h3>주택 요건: 85㎡ 이하 또는 기준시가 4억 원 이하</h3><p>국민주택규모(85㎡, 수도권 밖 100㎡) 이하이거나 임대차계약 체결일 기준 기준시가 4억 원 이하인 주택이어야 합니다. 주거용 오피스텔·고시원도 포함되며, 자녀·손자녀가 3명 이상이면 100㎡까지 인정됩니다.</p></div></article>
+      <article class="check-item"><span class="idx">5</span><div><h3>본인·기본공제대상자 명의 계약과 지급 증빙</h3><p>근로자 본인 또는 기본공제대상자 명의로 계약하고, 임대인에게 직접 월세를 지급한 계좌이체 내역·현금영수증·무통장입금증이 있어야 합니다.</p></div></article>
+    </div>
+  </section>
+
+  <!-- ================= 서류와 기한 ================= -->
+  <section class="section-block" id="q-docs">
+    <div class="section-head">
+      <div>
+        <h2>연말정산 카드·월세 공제 서류는 언제까지 준비하나요?</h2>
+        <p>2026년 귀속분은 2027년 1~2월에 회사에 제출합니다.</p>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <p><b>카드·현금영수증은 서류가 거의 필요 없습니다.</b> 국세청 연말정산 간소화 서비스가 2027년 1월 중순에 열리면 카드사·현금영수증 발급기관 자료가 자동으로 올라옵니다. 카드사 앱의 '연간 사용금액'으로 미리 확인하고, 가족카드는 카드 명의자 기준으로 잡히는지 확인하세요.</p>
+      <p><b>월세 세액공제는 세 가지를 직접 준비합니다.</b> ① 임대차계약서 사본 ② 주민등록표 등본 ③ 계좌이체 영수증·현금영수증·무통장입금증 등 임대인에게 월세를 냈다는 증빙입니다. 회사에 내는 '소득·세액공제 신고서'의 월세액란에 연간 지급액을 적습니다.</p>
+      <p><b>기한을 놓치지 않으려면</b> 2027년 1월 초에 임대차계약서·등본·이체 내역을 한 폴더에 모아 두고, 간소화 자료가 열리면 카드 사용액 합계와 문턱 통과 여부를 <a href="index.html">연말정산 환급금 계산기</a>로 먼저 계산해 보세요. 월세를 이체로 냈다면 홈택스에서 주택임차료 현금영수증도 발급 신청할 수 있지만, 월세 세액공제를 받은 금액은 중복 적용되지 않습니다.</p>
+    </div></div>
+  </section>
+
+  <!-- ================= 예시 계산 ================= -->
+  <section class="section-block" id="examples">
+    <div class="section-head">
+      <div>
+        <h2>카드·월세 공제 계산 예시 3가지</h2>
+        <p>아래 금액은 이 페이지의 계산기 로직(CreditsKR.compare)으로 그대로 계산한 값입니다. 10원 미만만 반올림했습니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 style="font-size:16px">예시 1 · 신용카드 등 소득공제(결제수단별)</h2>
+        <p>사용액 합계에서 총급여 25% 문턱을 뺀 뒤 결제수단별 공제율을 적용한 결과입니다.</p>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>총급여</th><th>카드 소득공제</th><th>문턱(25%)</th><th>문턱 초과분</th><th>결제수단별 사용액(만 원)</th></tr></thead>
+            <tbody>
+              <tr><td class="k">4,500만 원</td><td><b>2,122,500원</b></td><td>1,125만 원</td><td>685만 원</td><td>신용 1,200 · 체크 400 · 시장 60 · 교통 120 · 문화 30 (합 1,810만)</td></tr>
+              <tr><td class="k">6,500만 원 · 자녀 2명</td><td><b>4,042,500원</b></td><td>1,625만 원</td><td>1,535만 원</td><td>신용 2,200 · 체크 600 · 시장 120 · 교통 180 · 문화 60 (합 3,160만)</td></tr>
+              <tr><td class="k">7,200만 원</td><td><b>1,900,000원</b></td><td>1,800만 원</td><td>600만 원</td><td>신용 1,800 · 체크 500 · 시장 100 (합 2,400만)</td></tr>
+              <tr><td class="k">3,500만 원</td><td><b>0원</b></td><td>875만 원</td><td>0원(문턱 미달)</td><td>신용 500 · 체크 150 · 시장 20 · 교통 50 · 문화 10 (합 730만)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">둘째 줄은 기본한도 400만 원(총급여 7,000만 원 이하·자녀 2명)을 넘는 42,500원을 전통시장·대중교통·문화체육 추가한도에서 더했습니다. 셋째 줄은 총급여 7,000만 원 초과라 기본한도가 250만 원이고 문화체육 30%가 적용되지 않습니다. 넷째 줄처럼 사용액이 총급여 25%를 넘지 못하면 공제는 0원입니다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head">
+        <h2 style="font-size:16px">예시 2 · 월세 세액공제(총급여 구간별)</h2>
+        <p>연간 월세액에 공제율을 곱해 세금에서 직접 빼 줍니다. 무주택 세대주·요건 충족 기준입니다.</p>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>총급여</th><th>월세 세액공제</th><th>연간 월세(월)</th><th>공제대상·공제율</th></tr></thead>
+            <tbody>
+              <tr><td class="k">4,500만 원</td><td><b>1,428,000원</b></td><td>840만 원(월 70만)</td><td>840만 원 × 17%</td></tr>
+              <tr><td class="k">5,500만 원</td><td><b>1,700,000원</b></td><td>1,000만 원(월 약 83만)</td><td>1,000만 원 × 17% (상한)</td></tr>
+              <tr><td class="k">6,500만 원</td><td><b>1,500,000원</b></td><td>1,200만 원(월 100만)</td><td>1,000만 원 × 15%</td></tr>
+              <tr><td class="k">8,500만 원</td><td><b>0원</b></td><td>840만 원(월 70만)</td><td>총급여 8,000만 원 초과 — 대상 아님</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">총급여 5,500만 원은 17% 구간의 마지막 금액이고, 5,500만 원을 1원이라도 넘으면 15%로 내려갑니다(같은 월세 1,000만 원이면 1,700,000원 → 1,500,000원). 총급여 8,000만 원을 넘으면 월세 세액공제 대신 표준세액공제 130,000원만 적용됩니다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head">
+        <h2 style="font-size:16px">예시 3 · 카드 + 월세 합치면 세금이 얼마나 줄어드나</h2>
+        <p>공제를 하나도 쓰지 않았을 때(표준세액공제만)와 비교한 소득세 + 지방소득세 절감액입니다.</p>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>가구 조건</th><th>공제 후 절세액</th><th>공제 전 세금</th><th>공제 후 세금</th></tr></thead>
+            <tbody>
+              <tr><td class="k">총급여 4,500만 · 카드 1,810만 · 월세 840만</td><td><b>1,778,012원</b></td><td>2,942,500원</td><td>1,164,488원</td></tr>
+              <tr><td class="k">총급여 6,500만 · 자녀 2명 · 카드 3,160만 · 월세 1,200만</td><td><b>2,174,012원</b></td><td>4,977,500원</td><td>2,803,488원</td></tr>
+              <tr><td class="k">총급여 3,500만 · 카드 730만(문턱 미달) · 월세 600만</td><td><b>979,000원</b></td><td>1,469,600원</td><td>490,600원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">셋째 줄은 카드 사용액이 총급여 25%(875만 원)에 못 미쳐 카드 공제는 0원이지만, 월세 세액공제 1,020,000원(17%)이 표준세액공제 130,000원을 대신해 세금을 979,000원 줄였습니다(지방소득세 포함). 실제 환급액은 연금계좌·보험료·의료비·교육비 공제에 따라 달라집니다.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section-block" id="faq">
     <div class="section-head"><div><h2>자주 묻는 질문</h2><p>카드·월세 공제에서 가장 많이 묻는 것.</p></div></div>
     <div class="faq">
@@ -326,6 +576,22 @@
       <details>
         <summary>계산 결과가 회사 연말정산과 똑같나요?</summary>
         <div class="answer"><p>아닙니다. 이 계산기는 근로소득공제·기본공제·자녀세액공제·근로소득세액공제·표준세액공제와 카드·월세만 반영합니다. 연금계좌·보험료·의료비·교육비·기부금·주택자금 공제는 빠져 있어 실제 환급액과 차이가 날 수 있습니다. 정확한 금액은 회사 정산 결과나 홈택스로 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>월세 세액공제와 표준세액공제 중 어느 것이 유리한가요?</summary>
+        <div class="answer"><p>월세 세액공제액이 표준세액공제 13만 원보다 크면 월세 세액공제가 유리하고, 작으면 표준세액공제를 받는 편이 낫습니다. 월세 840만 원(총급여 5,500만 원 이하, 17%)이면 1,428,000원이라 표준세액공제보다 1,298,000원 많습니다. 이 계산기는 두 금액을 자동으로 비교해 큰 쪽을 적용합니다.</p></div>
+      </details>
+      <details>
+        <summary>2027년 귀속부터 카드·월세 공제는 어떻게 바뀌나요?</summary>
+        <div class="answer"><p>2026년 12월 2일 국회 본회의를 통과한 개정은 2027년 1월 1일 이후 사용분·지급분부터 적용됩니다. 대중교통 40% 구분이 삭제되고(신용 15%·체크·현금영수증 30%), 카드 추가한도는 총급여 7,000만 원 이하 200만 원·초과 100만 원으로 줄며, 문화체육 30%의 총급여 7,000만 원 요건이 폐지됩니다. 월세 세액공제 대상 월세는 연 1,400만 원으로 늘고 청년(15~34세)은 17%가 적용됩니다. 2026년에 쓴 금액과 낸 월세는 현행 기준 그대로입니다.</p></div>
+      </details>
+      <details>
+        <summary>월세를 계좌이체나 현금으로 냈는데도 세액공제를 받을 수 있나요?</summary>
+        <div class="answer"><p>네. 임대차계약서 주소지로 전입신고를 해 주민등록 주소가 같고 실제 거주하면, 계좌이체 영수증·무통장입금증·현금영수증 등 지급 사실을 증명하는 서류로 공제를 받을 수 있습니다. 다만 월세 세액공제를 받은 월세액은 현금영수증을 발급받아 신용카드 등 소득공제에 다시 넣을 수 없습니다.</p></div>
+      </details>
+      <details>
+        <summary>전통시장·대중교통·문화체육 사용액도 카드 공제에 포함되나요?</summary>
+        <div class="answer"><p>네. 전통시장 40%, 대중교통 40%, 문화체육(도서·공연·영화·수영장·체력단련장) 30%로 계산됩니다. 문화체육은 총급여 7,000만 원 이하만 대상이고, 전통시장·대중교통·문화체육은 기본한도와 별도로 연 300만 원(총급여 7,000만 원 초과 200만 원)까지 추가 공제됩니다.</p></div>
       </details>
     </div>
   </section>
@@ -360,6 +626,41 @@
     </div>
   </section>
 
+  <section class="section-block" id="sources">
+    <div class="section-head">
+      <div>
+        <h2>출처와 기준일</h2>
+        <p>2026년 12월 22일 확인 · 2026년 귀속(2027년 1~2월 정산) 기준.</p>
+      </div>
+    </div>
+    <ul class="src-list">
+      <li>조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제) · 제95조의2(월세액에 대한 세액공제) — <a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">국가법령정보센터</a></li>
+      <li>소득세법 제47조·제55조·제59조·제59조의4(근로소득공제·세율·근로소득세액공제·표준세액공제) — <a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">국가법령정보센터</a></li>
+      <li>국세청 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938&amp;mi=6645" target="_blank" rel="noopener">2026년 귀속 연말정산 종합 안내</a> — 카드 공제율·한도, 월세액 세액공제</li>
+      <li>국세청 상담 Q&amp;A <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11898&amp;mi=1318" target="_blank" rel="noopener">신용카드 등 사용액</a> — 문턱·공제율·한도·할부 기준</li>
+      <li>국세청 상담 Q&amp;A <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11906&amp;mi=1318" target="_blank" rel="noopener">월세세액공제</a> — 대상자·요건·전입신고</li>
+      <li>국세청 보도참고자료 <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1348212" target="_blank" rel="noopener">「자주 하는 연말정산 실수! 오답노트를 공개합니다」</a>(2026. 1. 23.)</li>
+      <li>2026. 12. 2. 국회 본회의 통과 조세특례제한법 개정(2027. 1. 1. 시행 예정) — 대중교통 40% 폐지, 추가한도 200만·100만 원, 문화체육 요건 폐지, 월세 한도 1,400만 원</li>
+    </ul>
+    <p class="disclosure" style="margin-top:10px">이 계산기는 참고용입니다. 실제 환급액은 연금계좌·보험료·의료비·교육비·기부금 등 다른 공제와 회사 정산 방식에 따라 달라질 수 있습니다. 정확한 금액은 국세청 홈택스 연말정산 미리보기나 회사 정산 결과로 확인하세요.</p>
+  </section>
+
+  <section class="trustbox" id="trust" aria-label="운영자와 계산 기준">
+    <h2>누가 만들었고, 무엇을 기준으로 계산했나</h2>
+    <dl>
+      <dt>운영자</dt>
+      <dd>아뜰리에랩 · 사업자등록번호 583-20-02461 · 통신판매업 신고 제2026-대전서구-1791호</dd>
+      <dt>계산 기준</dt>
+      <dd>조세특례제한법 제126조의2(신용카드 등 소득공제)·제95조의2(월세액 세액공제), 소득세법 제47조·제55조·제59조·제59조의4(표준세액공제), 2026년 귀속 국세청 연말정산 안내. 카드 15%·체크 30%·전통시장·대중교통 40%·문화체육 30%, 기본한도 300/350/400만 원(7,000만 원 초과 250/275/300만 원), 월세 1,000만 원 한도·17%/15%.</dd>
+      <dt>오차 한계</dt>
+      <dd>근로소득공제·기본공제·자녀세액공제·근로소득세액공제·표준세액공제·카드 소득공제·월세 세액공제만 반영하고 10원 미만만 반올림합니다. 연금계좌·보험료·의료비·교육비·기부금·주택자금 공제와 부양가족 공제는 빠져 있어 실제 환급액과 차이가 날 수 있습니다.</dd>
+      <dt>갱신 이력</dt>
+      <dd>2026.12.22 예시 계산 표 3개·질문형 안내 4개·FAQ 4개·공식 출처·운영자 정보 보강 · 2026.12.14 2027년 개정(대중교통 40% 폐지 등) 안내 반영</dd>
+      <dt>확인·문의</dt>
+      <dd><a href="about.html">사이트 소개와 계산 근거</a> · <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a></dd>
+    </dl>
+  </section>
+
   <footer class="page-foot">
     <div class="foot-links">
       <a href="index.html">연말정산 계산기</a>
@@ -377,7 +678,7 @@
     </div>
         <div class="f-top"><span class="mark" aria-hidden="true">TL</span>Tools Lab</div>
     <p class="f-copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io · 사업자등록번호 583-20-02461 · 문의 <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a><br>
-    계산은 100% 브라우저 안에서 처리되며, 입력값은 서버로 전송·저장되지 않습니다. · 최종 업데이트 2026-12-14</p>
+    계산은 100% 브라우저 안에서 처리되며, 입력값은 서버로 전송·저장되지 않습니다. · 최종 업데이트 2026-12-22</p>
     <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
 </footer>
 </main>
@@ -457,6 +758,19 @@
 
     UI.setMobileSummary('카드·월세 절세액', UI.fmt(r.savings) + '원', 'plus');
     UI.announce('카드와 월세로 아끼는 세금 ' + UI.fmt(r.savings) + '원');
+
+    /* 결론 먼저: 한 줄 요약 */
+    var afT = $('afText');
+    if (afT) {
+      afT.innerHTML = '총급여 ' + UI.fmt(r.gross) + '원 기준, 카드·월세 공제로 아끼는 세금은 <b>' + UI.fmt(r.savings) + '원</b>';
+      var afN = $('afNote');
+      if (afN) {
+        afN.textContent = '2026년 귀속 기준 · 공제 전 세금 ' + UI.fmt(r.taxBefore) + '원 → 공제 후 ' + UI.fmt(r.taxAfter)
+          + '원 · 카드 소득공제 ' + UI.fmt(r.card.deduction) + '원(' + (r.thresholdPassed ? '문턱 통과' : '문턱 미달') + ') · 월세 세액공제 '
+          + UI.fmt(r.rent.credit) + '원' + (r.rentSkipped ? ' (표준세액공제 선택)' : (r.rent.eligible && r.rent.credit > 0 ? ' (' + Math.round(r.rent.rate * 100) + '%)' : ''))
+          + '. 값을 바꾸면 이 문장과 결과가 함께 바뀝니다.';
+      }
+    }
   }
 
   ['yGross', 'yDependents', 'yChildren', 'yPaid', 'yCredit', 'yDebit', 'yMarket', 'yTransit', 'yCulture', 'yRent', 'yEligible'].forEach(function (id) {
