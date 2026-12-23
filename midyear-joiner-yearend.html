@@ -66,6 +66,77 @@
 }
 </script>
   <script async src="https://rulecalc.io/ga4.js"></script>
+
+<style>
+  /* ---------- 결론 먼저: 한 줄 요약 ---------- */
+  .answer-first {
+    margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-soft) 88%, #fff), var(--card));
+    border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--line));
+    border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  html[data-theme="dark"] .answer-first { background: linear-gradient(135deg, var(--brand-soft), var(--card)); }
+  .answer-first .af-tag {
+    flex: 0 0 auto; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: var(--brand);
+    background: var(--card); border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--line));
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .answer-first .af-text {
+    flex: 1 1 320px; min-width: 0; margin: 0; font-size: 15px; font-weight: 750;
+    letter-spacing: -.02em; line-height: 1.5; color: var(--text);
+  }
+  .answer-first .af-text b { color: var(--brand); font-variant-numeric: tabular-nums; }
+  .answer-first .af-note { flex: 1 1 100%; margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 560px) {
+    .answer-first { padding: 12px 14px; }
+    .answer-first .af-text { font-size: 14px; }
+  }
+
+  /* ---------- 결과 저장·공유 ---------- */
+  .shareblock {
+    margin-top: 18px; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .shareblock h2 { font-size: 15.5px; letter-spacing: -.02em; }
+  .shareblock .sb-lede { margin-top: 4px; font-size: 12.8px; color: var(--muted); line-height: 1.6; }
+  .share-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .share-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 11px 16px; border-radius: 11px; border: 1px solid var(--line-strong);
+    background: var(--card-2); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 750;
+    letter-spacing: -.01em; cursor: pointer;
+  }
+  .share-btn:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+  .share-btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .share-btn.primary:hover { background: var(--brand-dark); }
+  .share-feedback { margin-top: 9px; font-size: 12.5px; font-weight: 700; color: var(--mint); min-height: 1.2em; }
+  .share-feedback[data-tone="warn"] { color: var(--coral); }
+  .share-help { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  html.rs-embed .shareblock { display: none !important; }
+
+  /* ---------- 지금 할 수 있는 것 + 연관 계산기 ---------- */
+  .next-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+  @media (max-width: 860px) { .next-grid { grid-template-columns: minmax(0, 1fr); } }
+  .next-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow); }
+  .next-card h2 { font-size: 15.5px; letter-spacing: -.02em; }
+  .next-card .nc-lede { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .next-list { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .next-list li { position: relative; padding-left: 27px; font-size: 13px; color: var(--text-2); line-height: 1.64; }
+  .next-list li .n {
+    position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 7px;
+    background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 800;
+    display: grid; place-items: center;
+  }
+  .next-list b { color: var(--text); }
+  .next-list a { font-weight: 750; }
+  .chain-list { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .chain-list a {
+    display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--card-2); color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.45;
+  }
+  .chain-list a:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); text-decoration: none; }
+  .chain-list small { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+</style>
 </head>
 <body>
 <a class="sr-only" href="#calc">계산기로 바로 가기</a>
@@ -102,6 +173,12 @@
       <span class="pill">전 직장 소득 합산 (§138)</span>
       <span class="pill">미제출 시 5월 추가납부</span>
       <span class="pill">근무기간 공제 기준</span>
+    </div>
+
+    <div class="answer-first" id="answerFirst">
+      <span class="af-tag">한 줄 요약</span>
+      <p class="af-text" id="afText">전 직장 2,000만원 + 현 직장 2,400만원·부양가족 1명 기준, 합산 결정세액은 <b>2,554,750원</b></p>
+      <p class="af-note" id="afNote">2026년 귀속 · 기납부세액을 넣으면 환급·추가납부액으로 바뀝니다. 합산하지 않고 따로 정산하면 두 직장 세금 합계 379,280원으로, 5월에 2,175,470원을 더 냅니다. 값을 바꾸면 이 문장과 결과가 함께 바뀝니다.</p>
     </div>
   </section>
 
@@ -240,6 +317,38 @@
     </aside>
   </div>
 
+  <section class="shareblock" aria-label="이 결과 저장 및 공유">
+    <h2>이 결과, 링크로 저장하고 내 블로그에 붙이기</h2>
+    <p class="sb-lede">두 직장의 총급여·기납부세액이 주소에 그대로 담깁니다. 링크를 열면 내 조건 그대로 다시 계산됩니다.</p>
+    <div class="share-btns">
+      <button class="share-btn primary" type="button" id="mjCopyLink">내 결과 링크 복사</button>
+      <button class="share-btn" type="button" id="mjCopyEmbed">내 블로그에 이 계산기 넣기</button>
+    </div>
+    <p class="share-feedback" id="mjShareMsg" role="status" aria-live="polite"></p>
+    <p class="share-help">임베드 코드는 <code>&lt;iframe&gt;</code>과 출처 표기 두 줄입니다. 티스토리·워드프레스는 HTML(코드) 블록에 붙여 넣으면 됩니다.</p>
+  </section>
+
+  <div class="next-grid">
+    <section class="next-card">
+      <h2>이 결과일 때 할 수 있는 것 3가지</h2>
+      <p class="nc-lede">이직·중도입사 정산에서 놓치기 쉬운 것만 골랐습니다.</p>
+      <ul class="next-list">
+        <li><span class="n">1</span><b>전 직장 원천징수영수증을 현 직장에 제출하세요.</b> 12월 말 근무지가 전 직장 소득을 합산해 다시 정산합니다(소득세법 제138조). 내지 않으면 5월에 직접 종합소득세 신고를 해야 합니다.</li>
+        <li><span class="n">2</span><b>근무기간에 쓴 것만 공제됩니다.</b> 카드·의료비·교육비·보장성보험료 공제는 입사 후 지출분만 인정됩니다. 간소화 자료는 1년치로 보이니 근무한 달만 골라 제출하세요(휴직 기간은 포함).</li>
+        <li><span class="n">3</span><b>5월에 더 낼 세금이 예상되면 미리 준비하세요.</b> 합산하면 두 직장에서 나눠 받은 기본공제·근로소득세액공제가 정리됩니다. <a href="index.html">연말정산 계산기</a>에서 카드·월세·연금까지 넣어 최종 환급액을 확인하세요.</li>
+      </ul>
+    </section>
+    <section class="next-card">
+      <h2>이어서 볼 계산기</h2>
+      <p class="nc-lede">중도입사·이직 정산에서 바로 이어지는 세 가지.</p>
+      <ul class="chain-list">
+        <li><a href="index.html">연말정산 계산기 — 카드·월세·연금을 합친 전체 환급액<small>세금체크 KR 연말정산 계산기 (허브)</small></a></li>
+        <li><a href="yearend-refund-calculator.html">연말정산 환급금 계산기 — 13월의 월급 얼마·언제 들어오나<small>중도퇴사·이직 때 누가 언제 정산하는지</small></a></li>
+        <li><a href="severance-unemployment-calculator.html">퇴직금·실업급여 계산기 — 퇴직금 세후 실수령·구직급여<small>이직·퇴사 때 함께 확인</small></a></li>
+      </ul>
+    </section>
+  </div>
+
   <section class="section-block">
     <div class="section-head">
       <div>
@@ -290,6 +399,31 @@
     <div class="tip" style="margin-top:14px">
       <b>간소화 자료는 1년치로 보입니다.</b> 입사 전에 쓴 카드·병원비도 조회되지만 공제 대상은 아닙니다. 회사에 제출할 때 근무한 달만 골라야 나중에 과다공제로 가산세를 물지 않습니다. 휴직 기간은 근로기간에 포함됩니다.
     </div>
+  </section>
+
+  <section class="section-block" id="bracket-summary">
+    <div class="section-head">
+      <div>
+        <h2>전·현 직장 총급여 조합별 결과 요약표</h2>
+        <p>이 페이지의 계산 로직으로 조합별 합산 결정세액과 따로 정산한 세금 합계를 계산한 값입니다(부양가족 1명·기납부세액 0원 기준 — 이 페이지 기본값).</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption class="sr-only">전·현 직장 총급여 조합별 합산 정산 결과 요약표</caption>
+        <thead>
+          <tr><th scope="col">전 직장 총급여</th><th scope="col">현 직장 총급여</th><th scope="col">합산 결정세액</th><th scope="col">따로 정산한 세금 합계</th><th scope="col">차이(5월 추가납부)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">2,000만원</td><td>2,400만원</td><td><b>2,554,750원</b></td><td>379,280원</td><td>2,175,470원</td></tr>
+          <tr><td class="k">1,500만원</td><td>3,500만원</td><td><b>3,478,750원</b></td><td>1,257,300원</td><td>2,221,450원</td></tr>
+          <tr><td class="k">3,000만원</td><td>3,000만원</td><td><b>5,046,250원</b></td><td>1,272,425원</td><td>3,773,825원</td></tr>
+          <tr><td class="k">2,500만원</td><td>4,000만원</td><td><b>5,830,000원</b></td><td>2,277,275원</td><td>3,552,725원</td></tr>
+          <tr><td class="k">1,000만원</td><td>2,000만원</td><td><b>521,675원</b></td><td>116,875원</td><td>404,800원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">합산 결정세액은 두 직장 총급여를 합친 1년치 소득세+지방소득세이고, '따로 정산한 세금 합계'는 현 직장 단독 정산과 전 직장 약식 정산(본인 기본공제만 적용)을 더한 금액입니다. 부양가족·기납부세액이 다르면 위 계산기에 입력해 확인하세요.</p>
   </section>
 
   <section class="section-block">
@@ -376,7 +510,7 @@
     </div>
         <div class="f-top"><span class="mark" aria-hidden="true">TL</span>Tools Lab</div>
     <p class="f-copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io · 사업자등록번호 583-20-02461 · 문의 <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a><br>
-    계산은 100% 브라우저 안에서 처리되며, 입력값은 서버로 전송·저장되지 않습니다. · 최종 업데이트 2026-12-14</p>
+    계산은 100% 브라우저 안에서 처리되며, 입력값은 서버로 전송·저장되지 않습니다. · 최종 업데이트 2026-12-23</p>
     <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
   </footer>
 </main>
@@ -488,6 +622,15 @@
     if (i.curGross <= 0) tips.push('현 직장 총급여를 넣어 주세요.');
     $('nTip').innerHTML = tips.slice(0, 3).map(function (t) { return '• ' + t; }).join('<br>') || '숫자를 바꾸면 바로 갱신됩니다.';
     UI.announce('합산 결정세액 ' + UI.fmt(combTotal) + '원');
+
+    /* 결론 먼저: 한 줄 요약 */
+    var afT = $('afText');
+    if (afT) {
+      afT.innerHTML = '전 직장 ' + UI.manUnit(i.prevGross) + ' + 현 직장 ' + UI.manUnit(i.curGross) + ' 기준, 합산 결정세액은 <b>' + UI.fmt(combTotal) + '원</b>';
+      var afN = $('afNote');
+      if (afN) afN.textContent = '2026년 귀속 · 기납부세액을 넣으면 환급·추가납부액으로 바뀝니다. 합산하지 않고 따로 정산하면 두 직장 세금 합계 '
+        + UI.fmt(sepTotal) + '원으로, 5월에 ' + UI.fmt(Math.abs(diff)) + '원을 ' + (diff >= 0 ? '더 냅니다' : '돌려받습니다') + '. 값을 바꾸면 이 문장과 결과가 함께 바뀝니다.';
+    }
   }
 
   var timer = null;
@@ -528,5 +671,51 @@
 <script src="https://rulecalc.io/report-share.js" data-lang="ko"></script>
   <script src="taxkr-share.js?v=20261212" data-page="midyear-joiner" defer></script>
 <script src="https://rulecalc.io/url-state.js" defer></script>
+<script>
+/* 결과 저장·공유 — 현재 주소(입력값이 담긴 URL)와 임베드 코드를 복사합니다. */
+(function () {
+  'use strict';
+  var msg = document.getElementById('mjShareMsg');
+  function say(t, tone) { if (!msg) return; msg.textContent = t; if (tone) msg.setAttribute('data-tone', tone); else msg.removeAttribute('data-tone'); }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacy(text); });
+    }
+    return legacy(text);
+  }
+  function legacy(text) {
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta); ok ? res() : rej(new Error('copy failed'));
+    });
+  }
+  function pageUrl() {
+    return location.origin + location.pathname + (location.search || '');
+  }
+  function embedCode() {
+    var l = document.querySelector('link[rel="canonical"]');
+    var base = l ? l.href.split('#')[0].split('?')[0] : location.origin + location.pathname;
+    return '<iframe src="' + base + '?embed=1" title="중도입사자·이직자 연말정산 합산 계산기 (세금체크 KR)" width="100%" height="1180" style="border:0;max-width:100%;width:100%" loading="lazy"></iframe>\n<p style="font-size:12px;color:#666">출처: <a href="' + base + '">세금체크 KR — 중도입사자·이직자 연말정산 합산 계산기 (세금체크 KR)</a></p>';
+  }
+  document.getElementById('mjCopyLink').addEventListener('click', function () {
+    copy(pageUrl()).then(function () {
+      say('내 결과 링크를 복사했습니다. 링크를 열면 지금 화면 그대로 계산됩니다.');
+      if (window.gtag) window.gtag('event', 'share_result_link', { tool_name: 'midyear-joiner' });
+    }).catch(function () { say('복사가 차단됐습니다. 주소창의 링크를 직접 복사해 주세요.', 'warn'); });
+  });
+  document.getElementById('mjCopyEmbed').addEventListener('click', function () {
+    copy(embedCode()).then(function () {
+      say('임베드 코드를 복사했습니다. 티스토리·워드프레스 HTML 블록에 붙여 넣으세요.');
+      if (window.gtag) window.gtag('event', 'copy_embed_code', { tool_name: 'midyear-joiner' });
+    }).catch(function () { say('복사가 차단됐습니다. 잠시 후 다시 눌러 주세요.', 'warn'); });
+  });
+  if (/(^|[?&])embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('rs-embed');
+})();
+</script>
+
 </body>
 </html>

@@ -66,6 +66,77 @@
 }
 </script>
   <script async src="https://rulecalc.io/ga4.js"></script>
+
+<style>
+  /* ---------- 결론 먼저: 한 줄 요약 ---------- */
+  .answer-first {
+    margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-soft) 88%, #fff), var(--card));
+    border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--line));
+    border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  html[data-theme="dark"] .answer-first { background: linear-gradient(135deg, var(--brand-soft), var(--card)); }
+  .answer-first .af-tag {
+    flex: 0 0 auto; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: var(--brand);
+    background: var(--card); border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--line));
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .answer-first .af-text {
+    flex: 1 1 320px; min-width: 0; margin: 0; font-size: 15px; font-weight: 750;
+    letter-spacing: -.02em; line-height: 1.5; color: var(--text);
+  }
+  .answer-first .af-text b { color: var(--brand); font-variant-numeric: tabular-nums; }
+  .answer-first .af-note { flex: 1 1 100%; margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 560px) {
+    .answer-first { padding: 12px 14px; }
+    .answer-first .af-text { font-size: 14px; }
+  }
+
+  /* ---------- 결과 저장·공유 ---------- */
+  .shareblock {
+    margin-top: 18px; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .shareblock h2 { font-size: 15.5px; letter-spacing: -.02em; }
+  .shareblock .sb-lede { margin-top: 4px; font-size: 12.8px; color: var(--muted); line-height: 1.6; }
+  .share-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .share-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 11px 16px; border-radius: 11px; border: 1px solid var(--line-strong);
+    background: var(--card-2); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 750;
+    letter-spacing: -.01em; cursor: pointer;
+  }
+  .share-btn:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+  .share-btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .share-btn.primary:hover { background: var(--brand-dark); }
+  .share-feedback { margin-top: 9px; font-size: 12.5px; font-weight: 700; color: var(--mint); min-height: 1.2em; }
+  .share-feedback[data-tone="warn"] { color: var(--coral); }
+  .share-help { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  html.rs-embed .shareblock { display: none !important; }
+
+  /* ---------- 지금 할 수 있는 것 + 연관 계산기 ---------- */
+  .next-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+  @media (max-width: 860px) { .next-grid { grid-template-columns: minmax(0, 1fr); } }
+  .next-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow); }
+  .next-card h2 { font-size: 15.5px; letter-spacing: -.02em; }
+  .next-card .nc-lede { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .next-list { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .next-list li { position: relative; padding-left: 27px; font-size: 13px; color: var(--text-2); line-height: 1.64; }
+  .next-list li .n {
+    position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 7px;
+    background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 800;
+    display: grid; place-items: center;
+  }
+  .next-list b { color: var(--text); }
+  .next-list a { font-weight: 750; }
+  .chain-list { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .chain-list a {
+    display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--card-2); color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.45;
+  }
+  .chain-list a:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); text-decoration: none; }
+  .chain-list small { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+</style>
 </head>
 <body>
 <a class="sr-only" href="#calc">계산기로 바로 가기</a>
@@ -102,6 +173,12 @@
       <span class="pill">근로소득공제 1,225만원</span>
       <span class="pill">월세 17% · 연금 15%</span>
       <span class="pill">카드 문턱 1,250만원</span>
+    </div>
+
+    <div class="answer-first" id="answerFirst">
+      <span class="af-tag">한 줄 요약</span>
+      <p class="af-text" id="afText">총급여 5,000만원·부양가족 1명·카드 1,800만원·월세 720만원·연금 300만원 기준, 예상 결정세액은 <b>1,520,475원</b></p>
+      <p class="af-note" id="afNote">2026년 귀속 · 소득세 1,382,250원 + 지방소득세 138,225원 · 카드 소득공제 1,575,000원 · 월세 세액공제 1,224,000원 · 연금계좌 세액공제 450,000원. 기납부세액을 넣으면 환급액으로 바뀝니다. 값을 바꾸면 이 문장과 결과가 함께 바뀝니다.</p>
     </div>
   </section>
 
@@ -217,6 +294,38 @@
         </div>
       </div>
     </aside>
+  </div>
+
+  <section class="shareblock" aria-label="이 결과 저장 및 공유">
+    <h2>이 결과, 링크로 저장하고 내 블로그에 붙이기</h2>
+    <p class="sb-lede">총급여·카드·월세·연금 입력값이 주소에 그대로 담깁니다. 링크를 열면 내 조건 그대로 다시 계산됩니다.</p>
+    <div class="share-btns">
+      <button class="share-btn primary" type="button" id="sfCopyLink">내 결과 링크 복사</button>
+      <button class="share-btn" type="button" id="sfCopyEmbed">내 블로그에 이 계산기 넣기</button>
+    </div>
+    <p class="share-feedback" id="sfShareMsg" role="status" aria-live="polite"></p>
+    <p class="share-help">임베드 코드는 <code>&lt;iframe&gt;</code>과 출처 표기 두 줄입니다. 티스토리·워드프레스는 HTML(코드) 블록에 붙여 넣으면 됩니다.</p>
+  </section>
+
+  <div class="next-grid">
+    <section class="next-card">
+      <h2>이 결과일 때 할 수 있는 것 3가지</h2>
+      <p class="nc-lede">총급여 5,000만원에서 환급을 바꾸는 행동만 골랐습니다.</p>
+      <ul class="next-list">
+        <li><span class="n">1</span><b>5,500만원 경계를 조심하세요.</b> 5,500만원을 1원이라도 넘으면 월세 세액공제율이 17%에서 15%로 내려갑니다. 연봉 협상·상여 시점이 남아 있다면 5,500만원 이하인지 확인하세요.</li>
+        <li><span class="n">2</span><b>연금계좌 한도 900만원 중 남은 600만원을 12월 말까지.</b> 지금 입력값 300만원 기준으로 한도가 600만원 남았습니다. 12월 31일까지 넣으면 15% 세액공제로 최대 900,000원(지방세 포함 990,000원)이 더 줄어듭니다.</li>
+        <li><span class="n">3</span><b>카드 문턱 1,250만원을 넘긴 뒤에는 체크카드·현금영수증이 유리합니다.</b> 신용카드 15%보다 체크카드·현금영수증 30%가 두 배입니다. 남은 12월 지출은 <a href="yearend-card-golden-ratio.html">12월 카드 황금비율 계산기</a>로 배분해 보세요.</li>
+      </ul>
+    </section>
+    <section class="next-card">
+      <h2>이어서 볼 계산기</h2>
+      <p class="nc-lede">5,000만원 연말정산에서 바로 이어지는 세 가지.</p>
+      <ul class="chain-list">
+        <li><a href="index.html">연말정산 계산기 — 카드·월세·연금을 합친 전체 환급액<small>세금체크 KR 연말정산 계산기 (허브)</small></a></li>
+        <li><a href="card-deduction-calculator.html">신용카드 소득공제 계산기 — 25% 문턱·결제수단별 공제액<small>신용 15%·체크 30%·전통시장·대중교통 40%</small></a></li>
+        <li><a href="medical-expense-deduction.html">의료비 세액공제 계산기 — 총급여 3% 문턱부터 계산<small>일반 15%·미숙아 20%·난임 30%</small></a></li>
+      </ul>
+    </section>
   </div>
 
   <section class="section-block">
@@ -399,7 +508,7 @@
     </div>
         <div class="f-top"><span class="mark" aria-hidden="true">TL</span>Tools Lab</div>
     <p class="f-copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io · 사업자등록번호 583-20-02461 · 문의 <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a><br>
-    계산은 100% 브라우저 안에서 처리되며, 입력값은 서버로 전송·저장되지 않습니다. · 최종 업데이트 2026-12-14</p>
+    계산은 100% 브라우저 안에서 처리되며, 입력값은 서버로 전송·저장되지 않습니다. · 최종 업데이트 2026-12-23</p>
     <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
   </footer>
 </main>
@@ -498,6 +607,22 @@
       ? '예상 결정세액 ' + UI.fmt(total) + '원'
       : (r.totalDiff === 0 ? '추가 납부·환급 없음 0원'
         : (r.totalDiff > 0 ? '예상 환급액 ' : '예상 추가납부액 ') + UI.fmt(Math.abs(r.totalDiff)) + '원'));
+
+    /* 결론 먼저: 한 줄 요약 */
+    var afT = $('afText');
+    if (afT) {
+      var afCond = '총급여 ' + UI.manUnit(r.gross) + '·카드 ' + UI.manUnit(i.credit + i.debit + i.market + i.transit)
+        + '·월세 ' + UI.manUnit(i.rent) + '·연금 ' + UI.manUnit(i.pension) + ' 기준';
+      if (i.paidTax <= 0) afT.innerHTML = afCond + ', 예상 결정세액은 <b>' + UI.fmt(total) + '원</b>';
+      else if (r.totalDiff === 0) afT.innerHTML = afCond + ', 환급액은 <b>0원</b> (추가납부 없음)';
+      else if (r.totalDiff > 0) afT.innerHTML = afCond + ', 예상 환급액은 <b>' + UI.fmt(r.totalDiff) + '원</b>';
+      else afT.innerHTML = afCond + ', 예상 추가납부액은 <b>' + UI.fmt(-r.totalDiff) + '원</b>';
+      var afN = $('afNote');
+      if (afN) afN.textContent = '2026년 귀속 · 소득세+지방소득세 합계 · 카드 소득공제 ' + UI.fmt(r.card.deduction)
+        + '원 · 월세 세액공제 ' + UI.fmt(r.credits.rent) + '원 · 연금계좌 세액공제 ' + UI.fmt(r.credits.pension) + '원'
+        + (i.paidTax <= 0 ? ' · 기납부세액을 넣으면 환급액으로 바뀝니다.' : '.')
+        + ' 값을 바꾸면 이 문장과 결과가 함께 바뀝니다.';
+    }
   }
 
   var timer = null;
@@ -544,5 +669,51 @@
 <script src="https://rulecalc.io/report-share.js" data-lang="ko"></script>
   <script src="taxkr-share.js?v=20261212" data-page="salary-5000" defer></script>
 <script src="https://rulecalc.io/url-state.js" defer></script>
+<script>
+/* 결과 저장·공유 — 현재 주소(입력값이 담긴 URL)와 임베드 코드를 복사합니다. */
+(function () {
+  'use strict';
+  var msg = document.getElementById('sfShareMsg');
+  function say(t, tone) { if (!msg) return; msg.textContent = t; if (tone) msg.setAttribute('data-tone', tone); else msg.removeAttribute('data-tone'); }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacy(text); });
+    }
+    return legacy(text);
+  }
+  function legacy(text) {
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta); ok ? res() : rej(new Error('copy failed'));
+    });
+  }
+  function pageUrl() {
+    return location.origin + location.pathname + (location.search || '');
+  }
+  function embedCode() {
+    var l = document.querySelector('link[rel="canonical"]');
+    var base = l ? l.href.split('#')[0].split('?')[0] : location.origin + location.pathname;
+    return '<iframe src="' + base + '?embed=1" title="총급여 5,000만원 연말정산 시뮬레이션 (세금체크 KR)" width="100%" height="1080" style="border:0;max-width:100%;width:100%" loading="lazy"></iframe>\n<p style="font-size:12px;color:#666">출처: <a href="' + base + '">세금체크 KR — 총급여 5,000만원 연말정산 시뮬레이션 (세금체크 KR)</a></p>';
+  }
+  document.getElementById('sfCopyLink').addEventListener('click', function () {
+    copy(pageUrl()).then(function () {
+      say('내 결과 링크를 복사했습니다. 링크를 열면 지금 화면 그대로 계산됩니다.');
+      if (window.gtag) window.gtag('event', 'share_result_link', { tool_name: 'salary-5000' });
+    }).catch(function () { say('복사가 차단됐습니다. 주소창의 링크를 직접 복사해 주세요.', 'warn'); });
+  });
+  document.getElementById('sfCopyEmbed').addEventListener('click', function () {
+    copy(embedCode()).then(function () {
+      say('임베드 코드를 복사했습니다. 티스토리·워드프레스 HTML 블록에 붙여 넣으세요.');
+      if (window.gtag) window.gtag('event', 'copy_embed_code', { tool_name: 'salary-5000' });
+    }).catch(function () { say('복사가 차단됐습니다. 잠시 후 다시 눌러 주세요.', 'warn'); });
+  });
+  if (/(^|[?&])embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('rs-embed');
+})();
+</script>
+
 </body>
 </html>
